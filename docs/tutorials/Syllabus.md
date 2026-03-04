@@ -39,3 +39,7 @@ Addresses the pain of composing long, detailed prompts in a tiny chat input box.
 ## 10-Using-Slash-Commands
 
 Introduces slash commands as reusable prompt template shortcuts. Learners examine a real skill file (`convert-currency/SKILL.md`) to understand system prompts and the `$ARGUMENTS` placeholder. Two hands-on exercises contrast the manual approach (pasting a full prompt) with the slash command shortcut (`/convert-currency`). After completion, learners can discover and use slash commands via autocomplete for common workflows.
+
+## 11-Manage-Sessions
+
+Teaches how Claude Code sessions work — each conversation is isolated and starts fresh by default. Three hands-on exercises demonstrate session isolation (context lost between sessions), resuming the last session with `claude -c`, and browsing past sessions with `claude -r`. After completion, learners can maintain conversation continuity across work sessions and navigate their session history.
