@@ -1,103 +1,102 @@
-# Claude Code Basics (Part 1): Getting AI to Read Your Files with File Paths
+# Claude Code Basics (Part 2): Getting AI to Read Web Pages for You
 
-## Why Does This Matter?
+## Why This Matters
 
-Picture this: your project folder has 50 files in it, and you want the AI to look at one specific file. If all you say is "take a look at that config file," the AI is going to be lost — which config? In which folder? What's it called?
+You find a great technical doc online and want AI to help you make sense of it. The old-school approach: copy the whole thing → paste it into the AI → realize it's way too long to paste → give up.
 
-**A file path is like a file's unique ID number** — no two are alike, anywhere on the system. Learning to communicate with the AI using file paths is the first step toward working together efficiently.
+**There's a much better way: just hand the AI a link and let it read the page itself.**
 
----
-
-## What Is an Absolute Path?
-
-Every file on your computer has an "address" called a **path**.
-
-There are two kinds:
-
-| Type | Example | Key Trait |
-| --- | --- | --- |
-| **Relative path** | `` ./src/main.py `` | Starts from "where you are now" — easy to mix up |
-| **Absolute path** | `` /workspaces/my-project/src/main.py `` | Starts from the root directory — globally unique |
-**When talking to the AI, always use absolute paths.** The AI has no idea which folder you're currently sitting in — only an absolute path lets it find the file with certainty.
+Claude Code can fetch and read web pages directly. All you need to do is drop in a URL — it'll "open" the page, read through the content, and answer your questions. It's easily 10× faster than copy-pasting.
 
 ---
 
-## How to Copy a File's Absolute Path in GitHub Codespace
+## How It Works (Spoiler: It's Dead Simple)
 
-In the GitHub Codespace file browser (the Explorer panel on the left):
-
-1. **Locate your file** — find the file you want in the file tree on the left
-2. **Right-click the file name** — a context menu will pop up
-3. **Select "Copy Path"** — this copies the file's **absolute path**
-
-You'll end up with something like this on your clipboard:
+Just paste a URL into the Claude Code input field (for example, [https://code.claude.com/docs](https://code.claude.com/docs) ) and tell it what you want to know:
 
 ```
-/workspaces/your-repo-name/src/components/Button.tsx
+Read this page and tell me what the main features of Claude Code are:
+https://code.claude.com/docs
 
 ```
 
-> **Quick tip:** You'll also see a "Copy Relative Path" option in that menu. Ignore it — always go with "Copy Path."
+That's it. The AI will:
+
+1. Visit the web page
+2. Read its contents
+3. Answer your question based on what it finds
 
 ---
 
-## How to Ask the AI to Read the File
+## Common Ways to Use This
 
-Once you've copied the path, just type something like this into the Claude Code input box:
-
-```
-Can you look at this file for me: /workspaces/my-project/src/config.json
+**Have the AI summarize a page:**
 
 ```
-
-Or keep it short:
-
-```
-Read /workspaces/my-project/src/config.json
+Read https://code.claude.com/docs
+and give me the key takeaways.
 
 ```
 
-The AI will automatically read the file and respond based on its contents.
+**Have the AI explain a concept:**
+
+```
+https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
+What exactly is a Codespace? Explain it in plain English.
+
+```
+
+**Have the AI dig up specific info:**
+
+```
+https://code.claude.com/docs
+Does this page mention anything about installation? Walk me through the steps.
+
+```
 
 ---
 
-## Mini Exercise: Try It Yourself
+## Try It Yourself
 
-**Goal:** Get Claude Code to read any file in your project.
+**Goal:** Get Claude Code to read its own official docs for you.
 
 **Steps:**
 
-1. In the Explorer panel on the left side of Codespace, pick any file (like `` README.md `` or anything you're familiar with)
-2. Right-click the file and select **Copy Path**
-3. Open Claude Code and type:
+1. Open Claude Code
+2. Type or paste the following:
 
 ```
-Take a look at this file and give me a quick summary of what it does: [paste your copied path here]
+Read this page: https://code.claude.com/docs and describe what Claude Code is in 3 sentences.
 
 ```
 
-4. Hit Enter to send
+3. Hit Enter
 
-**What to expect:** The AI will read the file and explain what it does in plain language.
+**What to expect:** The AI will fetch the official docs page and come back with a quick 3-sentence summary of what Claude Code is and what it can do.
 
 ---
 
-## FAQ
+## A Few Things to Keep in Mind
 
-**Q: What if my copied path has spaces in it?** A: No worries — just paste it as-is. The AI handles paths with spaces just fine.
+**Pages that work:**
 
-**Q: The AI says it can't find my file. Now what?** A: Double-check the path. The most common culprits are:
+- Any publicly accessible page (no login required)
+- Technical docs, blog posts, news articles, etc.
 
-- The file was moved or deleted
-- Part of the path got cut off when you copied it
-- You used a relative path instead of an absolute path
+**Pages that won't work:**
+
+- Anything behind a login wall (your Gmail inbox, for instance)
+- Paywalled or members-only content
+- Sites with access restrictions
+
+If the AI tells you it can't reach a page, you've probably hit one of these limitations. In that case, you'll need to copy and paste the content manually.
 
 ---
 
-## Recap
+## Quick Recap
 
-- **Absolute path** = a file's unique ID — one of a kind across the entire system
-- In Codespace, **right-click → Copy Path** gives you the absolute path
-- When asking the AI to read a file, just paste the absolute path directly
+- **Just paste a URL** and the AI will read the page for you
+- You can ask it to summarize, explain, or find specific details on the page
+- Way faster than copying and pasting the whole thing
 
-Next up, we'll learn how to get the AI to read web pages.
+Next up: how to get the AI to read screenshots.

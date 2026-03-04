@@ -15,3 +15,7 @@ With Claude Code installed, learners now authenticate and connect to their Claud
 ## 04-Read-Files
 
 Now that Claude Code is installed and authenticated, learners tackle their first real interaction: getting the AI to read a specific file. Teaches absolute vs. relative paths and why absolute paths are essential for AI communication. The hands-on exercise has learners copy a file's absolute path in Codespace (right-click → Copy Path) and ask Claude Code to read and summarize it.
+
+## 05-Fetch-Urls
+
+Expanding from local files (Lesson 04) to the web, learners discover that Claude Code can fetch and read public web pages directly from a URL. The hands-on exercise has learners paste the Claude Code docs URL and ask for a 3-sentence summary. After completion, learners can feed online documentation, articles, and references to the AI without manual copy-pasting.
