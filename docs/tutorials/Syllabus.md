@@ -19,3 +19,7 @@ Now that Claude Code is installed and authenticated, learners tackle their first
 ## 05-Fetch-Urls
 
 Expanding from local files (Lesson 04) to the web, learners discover that Claude Code can fetch and read public web pages directly from a URL. The hands-on exercise has learners paste the Claude Code docs URL and ask for a 3-sentence summary. After completion, learners can feed online documentation, articles, and references to the AI without manual copy-pasting.
+
+## 06-Send-Screenshots
+
+Completing the input trilogy (files, URLs, images), learners discover Claude Code's ability to read screenshots. The hands-on exercise walks through taking a screenshot, uploading it to Codespace, copying its absolute path, and asking the AI to interpret it. After completion, learners can show the AI error messages, UI elements, or diagrams instead of describing them in words.

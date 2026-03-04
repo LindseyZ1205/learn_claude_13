@@ -1,18 +1,19 @@
-# Claude Code Basics (Part 2): Feeding URLs to Your AI
+# Helping AI Understand Your Screen with Screenshots
 
 ## Objective
 
-Learn how to hand a web link directly to Claude Code and have it read and interpret the page for you — ten times faster than copying and pasting the whole thing.
+Learn how to take screenshots, upload them to your Codespace, and have Claude Code interpret what's on screen. When you hit an error or face a complex UI, a screenshot is faster and more accurate than trying to describe it in words.
 
 ## How-to Guide
 
-1. Read the tutorial: [Claude Code Basics (Part 2): Feeding URLs to Your AI](https://github.com/easyscale-academy/learn_claude_code_101-project/tree/05-Fetch-Urls/)
-2. Work through the hands-on exercise in the tutorial
+1. Read the tutorial: [Claude Code Basics (Part 3): Helping AI Understand Your Screen with Screenshots](https://github.com/easyscale-academy/learn_claude_code_101-project/tree/06-Send-Screenshots/)
+2. Work through the hands-on exercise section in the document
 3. Complete every item in the Checklist below
 
 ## Checklist
 
-- [ ] **Read the full tutorial** - Understand how to have the AI fetch a web page via URL, including which pages it can and can't access
-- [ ] **Do the practice exercise** - Send Claude Code the link to its own official docs and ask it to describe what Claude Code is in three sentences
-- [ ] **Try another link** - Pick a technical docs page that interests you (GitHub Docs, the Python official docs, etc.) and ask the AI to summarize the key points
-- [ ] **Verify the output** - Confirm that the AI read the page correctly and gave you a useful response
+- [ ] **Read the full tutorial** — Understand the end-to-end workflow: take a screenshot → upload it → copy the file path → send it to the AI
+- [ ] **Know your screenshot shortcut** — Make sure you can quickly capture your screen on your OS (Mac: `Cmd+Shift+4`, Windows: `Win+Shift+S`)
+- [ ] **Practice uploading** — In the Codespace Explorer panel, right-click a folder and use the Upload option to upload your screenshot
+- [ ] **Complete the exercise** — Take a screenshot of your current Codespace, upload it, and ask the AI to describe what it sees
+- [ ] **Verify the result** — Confirm that the AI correctly interpreted the screenshot and returned an accurate description

@@ -1,102 +1,125 @@
-# Claude Code Basics (Part 2): Getting AI to Read Web Pages for You
+# Claude Code Basics (Part 3): Show AI What You See with Screenshots
+
+[Extension: com.atlassian.confluence.macro.core/toc]
 
 ## Why This Matters
 
-You find a great technical doc online and want AI to help you make sense of it. The old-school approach: copy the whole thing → paste it into the AI → realize it's way too long to paste → give up.
+Imagine you hit an error screen and want to ask AI for help. You could try describing it in words: "There's this red box with a bunch of English text in it, something about an error..."
 
-**There's a much better way: just hand the AI a link and let it read the page itself.**
+That's both tedious and imprecise. **A much better approach: just show AI the screenshot.**
 
-Claude Code can fetch and read web pages directly. All you need to do is drop in a URL — it'll "open" the page, read through the content, and answer your questions. It's easily 10× faster than copy-pasting.
+A picture is worth a thousand words — and Claude Code can actually *read* images, including:
 
----
+- Error message screenshots
+- UI screenshots
+- Code screenshots
+- Flowcharts and architecture diagrams
 
-## How It Works (Spoiler: It's Dead Simple)
-
-Just paste a URL into the Claude Code input field (for example, [https://code.claude.com/docs](https://code.claude.com/docs) ) and tell it what you want to know:
-
-```
-Read this page and tell me what the main features of Claude Code are:
-https://code.claude.com/docs
-
-```
-
-That's it. The AI will:
-
-1. Visit the web page
-2. Read its contents
-3. Answer your question based on what it finds
+Once you learn to communicate with AI through screenshots, you'll get answers faster and more accurately.
 
 ---
 
-## Common Ways to Use This
+## Step-by-Step Instructions
 
-**Have the AI summarize a page:**
+### Step 1: Take a Screenshot and Save It Locally
+
+**On Mac:**
+
+- `` Cmd + Shift + 4 `` — drag to capture a selected area
+- The screenshot is automatically saved to your Desktop (or wherever you've set as the default location)
+
+**On Windows:**
+
+- `` Win + Shift + S `` — drag to capture a selected area
+- The screenshot is saved to your clipboard — you'll need to paste it into a file and save it
+
+**In a Codespace (browser-based):**
+
+- Use your operating system's built-in screenshot tool
+- Save the screenshot somewhere you can easily find it
+
+### Step 2: Upload the Screenshot to Your Codespace
+
+If you're using a Codespace in the browser, you'll need to upload the screenshot:
+
+1. In the Explorer panel on the left side of your Codespace, find the folder where you want to put the screenshot
+2. **Right-click the folder → select "Upload..."**
+3. Choose the screenshot file you just saved
+4. Wait for the upload to finish
+
+### Step 3: Copy the Screenshot's Absolute Path
+
+Once uploaded, the screenshot will appear in your file list:
+
+1. **Right-click the screenshot file**
+2. **Select "Copy Path"** (same as copying the path of any code file)
+
+You'll get something like:
 
 ```
-Read https://code.claude.com/docs
-and give me the key takeaways.
+/workspaces/my-project/screenshots/error-message.png
 
 ```
 
-**Have the AI explain a concept:**
+### Step 4: Send the Path to AI
+
+Type something like this in the Claude Code input field:
 
 ```
-https://docs.github.com/en/codespaces/about-codespaces/what-are-codespaces
-What exactly is a Codespace? Explain it in plain English.
+请看一下这个截图，告诉我这个错误是什么意思，怎么解决：
+/workspaces/my-project/screenshots/error-message.png
 
 ```
 
-**Have the AI dig up specific info:**
-
-```
-https://code.claude.com/docs
-Does this page mention anything about installation? Walk me through the steps.
-
-```
+AI will "look at" the image and answer your question.
 
 ---
 
-## Try It Yourself
+## Hands-On Exercise
 
-**Goal:** Get Claude Code to read its own official docs for you.
+**Goal:** Get Claude Code to interpret a screenshot of your interface
 
 **Steps:**
 
-1. Open Claude Code
-2. Type or paste the following:
+1. **Take a screenshot:** Capture anything on your current Codespace screen — the file tree on the left, for example
+2. **Upload it:** In the Codespace Explorer panel, right-click a folder → Upload, and upload your screenshot
+3. **Copy the path:** Right-click the uploaded screenshot → Copy Path
+4. **Ask AI:** Type the following in Claude Code:
 
 ```
-Read this page: https://code.claude.com/docs and describe what Claude Code is in 3 sentences.
+请看一下这个截图，告诉我截图里显示的是什么界面：[paste the path you copied]
 
 ```
 
-3. Hit Enter
+5. Press Enter to send
 
-**What to expect:** The AI will fetch the official docs page and come back with a quick 3-sentence summary of what Claude Code is and what it can do.
+**Expected result:** AI will describe what it sees in the screenshot — something like "This is the VS Code file explorer panel showing your project's file structure..."
 
 ---
 
-## A Few Things to Keep in Mind
+## Screenshot Best Practices
 
-**Pages that work:**
+**Keep it sharp:**
 
-- Any publicly accessible page (no login required)
-- Technical docs, blog posts, news articles, etc.
+- Make sure all text is legible
+- Don't crop too tightly — important details should be easy to read
 
-**Pages that won't work:**
+**Keep it focused:**
 
-- Anything behind a login wall (your Gmail inbox, for instance)
-- Paywalled or members-only content
-- Sites with access restrictions
+- Capture only the relevant area, not your entire screen
+- If it's an error message, screenshot just the error dialog — not the whole IDE
 
-If the AI tells you it can't reach a page, you've probably hit one of these limitations. In that case, you'll need to copy and paste the content manually.
+**Name files descriptively:**
+
+- Use meaningful names like `` error-npm-install.png ``
+- Avoid default names like `` Screenshot 2024-01-15 at 10.30.45.png ``
 
 ---
 
 ## Quick Recap
 
-- **Just paste a URL** and the AI will read the page for you
-- You can ask it to summarize, explain, or find specific details on the page
-- Way faster than copying and pasting the whole thing
+- Screenshot → upload to Codespace → copy the path → send it to AI
+- AI can read images — error messages, UI elements, code, and more
+- A screenshot beats a thousand words: faster and more precise than trying to describe what you see
 
-Next up: how to get the AI to read screenshots.
+In the next article, we'll learn how to tell AI exactly where to write its output.
