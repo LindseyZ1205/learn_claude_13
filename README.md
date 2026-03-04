@@ -1,480 +1,359 @@
-# AI-Native Project-Based Learning System
+# Expense Analyzer: Practice AI-Assisted Development
+
+> Learn how to collaborate with AI to complete a data analysis project using Python and SQL.
 
 ## Overview
 
-Congratulations on finishing the currency-converter-app vibe coding exercise!
+This is a hands-on exercise designed to practice **AI-assisted development skills**. You'll build a small expense analyzer that finds the highest spending in each category from a transaction dataset.
 
-What you just experienced is a fundamentally different way to learn: instead of watching videos, taking notes, and then writing code, you **jumped straight into a project and picked up everything you needed along the way**.
+The technologies (Python, Polars, SQL) are intentionally unfamiliar to most learners. **This is by design.** The goal isn't to master these tools—it's to practice a method you can apply to *any* unfamiliar technology.
 
-That wasn't an accident — it's how this **AI-Native teaching system** is designed to work. Here are the core ideas behind it:
-
-- **Projects first**: Every learning unit is a real, runnable mini project
-- **AI-assisted throughout**: Six `` /teach-* `` commands cover the entire learning workflow
-- **Instant feedback**: You see results after every small task
-- **No barriers to entry**: If you can copy-paste and click a UI, you're ready to start
-
-This tutorial walks you through the entire system so you can get the most out of it going forward.
-
----
+**It's completely normal to not understand everything.** The point is to experience interactive learning with AI—going from "I don't know" to "I understand" through conversation and iteration.
 
 ## Learning Objectives
 
-**Why should you care about this?**
+In real-world software development, you'll constantly encounter unfamiliar technologies, libraries, and codebases. The ability to quickly understand and work with new tools—often with AI assistance—is becoming essential.
 
-You've already used this system once, but chances are you were just going on instinct. Understanding how it actually works will help you:
+This exercise puts you in that exact situation: facing an unfamiliar stack (Python + SQL) and learning to navigate it effectively with AI as your collaborator.
 
-1. **Learn faster** — Know which command to reach for and when, so you don't waste time
-2. **Learn deeper** — Turn your AI conversations into a personal knowledge base
-3. **Learn more reliably** — Know what to do when you're stuck or something breaks
+By the end of this exercise, you will:
 
-Whether you're tackling a simple algorithm problem, picking up a new programming language, building a themed project, or even working through a complex enterprise-grade application, the workflow is always the same.
-
-**By the end of this tutorial, you'll be able to:**
-
-1. Understand the complete learning flow starting from TICKET.md
-2. Use all six `` /teach-* `` commands with confidence
-3. Master the "3 Terminals" workflow for maximum efficiency
-4. Turn your learning process into lasting knowledge assets
-
----
+1. **Practice describing tasks clearly to AI** — including input format, constraints, and expected output
+2. **Learn to ask AI for explanations** — not just getting code, but understanding it
+3. **Experience test-driven iteration** — using failing tests to guide your implementation
+4. **Apply divide-and-conquer thinking** — breaking a complex problem into manageable steps
 
 ## Prerequisites
 
-- Completed the currency-converter-app vibe coding exercise
-- Comfortable with basic GitHub operations (fork or import, branch, clone)
-- Familiar with GitHub Codespaces (or a local dev environment)
-- Can type commands in a terminal
+- Basic command line familiarity (running commands)
+- An AI assistant (Claude Code, Cursor, etc.)
+- Willingness to experiment and ask questions
 
----
+**No Python or SQL experience required.** That's the whole point.
 
-## What You'll Learn
+## What You'll Build
 
-The complete workflow for this teaching system:
-
-1. **Starting from TICKET.md** — Finding your task entry point
-2. **Setting up your workspace** — Fork/Import, Branch, Codespaces
-3. **Navigating a mini project** — README.md and RESULT.md
-4. *The six /teach- commands** — Learning, coding, asking, debugging, brainstorming, and submitting
-5. **The 3-Terminal workflow** — One for learning, one for doing, one for running
-6. **Building your knowledge base** — Turning AI conversations into study notes
+A Python function that:
+1. Reads expense data from a TSV file
+2. Filters to Q3 2025 (July-September)
+3. Finds the maximum expense in each category
+4. Returns a dictionary mapping category to transaction ID
 
 ---
 
 ## Key Concepts
 
-### Everything Starts with TICKET.md
+Before diving into code, let's understand the project structure and tools. Don't worry if some of this feels unfamiliar—ask your AI assistant to explain anything that's unclear.
 
-Every learning task begins with a **TICKET.md** file. This file typically corresponds to a ticket (task card) on a GitHub Project board.
+### Python Project Structure
 
-Open TICKET.md and you'll find:
+When you look at this project, you'll see folders and files that might seem mysterious:
 
-- **Objective** — What you'll learn and what you'll build
-- **Actionable Items** — The specific steps to complete
-- **Checklist** — A self-review checklist
-- **GitHub link** — Points to the corresponding branch (each branch is a self-contained mini project)
+- **`expense_analyzer/`** — This folder contains your implementation code. In Python, we organize code into "packages" (folders with code). Today you're lucky—there's only one file. In larger projects, there could be many modules inside.
 
-**Your first move**: Click the GitHub link and take a look at what the mini project looks like.
+- **`tests/`** — Contains test files that verify your code works correctly.
 
-### Setting Up Your Workspace
+- **`pyproject.toml`** — The project's "recipe card." It defines:
+  - Project name and version
+  - Python version required (3.12+)
+  - Dependencies (external libraries your project needs)
 
-Before you dive in, get these things in order:
+- **`.venv/`** — A "virtual environment" that isolates this project's dependencies from other Python projects on your machine.
 
-1. **Fork or Import the repo** — Fork the instructor's repo to your own GitHub account. Alternatively, if you've learned GitHub's Import Repository feature, that works too — it preserves all branches and commit history while decoupling from the upstream repo. The key is that all branches are available so you can switch between mini projects
-2. **Switch to the project branch** — Each mini project lives on its own branch. Switch to the branch for the task you're working on (this way, the repo root always contains the current project's files)
-3. **Create a personal branch** — Branch off from the project branch so you have your own workspace (this way, no matter what happens, you can always switch back to a clean state)
-4. **Add your instructor as a Collaborator** — Editor permissions are ideal, so they can easily check your progress, offer help, and review your work
-5. **Launch GitHub Codespaces** — Start a Codespace on your branch. **Important**: Remember to shut it down when you're done! If you forget, it auto-stops after 30 hours — but that wastes 30 minutes of your quota for nothing. You only get 60 free hours per month, so use them wisely. If you find yourself needing more, consider a $4/month GitHub Pro subscription, or set up a local dev environment on a Mac (MacBook Air, MacBook Pro, Mac mini, or Mac Studio all work)
+### Package Management with uv
 
-### Project Structure (Per Branch)
+Python projects need external libraries (like Polars). We use **uv** to manage these—it's fast and modern. The key commands are:
 
-Each branch represents one mini project. At the repo root, there are only two files you need to care about:
+- `mise run venv-create` — Creates a virtual environment (runs `uv venv` underneath)
+- `mise run inst` — Installs all dependencies (runs `uv sync --all-extras` underneath)
 
-- **README.md** — A detailed tutorial covering the concepts to learn, the exercises to complete, and how to self-check and submit your work
-- **RESULT.md** — The submission file generated by `` /teach-check `` after you complete the task
+### Polars: Modern Data Analysis
 
-**A note for Chinese-speaking students**: Some branches include a Chinese version of the tutorial, **README-cn.md** (not guaranteed for every project). If a Chinese version exists, you can read it yourself or ask the AI to walk you through it.
+**Polars** is one of the two most powerful libraries for local data analysis (the other being DuckDB). We're using Polars because:
+- It's blazing fast (written in Rust)
+- It has a clean SQL interface
+- It's a joy to work with compared to alternatives
 
-Other files at the root (like CLAUDE.md, TEACHING.md, etc.) are for the AI and the instructor — you don't need to read them.
+To learn more, check the official documentation: https://docs.pola.rs/
 
-### The Six /teach-* Commands
+### Polars SQL Interface
 
-These commands are the heart of the system. Each one has a `` -cn `` variant (e.g., `` /teach-code-cn ``) that switches the AI's responses to Chinese.
+Polars lets you query DataFrames using familiar SQL syntax with `pl.sql()`. This is perfect for learners who know SQL or want to learn it:
 
-1. **/teach-start — Begin a learning session**
-
-```
-/teach-start
-
-```
-
-Run this command at any time and the AI will guide you step-by-step through the mini project. It will:
-
-- Walk you through the README.md
-- Explain core concepts
-- Guide you through exercises
-- Confirm you understand before moving on
-
-If you exit mid-session, resume with `` claude -r ``. Or just tell the AI where you left off:
-
-```
-/teach-start I got to Exercise 2, pick up from there
+```python
+result = pl.sql("""
+    SELECT category, amount
+    FROM df
+    WHERE amount > 100
+""").collect()
 ```
 
-2. **/teach-code — Write code with guidance**
+Documentation: https://docs.pola.rs/user-guide/sql/intro/
 
-```
-/teach-code Help me write a function that converts USD to CNY
-```
+### Testing with pytest
 
-This is your coding assistant. It doesn't just write code for you — it also generates a study note in the `` ./tmp/notes/ `` directory that explains:
+Instead of writing print statements and checking output by eye, we use **pytest**—Python's standard testing framework. The command is:
 
-- What code the AI wrote
-- Why it made those choices
-- What you should take away from it
-
-**Best practice**: Be specific about which file to modify from the start — don't be vague!
-
-```
-/teach-code Write a function in src/converter.py that converts USD to CNY
+```bash
+mise run test        # Runs: .venv/bin/pytest tests
 ```
 
-Even better if you can narrow it down further:
+The beauty of tests: **if they pass, your code is (probably) correct.** This gives you confidence to iterate quickly.
 
-```
-/teach-code Fill in the convert() function inside the CurrencyConverter class in src/converter.py
-```
+### Divide and Conquer: Breaking Down the Problem
 
-**Pro tip**: Write a skeleton first (create the file, define the function, add parameters, jot down your approach in comments), then let the AI fill in the implementation. This gives the AI much better context for what you're trying to do.
+Here's the key insight for this exercise. Before writing any code, think about how to break this problem into steps:
 
-3. **/teach-explain — Ask questions and get explanations**
+**The task:** Find the max expense per category for Q3 2025.
 
-```
-/teach-explain What does this decorator do?
-```
+**How would you break this down?** Think about it before reading further.
 
-```
-/teach-explain READ app.py Walk me through this file
-```
+The natural decomposition is:
 
-This is your go-to for questions. The AI won't just hand you the answer — like a good teacher, it will:
+1. **Load data** — Read the TSV file into memory
+2. **Preview data** — Understand what we're working with
+3. **Filter data** — Keep only Q3 2025 records
+4. **Aggregate and find max** — Group by category, find the highest amount
 
-- Ask you a few guiding questions first
-- Explain patiently
-- Confirm you actually understood
-
-**Best practice**: Point the AI to the specific file, directory, or keyword you're asking about so it knows where to look:
-
-```
-/teach-explain What does the code in src/utils/ do?
-/teach-explain Search for "authenticate" in the codebase and walk me through the auth flow
-```
-
-4. **/teach-debug — Troubleshoot errors**
-
-```
-/teach-debug I get an error when I run python app.py
-```
-
-Use this whenever something breaks. The AI will:
-
-- Try to reproduce your error
-- Analyze the stack trace
-- Help you pinpoint the problem
-- Write a debug report in `` ./tmp/notes/ `` explaining what went wrong and how to fix it
-
-**Best practice**: Tell the AI exactly what command triggered the error! Don't just say "it's broken" — spell out what you ran:
-
-```
-/teach-debug I get an error when I run python -m pytest tests/test_converter.py
-/teach-debug After I run streamlit run app.py, clicking the Convert button crashes the app
-```
-
-This is the best way to learn to read stack traces — through real bugs in real code.
-
-5. **/teach-brainstorm — Think things through**
-
-```
-/teach-brainstorm I want to build a todo app but I don't know where to start
-```
-
-When you have an idea but aren't sure how to approach it, or you're stuck on a particular aspect, use this command. The AI will work through it with you:
-
-- Clarify requirements
-- Discuss possible approaches
-- Help you make decisions
-
-**Best practices:**
-
-1. **Tackle one thing at a time.** Don't throw five questions at the AI at once — work through them one by one.
-2. **Consider using a dedicated terminal.** Brainstorm sessions can get long; a separate session keeps the context clean.
-3. **Always land on a conclusion.** Don't let the conversation drift — make sure you walk away with a clear decision.
-4. **Write sample code as you go.** For example, if you're planning to process 1,000 rows of data, use `` /teach-code `` during the discussion to write a quick prototype that handles 3 rows, just to sanity-check your approach.
-5. **Document your decisions.** Have the AI summarize the discussion into a document saved in `` ./tmp/notes/ ``, then hand that document to `` /teach-code `` for implementation. These notes capture not just the *how*, but also the *why*.
-6. **/teach-check — Review and submit your work**
-
-```
-/teach-check
-```
-
-When you think you're done, run this command. The AI will:
-
-- Check that the required files are in place
-- Run tests (if any exist)
-- Possibly ask you a few questions to confirm understanding
-- Generate a RESULT.md submission file
-
-All you need to do is send your instructor the GitHub link to RESULT.md.
-
-**Best practice**: Run the check in a fresh session. If something doesn't pass, fix it, then **open yet another new session and check again**. Clear the context — otherwise the AI carries over memories from the previous check, which can lead to inaccurate results.
-
-### The 3-Terminal Workflow
-
-This is the key efficiency trick: **keep three terminals open at once.**
-
-**Terminal 1 — Learn**
-
-```
-cd /path/to/repo
-claude
-/teach-start
-```
-
-![01-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-1.png)
-This session is dedicated to learning. Follow the README.md step by step and let the AI guide you through the concepts.
-
-**Terminal 2 — Build**
-
-```
-cd /path/to/repo
-claude
-/teach-code ...
-/teach-debug ...
-/teach-brainstorm ...
-
-```
-
-![02-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-2.png)
-This session is for hands-on work. Writing code, debugging, and brainstorming all happen here.
-
-**Why keep them separate?** Remember context management? When learning conversations and coding conversations get tangled together, the context turns into a mess. Separating them keeps each session focused.
-
-**Terminal 3 — Run**
-
-```
-cd /path/to/repo
-python app.py
-streamlit run app.py
-pytest
-
-```
-
-![02-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-2.png)
-This terminal is just for running commands. You can watch your code execute in one window while talking to the AI in another.
-
-**Tip**: This is exactly why developers love ultrawide monitors — you can tile all three windows side by side.
-
-### Choosing the Right Model
-
-To save tokens, use the **haiku** model for everyday learning:
-
-```
-/model haiku
-
-```
-
-Haiku is fast and cheap, and it handles typical learning tasks with ease. Switch to sonnet or opus when you run into something really complex.
-
-### Building Your Knowledge Base
-
-The `` ./tmp/notes/ `` directory will accumulate study notes automatically. These notes are a goldmine:
-
-- **Turn them into blog posts** — Document your learning journey
-- **Use them as interview prep** — Showcase your problem-solving process
-- **Build a personal knowledge base** — Reference them when you hit similar problems later
-- **Share them with your instructor** — Help them understand how you think, so they can give better guidance
-
-**Why move notes to** `` ./notes/ ``**?**
-
-The `` ./tmp/ `` directory is excluded from version control (it's in `` .gitignore ``). If you want to keep your notes as permanent assets, move them to `` ./notes/ `` and commit them to git.
-
-**You decide which notes are worth keeping.** Not everything needs to be saved — pick out the notes that are valuable, reusable, and worth revisiting, clean them up, and move them over. These are your assets; you're in charge.
+This is **divide and conquer**—a fundamental problem-solving approach. Each step is small and testable. The `main()` function orchestrates all four steps together.
 
 ---
 
 ## Exercises
 
-### Exercise 1: Walk Through the Full Workflow
+### Exercise 1: Set Up Your Environment
 
-**Goal:** Complete the entire flow from TICKET.md to submission.
+**Goal:** Get the project running and ready for development.
 
 **What to do:**
 
-1. Switch to the branch for a new mini project and open its TICKET.md
-2. Set up your workspace following the steps above (Fork/Import, switch branch, Codespaces)
-3. Open 3 terminals — one each for learning, building, and running
-4. In Terminal 1, run `` /teach-start `` and follow the AI's guidance
-5. In Terminal 2, use `` /teach-code `` to write code and `` /teach-debug `` to fix bugs
-6. In Terminal 3, run your code and check the output
-7. When you're done, run `` /teach-check `` to generate RESULT.md
+1. Create the virtual environment:
+   ```bash
+   mise run venv-create
+   ```
+   (This runs `uv venv` to create an isolated Python environment)
+
+2. Open `pyproject.toml` and look at the dependencies section. You'll see `polars` listed.
+
+3. Install dependencies:
+   ```bash
+   mise run inst
+   ```
+   (This runs `uv sync --all-extras` to install all packages)
+
+4. Run the tests to see what's failing:
+   ```bash
+   mise run test
+   ```
 
 **What you'll notice:**
 
-Working across three windows is significantly more efficient than a single-terminal setup. Separating learning from doing keeps your thinking sharp.
+The tests will fail because `impl.py` has stub functions that return `None`. This is expected—you'll implement them next.
 
-> **Key insight:** Using the right tools the right way completely transforms the learning experience.
+> **Key insight:** Running tests first shows you exactly what needs to be done. Failing tests are your roadmap.
 
 ---
 
-### Exercise 2: Turn a Conversation into Knowledge
+### Exercise 2: Implement `load_expense_data()`
 
-**Goal:** Transform a brainstorm session into a lasting study note.
+**Goal:** Read the TSV file into a Polars DataFrame.
 
 **What to do:**
 
-1. Use `` /teach-brainstorm `` to discuss a technical topic you're curious about
-2. When you're done, ask the AI to organize the conversation into a document
-3. Move the document from `` ./tmp/notes/ `` to `` ./notes/ ``
-4. Read through it and add your own insights and annotations
+1. Open `expense_analyzer/impl.py` and find the `load_expense_data()` function
+
+2. Read the TODO comments and docstring to understand what's needed
+
+3. Ask your AI assistant:
+   > "/teach-code I need to read a TSV file using Polars. The file uses tab as separator. How do I do this?"
+
+4. Implement the function. **Type it yourself—don't copy-paste.**
+
+5. Run the tests: `mise run test`
+
+**Hint:** The reference implementation is in `impl_example.py` if you get stuck, but try to figure it out first.
+
+> **Key insight:** `pl.read_csv()` with `separator="\t"` is all you need. Simple, right?
+
+---
+
+### Exercise 3: Implement `preview_first_rows()`
+
+**Goal:** Use SQL to select the first N rows from a DataFrame.
+
+**What to do:**
+
+1. Find the `preview_first_rows()` function in `impl.py`
+
+2. Ask your AI:
+   > "/teach-explain How do I use pl.sql() to select the first 5 rows from a DataFrame in Polars?"
+
+3. Implement the function. Remember: **write it yourself**.
+
+4. Run `mise run test` to check progress
 
 **What you'll notice:**
 
-Your AI conversation has become a genuinely useful study note. It's more valuable than typical class notes because it captures your actual thought process.
+The SQL syntax is familiar if you know SQL: `SELECT * FROM df LIMIT 5`. Polars lets you reference the DataFrame variable name directly in SQL.
 
-> **Key insight:** AI conversations aren't disposable — they can become lasting knowledge assets.
+> **Key insight:** `pl.sql()` returns a LazyFrame—you need `.collect()` to execute the query and get a DataFrame.
+
+---
+
+### Exercise 4: Implement `filter_q3_data()`
+
+**Goal:** Filter the data to only Q3 2025 (July 1 - September 30).
+
+**What to do:**
+
+1. Find the `filter_q3_data()` function
+
+2. Ask your AI:
+   > "/teach-explain How do I filter a Polars DataFrame using SQL to only include dates between '2025-07-01' and '2025-09-30'?"
+
+3. Implement the function
+
+4. Run `mise run test`
+
+**Hint:** Look at the function parameters—the start and end dates are already provided.
+
+> **Key insight:** SQL's `WHERE` clause with `>=` and `<=` handles date filtering naturally when dates are in ISO format (YYYY-MM-DD).
+
+---
+
+### Exercise 5: Implement `find_max_expense_per_category()`
+
+**Goal:** Find the transaction with the highest amount in each category.
+
+**What to do:**
+
+1. Find the `find_max_expense_per_category()` function
+
+2. This is the trickiest part. Ask your AI to explain options:
+   > "/teach-explain I need to find the row with the maximum 'amount' for each 'category' in SQL. What are my options?"
+
+3. There are multiple approaches:
+   - Using `ROW_NUMBER()` with `PARTITION BY`
+   - Using a subquery with `GROUP BY` and `MAX()`
+
+4. Pick one approach and implement it. **Ask your AI to explain how it works.**
+
+5. Convert the result to a dictionary (category → transaction_id)
+
+6. Run `mise run test`
+
+**What you'll notice:**
+
+This requires more advanced SQL. It's okay to need help here—that's the point of AI-assisted development.
+
+> **Key insight:** Window functions like `ROW_NUMBER() OVER (PARTITION BY category ORDER BY amount DESC)` are powerful tools for finding "the best" row within groups.
+
+---
+
+### Exercise 6: Run All Tests and Verify
+
+**Goal:** Ensure everything works together.
+
+**What to do:**
+
+1. Run the full test suite:
+   ```bash
+   mise run test
+   ```
+
+2. All 3 tests should pass:
+   - `test_main_returns_dict` — main() returns a dictionary
+   - `test_main_has_all_categories` — all 6 categories are present
+   - `test_main_correct_max_expenses` — the correct transaction IDs are found
+
+3. If any test fails, share the error message with your AI and iterate until it passes
+
+**What you'll notice:**
+
+The `main()` function chains all your implementations together. Each step feeds into the next—that's the power of divide and conquer.
 
 ---
 
 ## Reflection: What Did We Learn?
 
-Let's recap the core elements of this system:
+Let's step back and think about what you practiced:
 
-**The Learning Flow**
+**AI Collaboration Skills:**
+- Describing tasks clearly with context (file format, column names, expected output)
+- Asking for explanations, not just code
+- Iterating with error messages
 
-- TICKET.md → README.md → Exercises → RESULT.md
+**Problem-Solving Approach:**
+- Breaking a complex task into 4 simple steps
+- Testing each step individually
+- Building confidence through passing tests
 
-**The Six Commands**
+**Technical Exposure:**
+- Python project structure (packages, pyproject.toml)
+- Modern package management (uv)
+- Polars for data analysis
+- SQL queries within Python
 
-- `` /teach-start `` — Guided learning
-- `` /teach-code `` — Code with auto-generated study notes
-- `` /teach-explain `` — Questions and explanations
-- `` /teach-debug `` — Debugging with auto-generated reports
-- `` /teach-brainstorm `` — Collaborative thinking
-- `` /teach-check `` — Review and submit
-
-**The Workflow**
-
-- 3 Terminals: Learn, Build, Run
-- Knowledge pipeline: `` ./tmp/notes/ `` → `` ./notes/ ``
-
-**The Philosophy**
-
-- Projects first, learn as you go
-- AI-assisted from start to finish
-- Instant feedback, rapid iteration
+The technical details will fade, but the method stays with you.
 
 ---
 
-## A Note from Your Instructor
+## Mentor's Note
 
-**Why this system is worth taking seriously**
+**Why this exercise matters:**
 
-I've watched too many people try to learn tech skills the same way: watch videos, take notes, and then... nothing. The knowledge stalls at the "I think I get it" stage, and when it's time to actually write code, they're lost.
+I designed this exercise to put you slightly outside your comfort zone—on purpose. When you face unfamiliar technology, your instinct might be to feel overwhelmed or to just copy-paste code until it works.
 
-This system takes a fundamentally different approach.
+But there's a better way: **structured collaboration with AI**.
 
-1. **A paradigm shift in how you learn**
+The method you practiced here works for any technology:
 
-Traditional learning is "study first, do later" — finish all the videos, then start coding. This system flips that: you build first, and learn when you hit something you don't know.
+1. **Describe clearly** — Give AI the full context: inputs, outputs, constraints
+2. **Ask "why"** — Don't just take code; understand it
+3. **Test iteratively** — Let failing tests guide your progress
+4. **Divide and conquer** — Break big problems into small, testable pieces
 
-This isn't cutting corners. It's how the brain actually works. Research shows that **learning in the context of a real problem produces deeper understanding and stronger retention**. You're not studying "knowledge that might be useful someday" — you're learning "knowledge I need right now."
+**Key insights:**
 
-2. **The power of instant feedback**
+- The 4-step breakdown (load → preview → filter → aggregate) is the real lesson. This divide-and-conquer thinking applies everywhere.
+- Tests aren't just for checking correctness—they're your roadmap when exploring unfamiliar territory.
+- It's okay to not know. What matters is knowing how to find out.
 
-Why are games so addictive? Because every action has an immediate response. Defeat an enemy, earn XP, level up — the dopamine hits keep coming.
+**Next steps:**
 
-Traditional education has the opposite problem: feedback cycles are painfully long. You sit through a whole semester of lectures and don't find out whether you learned anything until the exam. This system breaks learning into small tasks, each with its own payoff. **Every hour, you can feel yourself getting stronger.**
-
-3. **Your study notes are an asset, not a byproduct**
-
-The documents in `` ./tmp/notes/ `` aren't throwaway side effects — they're a record of your thinking.
-
-They're more valuable than lecture notes. Lecture notes capture what the teacher said. These notes capture **what problems you ran into, how you reasoned through them, and how you solved them**. That's a real problem-solving record — a learning trajectory that's uniquely yours.
-
-Clean them up, and they become blog posts, interview material, or a personal reference library.
-
-4. **The meta-skill of the AI era**
-
-This system doesn't just teach you a specific technology — it teaches you **how to learn with AI**.
-
-Once you've internalized this method, you can teach yourself anything. Python, Go, Kubernetes, machine learning — the process is always the same: switch to the project branch, open 3 terminals, separate learning from doing, and capture your notes.
-
-Knowing how to leverage AI for learning and work is becoming a baseline skill. It's not cheating — it's the new literacy.
-
-5. **99% of people don't learn this way**
-
-Here's the truth: even engineers with 10 years of experience rarely have a learning process this systematic, well-documented, and feedback-driven.
-
-Most people learn new tech by Googling, skimming Stack Overflow, copying and pasting some code, and calling it done if it runs. What they learn is scattered everywhere — no consolidation, no review. The next time they hit the same problem, they're searching all over again.
-
-You, on the other hand, are building a knowledge system from day one. Every learning session is documented. Every problem gets a post-mortem. **This is how you keep getting better, permanently.**
-
-**One last thing**
-
-If you have suggestions or feedback, feel free to open an issue or reach out to your instructor.
-
-This system is a work in progress, and your feedback helps make it better.
+Apply this method to the next unfamiliar library or framework you encounter. Notice how quickly you can become productive when you collaborate with AI effectively.
 
 ---
 
 ## Quick Reference
 
-**Getting started:**
-
-```
-cd /path/to/repo
-claude
-/teach-start
-
-```
-
-The six commands:
-
-- `` /teach-start `` — Guided learning
-- `` /teach-code `` — Code + study notes
-- `` /teach-explain `` — Questions and explanations
-- `` /teach-debug `` — Debugging + debug reports
-- `` /teach-brainstorm `` — Collaborative thinking
-- `` /teach-check `` — Review and submit
-
-**Chinese-language variants:**
-
-- `` /teach-start-cn ``
-- `` /teach-code-cn ``
-- `` /teach-explain-cn ``
-- `` /teach-debug-cn ``
-- `` /teach-brainstorm-cn ``
-- `` /teach-check-cn ``
-
-**Resuming a session:**
-
-```
-claude -c    # Continue the last session
-claude -r    # Pick a session from history
-
-```
-
-Switching models:
-
-```
-/model haiku    # For everyday learning — saves tokens
-/model sonnet   # For complex problems
-
+**Setup commands:**
+```bash
+mise run venv-create   # Create virtual environment (uv venv)
+mise run inst          # Install dependencies (uv sync --all-extras)
+mise run test          # Run tests (.venv/bin/pytest tests)
 ```
 
 **Key files:**
+- `expense_analyzer/impl.py` — Your implementation (the file you edit)
+- `expense_analyzer/impl_example.py` — Reference implementation (look only if stuck)
+- `tests/test_impl.py` — Tests that verify your implementation
+- `expense.tsv` — Sample data file
 
-- `` TICKET.md `` — Task entry point with the GitHub link
-- `` README.md `` — Detailed tutorial
-- `` RESULT.md `` — Submission file (generated by /teach-check)
-- `` ./tmp/notes/ `` — Auto-generated study notes
-- `` ./notes/ `` — Your curated, permanent notes
+**Polars resources:**
+- Polars documentation: https://docs.pola.rs/
+- SQL interface guide: https://docs.pola.rs/user-guide/sql/intro/
+
+---
+
+## Reference Implementation
+
+If you get completely stuck, you can look at `expense_analyzer/impl_example.py` for a working solution.
+
+**But please:**
+- Try to implement each function yourself first
+- Ask your AI for hints before looking at the solution
+- Type the code yourself—don't copy-paste
+- Make sure you understand *why* each line works
+
+The goal is learning, not just completing the exercise.

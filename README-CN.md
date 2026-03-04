@@ -1,481 +1,359 @@
-# AI 原生基于项目的学习系统
+# Expense Analyzer：练习 AI 辅助开发
 
-用 AI 做项目、边做边学——这可能是效率最高、体验最好、效果也最好的学习方式。
+> 学习如何与 AI 协作，完成一个使用 Python 和 SQL 的数据分析项目。
 
-## Overview
+## 概述
 
-恭喜你完成了 currency-converter-app 的 vibe coding 练习！
+这是一个动手练习，旨在练习 **AI 辅助开发技能**。你将构建一个小型消费分析器，从交易数据集中找出每个类别中最高的消费。
 
-你刚刚体验了一种全新的学习方式：不是先看视频、再做笔记、最后写代码，而是**直接动手做项目，所有需要的知识边做边学**。
+这里用到的技术（Python、Polars、SQL）对大多数学习者来说可能不太熟悉。**这是故意的。** 目标不是掌握这些工具——而是练习一种可以应用于*任何*陌生技术的方法。
 
-这不是偶然的体验，而是这套专门设计的 **AI Native 教学系统**。这套系统的核心理念是：
+**完全不理解是正常的。** 重点是体验与 AI 的交互式学习——通过对话和迭代，从"我不懂"走向"我理解了"。
 
-- **项目优先**：每个学习单元都是一个真实可运行的 mini project
-- **AI 辅助**：6 个 `` /teach-* `` 命令覆盖学习全流程
-- **即时反馈**：每完成一个小任务就能看到结果
-- **零门槛**：只需要会复制粘贴和点击 UI，就能开始
+## 学习目标
 
-这篇教程会系统地介绍这套教学系统，让你以后能更高效地使用它。
+在实际的软件开发中，你会不断遇到陌生的技术、库和代码库。快速理解和使用新工具的能力——通常借助 AI 辅助——正变得越来越重要。
 
----
+这个练习正好把你放在那个场景中：面对一个陌生的技术栈（Python + SQL），学习如何有效地与 AI 协作来应对它。
 
-## Learning Objectives
+完成这个练习后，你将：
 
-**为什么要学这个？**
+1. **练习向 AI 清晰描述任务** — 包括输入格式、约束条件和预期输出
+2. **学会向 AI 请求解释** — 不只是拿到代码，还要理解它
+3. **体验测试驱动的迭代** — 用失败的测试来指导你的实现
+4. **应用分而治之的思想** — 把复杂问题拆分成可管理的步骤
 
-你已经体验过这套系统了，但可能还是"凭感觉"在用。系统地理解它的工作方式，能让你：
+## 前置要求
 
-1. **学得更快**——知道什么时候用哪个命令，不走弯路
-2. **学得更深**——知道如何把 AI 对话变成自己的知识库
-3. **学得更稳**——知道卡住了怎么办、出错了怎么 debug
+- 基本的命令行操作能力（运行命令）
+- 一个 AI 助手（Claude Code、Cursor 等）
+- 愿意尝试和提问的心态
 
-以后无论是简单的算法题、学编程语言、学特定主题的项目开发，甚至是超级复杂的企业级项目，你都可以用同一套方式进行。
+**不需要 Python 或 SQL 经验。** 这正是本练习的意义所在。
 
-**学完这篇教程，你将能够：**
+## 你将构建什么
 
-1. 理解从 TICKET.md 开始的完整学习流程
-2. 熟练使用 6 个 `` /teach-* `` 命令
-3. 掌握"3 个 Terminal"的高效工作方式
-4. 知道如何把学习过程沉淀成自己的知识资产
-
----
-
-## Prerequisites
-
-- 完成了 currency-converter-app 的 vibe coding 练习
-- 会基本的 GitHub 操作（fork 或 import、branch、clone）
-- 会使用 GitHub Codespaces（或本地开发环境）
-- 会在 terminal 里输入命令
+一个 Python 函数，它会：
+1. 从 TSV 文件读取消费数据
+2. 筛选 2025 年第三季度（7-9 月）的数据
+3. 找出每个类别中金额最大的消费
+4. 返回一个字典，映射类别到 transaction ID
 
 ---
 
-## What You'll Learn
+## 核心概念
 
-这套教学系统的完整使用流程：
+在开始写代码之前，让我们先理解项目结构和工具。如果有些内容感觉陌生也不用担心——随时问你的 AI 助手来解释。
 
-1. **从 TICKET.md 开始** — 找到任务入口
-2. **准备工作环境** — Fork/Import、切换 Branch、Codespaces
-3. **理解 mini project 结构** — README.md 和 RESULT.md
-4. *6 个 /teach- 命令** — 覆盖学、做、问、调试、brainstorm、提交
-5. **3 Terminal 工作法** — 学一个、做一个、跑命令一个
-6. **知识沉淀** — 把 AI 对话变成你的学习笔记
+### Python 项目结构
+
+当你查看这个项目时，你会看到一些可能看起来很神秘的文件夹和文件：
+
+- **`expense_analyzer/`** — 这个文件夹包含你的实现代码。在 Python 中，我们把代码组织成 "packages"（包含代码的文件夹）。今天你很幸运——只有一个文件。在更大的项目中，里面可能有很多模块。
+
+- **`tests/`** — 包含用于验证你的代码是否正确工作的测试文件。
+
+- **`pyproject.toml`** — 项目的"配方卡"。它定义了：
+  - 项目名称和版本
+  - 所需的 Python 版本（3.12+）
+  - 依赖项（你的项目需要的外部库）
+
+- **`.venv/`** — 一个"虚拟环境"，它将这个项目的依赖项与你机器上其他 Python 项目隔离开来。
+
+### 使用 uv 进行包管理
+
+Python 项目需要外部库（比如 Polars）。我们使用 **uv** 来管理这些——它快速又现代。关键命令是：
+
+- `mise run venv-create` — 创建虚拟环境（底层运行 `uv venv`）
+- `mise run inst` — 安装所有依赖（底层运行 `uv sync --all-extras`）
+
+### Polars：现代数据分析
+
+**Polars** 是本地数据分析最强大的两个库之一（另一个是 DuckDB）。我们使用 Polars 是因为：
+- 它非常快（用 Rust 编写）
+- 它有干净的 SQL 接口
+- 使用体验比其他替代品好得多
+
+了解更多，请查看官方文档：https://docs.pola.rs/
+
+### Polars SQL 接口
+
+Polars 允许你使用熟悉的 SQL 语法通过 `pl.sql()` 查询 DataFrame。这对于了解 SQL 或想学习 SQL 的学习者来说非常完美：
+
+```python
+result = pl.sql("""
+    SELECT category, amount
+    FROM df
+    WHERE amount > 100
+""").collect()
+```
+
+文档：https://docs.pola.rs/user-guide/sql/intro/
+
+### 使用 pytest 进行测试
+
+我们不用写 print 语句然后用眼睛检查输出，而是使用 **pytest**——Python 的标准测试框架。命令是：
+
+```bash
+mise run test        # 运行: .venv/bin/pytest tests
+```
+
+测试的美妙之处：**如果测试通过，你的代码（大概率）是正确的。** 这让你有信心快速迭代。
+
+### 分而治之：拆解问题
+
+这是本练习的关键洞察。在写任何代码之前，先思考如何把这个问题拆分成步骤：
+
+**任务：** 找出 2025 年第三季度每个类别的最大消费。
+
+**你会怎么拆解？** 在继续阅读之前先想想。
+
+自然的分解是：
+
+1. **加载数据** — 将 TSV 文件读入内存
+2. **预览数据** — 了解我们在处理什么
+3. **筛选数据** — 只保留 2025 年第三季度的记录
+4. **聚合并找最大值** — 按类别分组，找出最高金额
+
+这就是**分而治之**——一种基本的问题解决方法。每一步都很小且可测试。`main()` 函数将所有四个步骤整合在一起。
 
 ---
 
-## Key Concepts
+## 练习
 
-### 从 TICKET.md 开始
+### 练习 1：设置你的环境
 
-每个学习任务都起始于一个 **TICKET.md**。这个文件通常对应 GitHub Project 上的一个 ticket（任务卡片）。
+**目标：** 让项目运行起来，准备好开发。
 
-打开 TICKET.md，你会看到：
+**要做的事：**
 
-- **Objective** — 这个任务要学什么、做什么
-- **Actionable Items** — 具体要完成的步骤
-- **Checklist** — 自查清单
-- **GitHub 链接** — 指向对应的 branch（每个 branch 就是一个独立的 mini project）
+1. 创建虚拟环境：
+   ```bash
+   mise run venv-create
+   ```
+   （这会运行 `uv venv` 来创建一个隔离的 Python 环境）
 
-**你要做的第一件事**：找到 GitHub 链接，点进去看看这个 mini project 长什么样。
+2. 打开 `pyproject.toml`，查看 dependencies 部分。你会看到 `polars` 列在那里。
 
-### 准备工作环境
+3. 安装依赖：
+   ```bash
+   mise run inst
+   ```
+   （这会运行 `uv sync --all-extras` 来安装所有包）
 
-在开始之前，做好这几件事：
+4. 运行测试，看看哪些失败了：
+   ```bash
+   mise run test
+   ```
 
-1. **Fork 或 Import repo** — 把导师的 repo fork 到你自己的账号下。如果你之前学过 GitHub 的 Import Repository 功能，也可以用它——同样能保留所有 branch 和 commit 记录，而且跟上游 repo 脱钩。关键是所有 branch 都要保留下来，这样你才能在不同的 mini project 之间切换
-2. **切换到项目 branch** — 每个 mini project 都在自己的 branch 上。切换到对应的 branch，repo 根目录就是当前项目的文件
-3. **创建个人 branch** — 以项目 branch 为基础，创建一个你自己的 branch（这样怎么搞都不会搞砸原来的代码，大不了切回去）
-4. **添加导师为 Collaborator** — 最好给 Editor 权限，这样导师可以方便地查看进度、提供帮助、检查作业
-5. **开 GitHub Codespaces** — 在你的 branch 上启动 Codespaces。**重要提示**：不用的时候记得关机！虽然忘记关机会在 30 小时后自动关闭，但这会白白浪费 30 分钟的额度。每月免费额度只有 60 小时，省着点用。如果你用得越来越多，建议买个 $4/月的 GitHub Pro 订阅，或者准备一台 Mac（MacBook Air、MacBook Pro、Mac mini、Mac Studio 都可以）在本地开发
+**你会注意到：**
 
-### 项目结构（按 Branch 组织）
+测试会失败，因为 `impl.py` 里有返回 `None` 的占位函数。这是预期的——你接下来会实现它们。
 
-每个 branch 就是一个 mini project。在 repo 根目录下，你需要关注的文件只有两个：
-
-- **README.md** — 详细的教程，告诉你要学什么概念、做哪些练习、怎么自查和提交作业
-- **RESULT.md** — 你完成任务后用 `` /teach-check `` 生成的作业提交文件
-
-**给中国学生的提示**：有些 branch 会有中文版教程 **README-cn.md**（不保证每个都有）。如果有中文版，你可以自己读，也可以让 AI 帮你解读。
-
-根目录下的其他文件（如 CLAUDE.md、TEACHING.md 等）是给 AI 和导师用的，你不需要主动去读。
-
-### 6 个 /teach-* 命令
-
-这是整套系统的核心。每个命令都有 `` -cn `` 后缀的中文版（比如 `` /teach-code-cn ``），AI 的回复语言会变成中文。
-
-1. **/teach-start — 开始学习**
-
-```
-/teach-start
-```
-
-任何时候输入这个命令，AI 会一步步引导你学习这个 mini project。它会：
-
-- 带你读 README.md
-- 解释核心概念
-- 引导你做练习
-- 确认你理解了再进入下一步
-
-如果学到一半退出了，用 `` claude -r `` 恢复。或者告诉 AI 你学到哪了：
-
-```
-/teach-start 我学到 Exercise 2 了，从这里继续
-```
-
-2. **/teach-code — 写代码**
-
-```
-/teach-code 帮我写一个函数，把美元转换成人民币
-```
-
-这是你的代码助手。它不只是帮你写代码，还会在 `` ./tmp/notes/ `` 目录下生成一个学习笔记，解释：
-
-- AI 写了什么代码
-- 为什么这么写
-- 你应该学到什么
-
-**最佳实践**：一开始就明确指定要改哪个文件，不要偷懒！
-
-```
-/teach-code 在 src/converter.py 写一个函数，把美元转换成人民币
-```
-
-如果你能先写个大概就更好了，比如：
-
-```
-/teach-code 在 src/converter.py 的 CurrencyConverter class 里，补全 convert() 函数
-```
-
-**推荐做法**：先自己写个框架（创建文件、写函数名、写参数、写注释描述你的思路），然后让 AI 来补全。这样 AI 能更好地理解你的意图。
-
-3. **/teach-explain — 提问和解释**
-
-```
-/teach-explain 这个 decorator 是什么意思？
-```
-
-```
-/teach-explain READ app.py 帮我解释这个文件
-```
-
-提问专用。AI 不会直接给你答案，而是像好老师一样：
-
-- 先问你几个问题引导你思考
-- 然后耐心解释
-- 最后确认你理解了
-
-**最佳实践**：一开始就指明你要解释的文件、目录、或者关键词，让 AI 知道去哪找：
-
-```
-/teach-explain src/utils/ 这个目录里的代码是做什么的？
-/teach-explain 帮我搜一下 "authenticate" 相关的代码，解释一下认证流程
-
-```
-
-4. **/teach-debug — 调试错误**
-
-```
-/teach-debug 我运行 python app.py 报错了
-```
-
-遇到报错就用这个。AI 会：
-
-- 尝试复现你的错误
-- 分析 stack trace
-- 帮你定位问题
-- 在 `` ./tmp/notes/ `` 写一个 debug 报告，解释错误原因和解决方法
-
-**最佳实践**：把复现错误的命令明确告诉 AI！不要只说"报错了"，要说清楚你敲了什么命令：
-
-```
-/teach-debug 我运行 python -m pytest tests/test_converter.py 报错了
-/teach-debug 我运行 streamlit run app.py 启动后点击转换按钮就崩溃
-```
-
-这是学习读 stack trace 的最好方式——在真实的 bug 中学。
-
-5. **/teach-brainstorm — 头脑风暴**
-
-```
-/teach-brainstorm 我想做一个 todo app，但不知道从哪开始
-```
-
-当你有想法但不知道怎么开始，或者某个环节卡住了，用这个命令。AI 会和你一起：
-
-- 梳理需求
-- 讨论方案
-- 做出决策
-
-**最佳实践**：
-
-1. **一次只聊一个点**。不要把 5 个问题混在一起问，聊完一个再聊下一个。
-2. **建议单独开一个 Terminal**。brainstorm 的对话可能会很长，单独开一个 session 保持上下文清晰。
-3. **聊完一定要有结论**。不要聊着聊着就散了，最后要有明确的决策。
-4. **边聊边写示例代码**。比如你要处理 1000 行数据，可以在聊的过程中用 `` /teach-code `` 先写个处理 3 行数据的最简代码，感受一下思路对不对。
-5. **做了决定后写成文档**。让 AI 把讨论结果整理成文档保存在 `` ./tmp/notes/ ``，然后拿着这个文档交给 `` /teach-code `` 来执行。这些记录不仅解释了 how，还解释了 why。
-
-6. **/teach-check — 检查和提交作业**
-
-```
-/teach-check
-```
-
-觉得任务完成了，用这个命令。AI 会：
-
-- 检查文件是否写好
-- 运行测试（如果有）
-- 可能会问你几个问题确认理解
-- 生成 RESULT.md 作业提交文件
-
-你只需要把 RESULT.md 的 GitHub 链接发给导师就行了。
-
-**最佳实践**：建议单独开一个新的 session 来检查作业。如果发现有任务没过，补完之后，**重新开一个 session 再检查一次**。记得清空上下文——不然 AI 带着上一次的记忆检查你的新作业，可能会出问题。
-
-### 3 Terminal 工作法
-
-这是提升效率的核心技巧：**同时开 3 个 terminal**。
-
-**Terminal 1 — 学**
-
-```
-cd /path/to/repo
-claude
-/teach-start
-```
-
-![01-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-1.png)
-这个 session 专门用来"学"。跟着 README.md 一步步走，让 AI 引导你理解概念。
-
-**Terminal 2 — 做**
-
-```
-cd /path/to/repo
-claude
-/teach-code ...
-/teach-debug ...
-/teach-brainstorm ...
-
-```
-
-![02-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-2.png)
-这个 session 专门用来"做"。写代码、调试、brainstorm 都在这里。
-
-**为什么要分开？** 还记得 context management 吗？学习的对话和写代码的对话混在一起，context 会变得很乱。分开后，每个 session 都很专注。
-
-**Terminal 3 — 运行**
-
-```
-cd /path/to/repo
-python app.py
-streamlit run app.py
-pytest
-```
-
-![02-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-2.png)
-专门用来运行命令。这样你可以一边看代码运行结果，一边和 AI 对话。
-
-**提示**：这就是为什么开发者喜欢宽屏显示器——可以并排放 3 个窗口。
-
-### 关于 Model 选择
-
-为了节省 token，日常学习推荐用 **haiku** model：
-
-```
-/model haiku
-```
-
-Haiku 速度快、成本低，解决学习中遇到的问题绰绰有余。遇到特别复杂的问题再切回 sonnet 或 opus。
-
-### 知识沉淀
-
-`` ./tmp/notes/ `` 目录下会自动生成很多学习笔记。这些笔记是你的财富：
-
-- **整理成博客** — 记录你的学习过程
-- **面试素材** — 展示你解决问题的思路
-- **个人知识库** — 以后遇到类似问题可以回顾
-- **给导师看** — 让导师理解你的思考方式，给你更好的建议
-
-**为什么要移动到 **`` ./notes/ ``**？**
-
-`` ./tmp/ `` 目录被设定为不会进入 git 历史记录（在 `` .gitignore `` 里）。如果你想把笔记作为资产保存下来，需要把它们移到 `` ./notes/ `` 目录，然后 commit 到 git。
-
-**你自己选择哪些 note 值得进 git**。不是所有笔记都要保存——挑出有价值的、能复用的、值得回顾的，整理一下再移过去。这是你的资产，你做主。
+> **关键洞察：** 先运行测试可以清楚地看到需要做什么。失败的测试就是你的路线图。
 
 ---
 
-## Exercises
+### 练习 2：实现 `load_expense_data()`
 
-### Exercise 1: 熟悉完整流程
+**目标：** 将 TSV 文件读取到 Polars DataFrame 中。
 
-**Goal:** 走一遍从 TICKET.md 到提交作业的完整流程。
+**要做的事：**
 
-**What to do:**
+1. 打开 `expense_analyzer/impl.py`，找到 `load_expense_data()` 函数
 
-1. 切换到新 mini project 的 branch，打开 TICKET.md
-2. 按照上面说的步骤准备工作环境（Fork/Import、切换 branch、Codespaces）
-3. 开 3 个 terminal，分别用于学、做、运行
-4. Terminal 1 输入 `` /teach-start ``，跟着 AI 引导学习
-5. Terminal 2 用 `` /teach-code `` 写代码、用 `` /teach-debug `` 解决 bug
-6. Terminal 3 运行代码，看结果
-7. 完成后用 `` /teach-check `` 生成 RESULT.md
+2. 阅读 TODO 注释和 docstring 来理解需要做什么
 
-**What you'll notice:**
+3. 问你的 AI 助手：
+   > "/teach-code 我需要用 Polars 读取一个 TSV 文件。文件使用 tab 作为分隔符。怎么做？"
 
-三个窗口协同工作，效率比单窗口高很多。学习和做分开，思路更清晰。
+4. 实现这个函数。**自己敲代码——不要复制粘贴。**
 
-> **Key insight:** 工具用对了，学习体验完全不一样。
+5. 运行测试：`mise run test`
 
----
+**提示：** 如果卡住了，可以参考 `impl_example.py` 里的参考实现，但先尝试自己搞定。
 
-### Exercise 2: 沉淀你的知识
-
-**Goal:** 把一次 brainstorm 对话变成学习笔记。
-
-**What to do:**
-
-1. 用 `` /teach-brainstorm `` 讨论一个你感兴趣的技术话题
-2. 讨论结束后，让 AI 把内容整理成文档
-3. 把文档从 `` ./tmp/notes/ `` 移到 `` ./notes/ `` 目录
-4. 读一遍，加上你自己的理解和补充
-
-**What you'll notice:**
-
-你和 AI 的对话变成了一份有价值的学习笔记。这比"听课笔记"更有价值，因为它记录的是你真实的思考过程。
-
-> **Key insight:** AI 对话不是用完就扔的，它可以沉淀成你的知识资产。
+> **关键洞察：** 使用 `separator="\t"` 的 `pl.read_csv()` 就是你需要的全部。简单吧？
 
 ---
 
-## Reflection: What Did We Learn?
+### 练习 3：实现 `preview_first_rows()`
 
-让我们回顾一下这套系统的核心：
+**目标：** 使用 SQL 从 DataFrame 中选择前 N 行。
 
-**学习流程**
+**要做的事：**
 
-- TICKET.md → README.md → 练习 → RESULT.md
+1. 在 `impl.py` 中找到 `preview_first_rows()` 函数
 
-**6 个命令**
+2. 问你的 AI：
+   > "/teach-explain 在 Polars 中如何使用 pl.sql() 选择 DataFrame 的前 5 行？"
 
-- `` /teach-start `` — 引导学习
-- `` /teach-code `` — 写代码 + 生成笔记
-- `` /teach-explain `` — 提问和解释
-- `` /teach-debug `` — 调试 + 生成报告
-- `` /teach-brainstorm `` — 头脑风暴
-- `` /teach-check `` — 检查和提交
+3. 实现这个函数。记住：**自己写。**
 
-**工作方式**
+4. 运行 `mise run test` 检查进度
 
-- 3 个 Terminal：学、做、运行
-- 知识沉淀：`` ./tmp/notes/ `` → `` ./notes/ ``
+**你会注意到：**
 
-**核心理念**
+如果你懂 SQL，SQL 语法会很熟悉：`SELECT * FROM df LIMIT 5`。Polars 允许你在 SQL 中直接引用 DataFrame 变量名。
 
-- 项目优先，边做边学
-- AI 辅助全流程
-- 即时反馈，快速迭代
+> **关键洞察：** `pl.sql()` 返回一个 LazyFrame——你需要 `.collect()` 来执行查询并获得 DataFrame。
 
 ---
 
-## Mentor's Note
+### 练习 4：实现 `filter_q3_data()`
 
-**为什么这套系统值得你认真学？**
+**目标：** 将数据筛选为仅包含 2025 年第三季度（7 月 1 日 - 9 月 30 日）。
 
-我见过太多人学技术的方式是：看视频、做笔记、然后... 就没有然后了。知识停留在"我好像懂了"的阶段，真正写代码时还是一脸懵。
+**要做的事：**
 
-这套系统的设计理念完全不同。
+1. 找到 `filter_q3_data()` 函数
 
-1. **学习方式的范式转移**
+2. 问你的 AI：
+   > "/teach-explain 如何使用 SQL 筛选 Polars DataFrame，只包含 '2025-07-01' 和 '2025-09-30' 之间的日期？"
 
-传统学习是"先学后做"——先看完所有视频，再开始写代码。这套系统是"做中学"——直接动手，遇到问题再学。
+3. 实现这个函数
 
-这不是偷懒，而是符合大脑学习规律。研究表明，**在遇到真实问题时学习，记忆最深刻、理解最透彻**。你不是在学"可能有用的知识"，而是在学"现在就要用的知识"。
+4. 运行 `mise run test`
 
-2. **即时反馈的力量**
+**提示：** 查看函数参数——开始和结束日期已经提供了。
 
-为什么游戏让人上瘾？因为每个动作都有即时反馈。打怪掉经验，升级有提示，成就感源源不断。
-
-传统教育的问题是反馈周期太长——上完一学期的课，考试才知道学没学会。这套系统把学习拆成一个个小任务，每完成一个就有正反馈。**你每个小时都能感受到"我变强了"**。
-
-3. **学习笔记是你的资产**
-
-`` ./tmp/notes/ `` 里的文档不是副产品，而是你思考过程的沉淀。
-
-这比"听课笔记"更有价值。听课笔记记录的是老师说了什么，而这些笔记记录的是**你遇到了什么问题、怎么思考的、怎么解决的**。这是真实的问题解决过程，是你独一无二的学习轨迹。
-
-把这些笔记整理好，它们可以是你的博客、你的面试素材、你的知识库。
-
-4. **AI 时代的元技能**
-
-这套系统教的不只是某个技术，更是**如何用 AI 学习**。
-
-掌握了这套方法，你可以自学任何技术。Python、Go、Kubernetes、机器学习——流程都是一样的：切换到项目 branch、开 3 个 terminal、学做分离、沉淀笔记。
-
-会用 AI 辅助学习和工作，是未来的基本功。这不是作弊，而是新时代的"读写能力"。
-
-5. **99% 的人不会这样学习**
-
-说实话，哪怕是 10 年经验的工程师，大多数人也没有这种系统化、有记录、有反馈的学习方式。
-
-他们学新技术的方式通常是：Google 一下、看看 Stack Overflow、copy paste 一段代码、能跑就行。学到的东西散落在各处，没有沉淀，下次遇到同样的问题还是要重新搜。
-
-而你，从现在开始就在建立自己的知识体系。每一次学习都有记录，每一个问题都有复盘。**这是一种让你持续变强的学习方式**。
-
-**最后**
-
-如果你有任何建议或反馈，欢迎提 issue 或联系你的导师。
-
-这套系统还在不断改进，你的反馈会帮助我们做得更好。
+> **关键洞察：** 当日期是 ISO 格式（YYYY-MM-DD）时，SQL 的 `WHERE` 子句配合 `>=` 和 `<=` 可以自然地处理日期筛选。
 
 ---
 
-## Quick Reference
+### 练习 5：实现 `find_max_expense_per_category()`
 
-**开始学习：**
+**目标：** 找出每个类别中金额最大的交易。
 
+**要做的事：**
+
+1. 找到 `find_max_expense_per_category()` 函数
+
+2. 这是最棘手的部分。让你的 AI 解释各种选项：
+   > "/teach-explain 我需要在 SQL 中找出每个 'category' 中 'amount' 最大的那一行。有哪些方法？"
+
+3. 有多种方法：
+   - 使用 `ROW_NUMBER()` 配合 `PARTITION BY`
+   - 使用子查询配合 `GROUP BY` 和 `MAX()`
+
+4. 选择一种方法并实现它。**让你的 AI 解释它是怎么工作的。**
+
+5. 将结果转换为字典（category → transaction_id）
+
+6. 运行 `mise run test`
+
+**你会注意到：**
+
+这需要更高级的 SQL。在这里需要帮助是正常的——这正是 AI 辅助开发的意义所在。
+
+> **关键洞察：** 像 `ROW_NUMBER() OVER (PARTITION BY category ORDER BY amount DESC)` 这样的窗口函数是在分组中找到"最佳"行的强大工具。
+
+---
+
+### 练习 6：运行所有测试并验证
+
+**目标：** 确保所有东西一起工作。
+
+**要做的事：**
+
+1. 运行完整的测试套件：
+   ```bash
+   mise run test
+   ```
+
+2. 所有 3 个测试都应该通过：
+   - `test_main_returns_dict` — main() 返回一个字典
+   - `test_main_has_all_categories` — 包含所有 6 个类别
+   - `test_main_correct_max_expenses` — 找到正确的 transaction ID
+
+3. 如果有测试失败，把错误信息分享给你的 AI，迭代直到通过
+
+**你会注意到：**
+
+`main()` 函数将你所有的实现串联在一起。每一步都为下一步提供输入——这就是分而治之的力量。
+
+---
+
+## 反思：我们学到了什么？
+
+让我们退后一步，思考你练习了什么：
+
+**AI 协作技能：**
+- 带着上下文清晰描述任务（文件格式、列名、预期输出）
+- 请求解释，而不只是代码
+- 用错误信息迭代
+
+**问题解决方法：**
+- 将复杂任务拆分成 4 个简单步骤
+- 分别测试每个步骤
+- 通过通过的测试建立信心
+
+**技术接触：**
+- Python 项目结构（packages、pyproject.toml）
+- 现代包管理（uv）
+- 用 Polars 进行数据分析
+- 在 Python 中使用 SQL 查询
+
+技术细节会淡化，但方法会留在你身上。
+
+---
+
+## 导师寄语
+
+**为什么这个练习很重要：**
+
+我设计这个练习，故意让你稍微走出舒适区。当你面对陌生技术时，你的本能可能是感到不知所措，或者只是不断复制粘贴代码直到它能用。
+
+但有更好的方法：**与 AI 进行结构化协作**。
+
+你在这里练习的方法适用于任何技术：
+
+1. **清晰描述** — 给 AI 完整的上下文：输入、输出、约束条件
+2. **问"为什么"** — 不只是拿代码；要理解它
+3. **迭代测试** — 让失败的测试指导你的进度
+4. **分而治之** — 把大问题拆分成小的、可测试的部分
+
+**关键洞察：**
+
+- 4 步拆解（load → preview → filter → aggregate）才是真正的课程。这种分而治之的思维到处都适用。
+- 测试不只是用来检查正确性的——当你探索陌生领域时，它们是你的路线图。
+- 不知道是可以的。重要的是知道如何找出答案。
+
+**下一步：**
+
+把这个方法应用到你遇到的下一个陌生库或框架上。注意当你有效地与 AI 协作时，你能多快地变得高效。
+
+---
+
+## 快速参考
+
+**设置命令：**
+```bash
+mise run venv-create   # 创建虚拟环境 (uv venv)
+mise run inst          # 安装依赖 (uv sync --all-extras)
+mise run test          # 运行测试 (.venv/bin/pytest tests)
 ```
-cd /path/to/repo
-claude
-/teach-start
 
-```
+**关键文件：**
+- `expense_analyzer/impl.py` — 你的实现（你要编辑的文件）
+- `expense_analyzer/impl_example.py` — 参考实现（只在卡住时查看）
+- `tests/test_impl.py` — 验证你实现的测试
+- `expense.tsv` — 示例数据文件
 
-**6 个命令：**
+**Polars 资源：**
+- Polars 文档：https://docs.pola.rs/
+- SQL 接口指南：https://docs.pola.rs/user-guide/sql/intro/
 
-- `` /teach-start `` — 开始引导学习
-- `` /teach-code `` — 写代码 + 学习笔记
-- `` /teach-explain `` — 提问和解释
-- `` /teach-debug `` — 调试 + debug 报告
-- `` /teach-brainstorm `` — 头脑风暴
-- `` /teach-check `` — 检查和提交作业
+---
 
-**中文版命令：**
+## 参考实现
 
-- `` /teach-start-cn ``
-- `` /teach-code-cn ``
-- `` /teach-explain-cn ``
-- `` /teach-debug-cn ``
-- `` /teach-brainstorm-cn ``
-- `` /teach-check-cn ``
+如果你完全卡住了，可以查看 `expense_analyzer/impl_example.py` 获取一个可工作的解决方案。
 
-**Session 恢复：**
+**但是请：**
+- 先尝试自己实现每个函数
+- 在查看解决方案之前先问你的 AI 要提示
+- 自己敲代码——不要复制粘贴
+- 确保你理解*为什么*每一行代码都能工作
 
-```
-claude -c    # 继续上一个 session
-claude -r    # 从历史记录中选择 session
-
-```
-
-**切换 model：**
-
-```
-/model haiku    # 日常学习用，省 token
-/model sonnet   # 复杂问题用
-
-```
-
-**Key files：**
-
-- `` TICKET.md `` — 任务入口，找 GitHub 链接
-- `` README.md `` — 详细教程
-- `` RESULT.md `` — 作业提交文件（由 /teach-check 生成）
-- `` ./tmp/notes/ `` — AI 生成的学习笔记
-- `` ./notes/ `` — 你整理后的正式笔记
+目标是学习，而不只是完成练习。

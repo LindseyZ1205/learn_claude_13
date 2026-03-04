@@ -3,7 +3,9 @@ name = "learn_claude_code_101"
 version = "0.1.1"
 requires-python = ">=3.12,<4.0"
 dependencies = [
-    "streamlit>=1.52.2",
+# TODO: Uncomment the line below and run `uv sync` to install Polars
+    "polars>=1.36.1,<2.0.0",
+    "pytest>=8.4.2,<9.0.0",
 ]
 
 [tool.setuptools.packages.find]
