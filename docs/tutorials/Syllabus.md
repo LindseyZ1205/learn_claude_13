@@ -31,3 +31,7 @@ Shifting from input to output, learners direct where the AI writes its results u
 ## 08-Choosing-Models
 
 With basic skills covered, learners now optimize their workflow by choosing the right AI model. Explains the three models (Opus, Sonnet, Haiku) as colleagues of different seniority, their capability-vs-quota tradeoffs, and why Haiku suffices for most learning tasks. The hands-on exercise uses `/model` to switch to Haiku and verifies the change in `.claude/settings.json`.
+
+## 09-Editing-Messages
+
+Addresses the pain of composing long, detailed prompts in a tiny chat input box. Teaches the "message file" approach — drafting prompts in `.claude/claude-code-messages.md` with full editor power (syntax highlighting, undo, navigation) before pasting into Claude Code. The hands-on exercise uses a sample message file to ask Claude Code a question. Also covers Ctrl+C to clear input.
