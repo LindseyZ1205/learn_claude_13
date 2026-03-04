@@ -1,16 +1,16 @@
-# Getting to Know the EasyScale Academy AI-Native Teaching System
+# Getting to Know the AI-Native Teaching System
 
 ## Objective
 
-Get familiar with EasyScale Academy's AI-Native teaching system — specifically the 6 `/teach-*` commands and the 3-Terminal workflow. This system will be part of everything you learn going forward, so spend 10 minutes getting comfortable with it now and every future lesson will go smoother.
+Get familiar with the AI-Native teaching system — specifically the 6 `/teach-*` commands and the 3-Terminal workflow. This system will be part of everything you learn going forward, so spend 10 minutes getting comfortable with it now and every future lesson will go smoother.
 
-Read the tutorial: [EasyScale Academy's AI-Native Project-Based Learning System](https://github.com/easyscale-academy/learn_claude_code_101-project/tree/14-AI-Native-Learning-System/)
+Read the tutorial: [AI-Native Project-Based Learning System](https://github.com/easyscale-academy/learn_claude_code_101-project/tree/14-AI-Native-Learning-System/)
 
 ---
 
 ## What You Need to Do
 
-1. **Read the full tutorial** — Go through `EasyScale Academy's AI-Native Project-Based Learning System` end to end, paying special attention to the 6 commands and the 3-Terminal workflow
+1. **Read the full tutorial** — Go through `AI-Native Project-Based Learning System` end to end, paying special attention to the 6 commands and the 3-Terminal workflow
 2. **Lock in the core workflow** — Start a lesson with `/teach-start`, submit your work with `/teach-check`
 3. **Know the three command categories** — Learning: `/teach-explain`. Doing: `/teach-code`, `/teach-debug`, `/teach-brainstorm`
 4. **Get ready to use it** — You'll apply this system starting with your very next mini project

@@ -1,4 +1,4 @@
-# EasyScale Academy's AI 原生基于项目的学习系统
+# AI 原生基于项目的学习系统
 
 用 AI 做项目、边做边学——这可能是效率最高、体验最好、效果也最好的学习方式。
 
@@ -8,7 +8,7 @@
 
 你刚刚体验了一种全新的学习方式：不是先看视频、再做笔记、最后写代码，而是**直接动手做项目，所有需要的知识边做边学**。
 
-这不是偶然的体验，而是 EasyScale Academy 专门设计的 **AI Native 教学系统**。这套系统的核心理念是：
+这不是偶然的体验，而是这套专门设计的 **AI Native 教学系统**。这套系统的核心理念是：
 
 - **项目优先**：每个学习单元都是一个真实可运行的 mini project
 - **AI 辅助**：6 个 `` /teach-* `` 命令覆盖学习全流程
@@ -73,7 +73,7 @@
 - **Objective** — 这个任务要学什么、做什么
 - **Actionable Items** — 具体要完成的步骤
 - **Checklist** — 自查清单
-- **GitHub 链接** — 指向对应的 mini project 目录
+- **GitHub 链接** — 指向对应的 branch（每个 branch 就是一个独立的 mini project）
 
 **你要做的第一件事**：找到 GitHub 链接，点进去看看这个 mini project 长什么样。
 
@@ -82,20 +82,21 @@
 在开始之前，做好这几件事：
 
 1. **Fork repo** — 把导师的 repo fork 到你自己的账号下
-2. **创建新 branch** — 以当前 branch 为基础，创建一个你自己的 branch（这样怎么搞都不会搞砸原来的代码，大不了切回去）
-3. **添加导师为 Collaborator** — 最好给 Editor 权限，这样导师可以方便地查看进度、提供帮助、检查作业
-4. **开 GitHub Codespaces** — 在你的新 branch 上启动 Codespaces。**重要提示**：不用的时候记得关机！虽然忘记关机会在 30 小时后自动关闭，但这会白白浪费 30 分钟的额度。每月免费额度只有 60 小时，省着点用。如果你用得越来越多，建议买个 $4/月的 GitHub Pro 订阅，或者准备一台 Mac（MacBook Air、MacBook Pro、Mac mini、Mac Studio 都可以）在本地开发
+2. **切换到项目 branch** — 每个 mini project 都在自己的 branch 上。切换到对应的 branch，repo 根目录就是当前项目的文件
+3. **创建个人 branch** — 以项目 branch 为基础，创建一个你自己的 branch（这样怎么搞都不会搞砸原来的代码，大不了切回去）
+4. **添加导师为 Collaborator** — 最好给 Editor 权限，这样导师可以方便地查看进度、提供帮助、检查作业
+5. **开 GitHub Codespaces** — 在你的 branch 上启动 Codespaces。**重要提示**：不用的时候记得关机！虽然忘记关机会在 30 小时后自动关闭，但这会白白浪费 30 分钟的额度。每月免费额度只有 60 小时，省着点用。如果你用得越来越多，建议买个 $4/月的 GitHub Pro 订阅，或者准备一台 Mac（MacBook Air、MacBook Pro、Mac mini、Mac Studio 都可以）在本地开发
 
-### Mini Project 目录结构
+### 项目结构（按 Branch 组织）
 
-每个 mini project 目录下，你需要关注的文件只有两个：
+每个 branch 就是一个 mini project。在 repo 根目录下，你需要关注的文件只有两个：
 
 - **README.md** — 详细的教程，告诉你要学什么概念、做哪些练习、怎么自查和提交作业
 - **RESULT.md** — 你完成任务后用 `` /teach-check `` 生成的作业提交文件
 
-**给中国学生的提示**：有些 mini project 会有中文版教程 **README-cn.md**（不保证每个都有）。如果有中文版，你可以自己读，也可以让 AI 帮你解读。
+**给中国学生的提示**：有些 branch 会有中文版教程 **README-cn.md**（不保证每个都有）。如果有中文版，你可以自己读，也可以让 AI 帮你解读。
 
-其他文件（如 CLAUDE.md、TEACHING.md 等）是给 AI 和导师用的，你不需要主动去读。
+根目录下的其他文件（如 CLAUDE.md、TEACHING.md 等）是给 AI 和导师用的，你不需要主动去读。
 
 ### 6 个 /teach-* 命令
 
@@ -236,7 +237,7 @@
 **Terminal 1 — 学**
 
 ```
-cd /path/to/mini-project
+cd /path/to/repo
 claude
 /teach-start
 ```
@@ -247,7 +248,7 @@ claude
 **Terminal 2 — 做**
 
 ```
-cd /path/to/mini-project
+cd /path/to/repo
 claude
 /teach-code ...
 /teach-debug ...
@@ -263,7 +264,7 @@ claude
 **Terminal 3 — 运行**
 
 ```
-cd /path/to/mini-project
+cd /path/to/repo
 python app.py
 streamlit run app.py
 pytest
@@ -309,8 +310,8 @@ Haiku 速度快、成本低，解决学习中遇到的问题绰绰有余。遇�
 
 **What to do:**
 
-1. 找到一个新的 mini project 的 TICKET.md
-2. 按照上面说的步骤准备工作环境（Fork、Branch、Codespaces）
+1. 切换到新 mini project 的 branch，打开 TICKET.md
+2. 按照上面说的步骤准备工作环境（Fork、切换 branch、Codespaces）
 3. 开 3 个 terminal，分别用于学、做、运行
 4. Terminal 1 输入 `` /teach-start ``，跟着 AI 引导学习
 5. Terminal 2 用 `` /teach-code `` 写代码、用 `` /teach-debug `` 解决 bug
@@ -406,7 +407,7 @@ Haiku 速度快、成本低，解决学习中遇到的问题绰绰有余。遇�
 
 这套系统教的不只是某个技术，更是**如何用 AI 学习**。
 
-掌握了这套方法，你可以自学任何技术。Python、Go、Kubernetes、机器学习——流程都是一样的：找到 mini project、开 3 个 terminal、学做分离、沉淀笔记。
+掌握了这套方法，你可以自学任何技术。Python、Go、Kubernetes、机器学习——流程都是一样的：切换到项目 branch、开 3 个 terminal、学做分离、沉淀笔记。
 
 会用 AI 辅助学习和工作，是未来的基本功。这不是作弊，而是新时代的"读写能力"。
 
@@ -420,7 +421,7 @@ Haiku 速度快、成本低，解决学习中遇到的问题绰绰有余。遇�
 
 **最后**
 
-如果你有任何建议或反馈，欢迎发邮件到 [team@easyscalecloud.com](mailto:team@easyscalecloud.com)。
+如果你有任何建议或反馈，欢迎提 issue 或联系你的导师。
 
 这套系统还在不断改进，你的反馈会帮助我们做得更好。
 
@@ -431,7 +432,7 @@ Haiku 速度快、成本低，解决学习中遇到的问题绰绰有余。遇�
 **开始学习：**
 
 ```
-cd /path/to/mini-project
+cd /path/to/repo
 claude
 /teach-start
 
