@@ -1,3 +1,13 @@
+# Currency Converter Project
+
+A simple currency converter local web app built with Streamlit and Python for teaching vibe coding purpose.
+
+## Context Files
+
+- Role & Behavior: @.claude/MENTOR.md
+- Tutorial: @README.md
+- Task Card: @TICKET.md
+
 ## Development Setup
 
 **Package Manager:** uv (via mise)
@@ -11,3 +21,4 @@
 - `mise run venv-create` - Create Python virtual environment
 - `mise run venv-remove` - Remove virtual environment
 - `mise run inst` - Install Python dependencies
+- `mise run app` - Run Streamlit app locally
