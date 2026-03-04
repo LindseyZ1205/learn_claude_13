@@ -1,223 +1,328 @@
-# 理解上下文（Context）
+# 货币转换应用
 
-> 学习什么是上下文，为什么它很重要，以及如何有效地管理它以从 Claude Code 获得更好的结果。
+> 你的第一次 "vibe coding" 体验：不用自己写代码就能构建一个真实的应用。
 
-## 为什么这很重要
+![Currency Converter App](./img/13-Currency-Converter-App/13-Currency-Converter-App-1.png)
 
-想象你在 Claude Code 中讨论营养计划设计。你讨论不同的食物、它们的健康益处、卡路里计数，并一起做出决策。对话跨越 20 多次交换。
+## 概览
 
-然后，在同一个会话中，你问 Claude 一个完全不相关的问题："我如何调试这个 Python 错误？"
+恭喜！你刚刚安装了 Claude Code。现在呢？
 
-你注意到 Claude 的回答感觉……不对劲。不那么详细。不如平常有帮助。这不是因为 Claude 变笨了。这是因为 Claude 的注意力被分散了。
+在这个练习中，你将构建一个完整功能的货币转换应用 — 是的，一个真实的应用，有 UI 可以在浏览器中运行。最令人兴奋的是：**你不需要懂如何编码**。
 
-你输入的每一个词，Claude 给出的每一个响应，你引用的每一个文件 — 它们都加起来。在某个时刻，Claude 有这么多信息要处理，以至于真正重要的东西被埋没了。
+但等等，这不是魔法。AI 为你构建什么取决于**你如何与它沟通**。这是你今天要学到的最重要的课程。
 
-这就是关于**上下文** — Claude 此刻正在处理的全部信息。
+把 AI 想象成一位刚加入你团队的超级人才。他们能做出令人惊艳的工作，但前提是你给出清晰的 instructions。说 "给我做点酷的东西"，你会得到……什么都可能。说 "这是我确切需要的东西，包括所有细节"，你会得到正是你想象的东西。
 
-## 什么是上下文？
+## 学习目标
 
-**上下文**是 Claude 现在能"看到"的一切：
+在 AI-assisted development 时代，bottleneck 已经转变。最难的部分不再是 "how to implement" — 而是 "what to implement"。用 natural language 清晰表达你想要什么的能力，正在变得比死记 syntax 更有价值。这个练习通过直接体验教你这项基本技能。
 
-- 你在这次对话中的之前问题
-- Claude 之前的答案
-- 你要求 Claude 阅读的文件
-- 系统提示词（来自斜杠命令）
-- 任何你粘贴的文本
+在完成这个练习后，你将：
 
-把它想象成你大脑的工作记忆。你可以在脑子里保留很多信息，但有一个限制。如果你不断添加更多信息，某些东西会被遗忘。
+1. **体验 "vibe coding" 的力量** — 通过描述你想要的东西来构建应用
+2. **理解为什么 clear requirements 很重要** — 通过动手对比实验
+3. **学习实用技巧** — 当不确定要什么时，如何让 AI 帮助你理清自己的想法
 
-## 上下文窗口
+> **注意：** 这个练习不是关于学习 Python 或 Streamlit。而是关于学习如何有效地与 AI 工具协作。
 
-Claude 有一个**上下文窗口** — 它一次能处理的最大信息量。
+## 前置条件
 
-把它想象成电脑上的 RAM：
-- 大小有限
-- 你正在使用的所有东西都占用空间
-- 当它满时，性能会下降
+- Claude Code 已安装且可用（你应该能在 terminal 中运行 `claude`）
+- 对使用 terminal 有基本熟悉度（cd、ls 等）
+- 就这些！不需要任何编程经验。
 
-Claude 的上下文窗口很大（200,000 tokens），但不是无限的。每次对话都会占用它。
+## 你将构建什么
 
-## 什么消耗上下文？
+一个简单但功能完整的货币转换器，可以：
+- 让你输入金额（如 100）
+- 选择源 currency（如 USD）
+- 选择目标 currency（如 EUR）
+- 立即显示转换结果
 
-你会话中的一切都计入你的上下文：
+这是一个小应用，但它是一个**真实的应用** — 对初学程序员来说需要花费数小时甚至数天才能完成的那种。你将在几分钟内让它运行起来。
 
-```
-+--------------------------------------+
-| 系统提示词（斜杠命令）               | ~500 tokens
-+--------------------------------------+
-| 你的第一个问题                       | ~50 tokens
-| Claude 的第一个答案                  | ~200 tokens
-+--------------------------------------+
-| 你的第二个问题                       | ~60 tokens
-| Claude 的第二个答案                  | ~180 tokens
-+--------------------------------------+
-| 你要求 Claude 阅读的文件             | ~1,000 tokens
-+--------------------------------------+
-| 你的第三个问题                       | ~70 tokens
-| Claude 的第三个答案                  | ~220 tokens
-+--------------------------------------+
-| 总计使用中：~2,280 tokens            |
-| 剩余：~197,720 tokens (98%)          |
-+--------------------------------------+
+---
+
+## 参考实现：先看最终目标
+
+在开始练习之前，运行参考实现来看看一个精致、设计良好的应用是什么样的：
+
+```bash
+streamlit run app-example.py
 ```
 
-每次交换都会加起来。小贡献变成大问题。
+这是**导师的参考实现** — 这个项目的黄金标准。用它作为视觉参考来对比：
 
-## 长上下文的问题
+- UI 看起来有多干净
+- 错误处理如何工作
+- 界面如何组织
+- currencies 如何显示
 
-### 问题 1：上下文压力和压缩
+**为什么先做这个？** 如果看不到最终目标，你不会知道你的练习 1 结果是平庸还是优秀。用 `app-example.py` 作为"做得好"的样子的参考。
 
-当你的上下文接近限制时，Claude 会自动压缩历史记录。它试图保留最重要的信息并压缩其余部分。
+---
 
-但这里有个问题：**Claude 不知道什么对你很重要。**
+## 核心概念
 
-它可能压缩掉你需要的唯一关键细节。结果？Claude 给你不完整的答案，因为它忘记了关键上下文。
+在深入练习之前，让我们理解使 AI-assisted development 有效的核心思想。
 
-### 问题 2：Token 浪费
+### Clarity-Quality 关系
 
-每次交换都消耗 token。如果你的会话很大，但你的新问题与旧讨论无关，你就在为你没有使用的信息付费。
+你沟通得多清楚和 output 多好之间存在直接关系：
 
-例子：
-- 你花了 10,000 tokens 讨论数据库设计
-- 现在你问 CSS 样式问题
-- Claude 仍然需要处理数据库讨论中的所有 10,000 tokens
-- 成本：~10,000 tokens，用于与你的问题无关的上下文
+- **Vague input** → Unpredictable output（AI 用假设填补空白）
+- **Clear input** → Precise output（AI 准确交付你指定的内容）
+- **Iterative discovery** → Personalized output（你通过对话改进 requirements）
 
-这就像为了了解一个章节而付钱让某人给你读整本历史书。
+这不仅限于 AI — 这对任何 collaboration 都适用。但与 AI 协作时，这个效果被放大，因为 AI 无法读心。它只能基于你明确告诉它的内容工作。
 
-## 为什么管理会话很重要
+### 与 AI 协作的三种方法
 
-这就是为什么**管理会话**教程很重要。会话让你能够：
+**方法 1：Direct Request（快速草率）**
+- 给出最小 prompt，让 AI 做假设
+- 适合：Quick experiments、探索可能性、low-stakes tasks
+- 风险：Output 可能与你的 mental picture 不匹配
 
-- **从头开始** — 新会话 = 干净的上下文
-- **保持专注** — 一次对话 = 一个问题
-- **需要时恢复** — 使用 `-c` 或 `-r` 在需要旧上下文时返回
+**方法 2：Clear Specification**
+- 预先写好详细 requirements，然后让 AI implement
+- 适合：当你已经确切知道想要什么
+- 风险：需要很多人跳过的 upfront thinking
 
-会话是你有效管理上下文的工具。
+**方法 3：Interview Technique**
+- 在构建之前请 AI interview 你关于 requirements
+- 适合：当你有粗略想法但还没想清楚细节
+- 好处：AI 问出你自己想不到的 questions
 
-## 解决方案：文档策略
+大多数现实 tasks 属于方法 3。你有粗略想法，但细节 fuzzy。Interview technique 让你通过对话发现 clarity。
 
-这里的关键洞察：**不要保留上下文 — 提取它。**
+### 为什么 Requirements 比 Code 更重要
 
-与其依赖你的会话历史，不如创建一个文档：
+在传统编程中，bottleneck 是 "how do I implement this?"。你需要知道 syntax、libraries 和 patterns。
 
-1. 与 Claude 进行一次专注的对话
-2. 完成后，要求 Claude 将关键要点总结成一个**精简文档**
-3. 将该文档保存到你的项目
-4. 在未来的会话中，引用该文档而不是依赖历史
+在 AI-assisted development 中，bottleneck 转变为 "what exactly do I want?"。你能越清晰地描述目标，AI 就能越好地 implement。这就是为什么学习清晰思考和准确沟通现在是核心技能。
 
-例子：
+---
+
+## 练习
+
+### 练习 1：一句话方法
+
+**目标：** 看看当你给 AI 一个模糊 request 时会发生什么。
+
+**怎么做：**
+
+1. 打开 terminal，navigate 到这个 project folder
+2. 输入 `claude` 启动 Claude Code
+3. 输入这个 prompt（或用你自己的话类似地表达）：
+
 ```
-你：根据我们的讨论，我认为关键要点是：
-- 低卡路里但好吃的食物
-- 简易的准备方法
-- 我选择尝试的食物
-
-请创建一个精简 markdown 文档（300-500 字）总结关键建议和我选择的食物。
-格式要漂亮，因为我要把它保存为 docs/nutrition-plan.md。
-
-Claude：[生成精简总结 markdown]
+/teach-code I need a currency converter tool. Help me build it.
 ```
 
-下一个会话：
+4. 让 Claude 开始工作。它可能会：
+   - 问你一些问题，或者
+   - 直接根据假设开始构建
+
+5. **观察结果。** 问自己：
+   - 它是否构建了你想象的东西？
+   - 它是否使用了你预期的 technology？
+   - UI 是否看起来像你想象的那样？
+   - 是否包含你关心的 currencies？
+
+**你可能会注意到：**
+
+结果……还可以。它能用。但可能不完全是你想的。也许它是一个 command-line tool，而你想要一个 web app。也许它只支持 USD 和 EUR。也许 interface 看起来和你想的不一样。
+
+这不是 Claude 的错。**Claude 确实构建了你要求的东西 — 只是你的 request 不够 specific。**
+
+> **关键洞察：** Vague input = 不可预见的 output。AI 很强大，但读不了你的心思。
+
+---
+
+### 练习 2："Clear Spec" 方法
+
+**目标：** 看看当你提供 clear requirements 时会有多大的差异。
+
+**怎么做：**
+
+1. 启动一个**新的** Claude Code session（再输入一次 `claude`，或用 `/clear` 重置）
+2. 这次，使用这个 prompt：
+
 ```
-cat docs/nutrition-plan.md
-[继续，上下文干净，没有历史包袱]
+/teach-code READ app-spec.md to understand the currency converter app requirement, then write the python app at app.py, and teach me how to run it.
 ```
 
-## 手动上下文压缩如何工作
+3. 观看 Claude 工作。它会：
+   - 读取 spec file（其中包含详细 requirements）
+   - 根据这些确切 specifications 构建应用
+   - 解释如何运行它
 
-你可以控制压缩，而不是让 Claude 自动做：
+4. **运行应用**，使用 Claude 给你的命令（可能是 `streamlit run app.py`）
 
-1. **识别什么重要** — 告诉 Claude："我们讨论的哪些部分最重要？"
-2. **要求压缩** — "请写一个 200 字的摘要，重点放在[特定方面]"
-3. **引用摘要** — 在未来的会话中，只需引用文档
+5. **与练习 1 比较结果：**
+   - 是否更接近上面截图中看到的？
+   - 是否包含所有 5 种 currencies（USD、CNY、EUR、GBP、JPY）？
+   - UI 是否符合 spec？
 
-Claude 不需要重新阅读所有内容。它可以阅读压缩版本并保持专注。
+**你会注意到：**
 
-## 何时需要长上下文
+结果更加 polished 和 predictable。它完全符合 spec。UI elements 在应该的位置。currencies 正确。转换 formula 按预期工作。
 
-并非每项任务都需要短上下文。长上下文在以下情况下很有价值：
+> **关键洞察：** Clear requirements = high-quality results。你花在思考想要什么上的时间永远不会浪费。
 
-- **构建复杂系统** — 你需要看到完整的架构
-- **一致的叙述** — 故事需要连续性（比如写小说）
-- **调试复杂问题** — 你需要看到所有代码交互
-- **协作设计** — 多个决策相互依赖
+**随意探索 `app-spec.md`** — 打开它，看看什么样的 requirement document 是好的。不复杂，只是 clear 和 specific。
 
-在这些情况下，使用更长的会话。但即便如此，也要考虑：
-- 分解为专注的阶段（每个阶段一个会话）
-- 维护 `docs/` 文件夹，里面放关键决策
-- 定期要求 Claude 总结进度
+---
 
-## 动手练习：创建你的第一个文档
+### 练习 3：让 AI 帮你思考
 
-让我们在一个完整的练习中实践文档化策略。
+**目标：** 学习当不确定想要什么时如何理清自己的想法。
 
-**任务：食物推荐**
+这里的关键是：大多数人无法从零开始写出像 `app-spec.md` 这样 clear 的 spec。这完全正常！**在和 AI 交谈之前，你不需要确切知道你想要什么。**
 
-1. **启动一个 Claude Code 会话：** `claude`
+有更好的方法：**让 AI interview 你**。
 
-2. **进行一次随意的对话**（5-8 次交换）：
-   - 问：`我想吃得更健康。你能推荐一些低卡路里但好吃的食物吗？我喜欢[你的食物偏好]。`
-   - 提出关于营养、味道、准备方法的后续问题
-   - 讨论推荐
-   - 做出关于尝试哪些食物的决定
+**怎么做：**
 
-3. **要求 Claude 创建文档**（一个完整的提示）：
-   ```
-   根据我们的讨论，我认为最重要的要点是：
-   - 低卡路里但真的好吃的食物
-   - 简易的准备方法
-   - 我选择尝试的具体食物
+1. 启动一个**新的** Claude Code session
+2. 使用这个 prompt：
 
-   请创建一个精简 markdown 文档（300-500 字）总结：
-   1. 我们讨论过的关键食物推荐
-   2. 为什么这些食物是好选择
-   3. 我选择尝试的具体食物
+```
+/teach-brainstorm I want to build a currency converter app that converts amounts between different currencies based on exchange rates. I want to build it in Python and run it locally. Help me figure out the detailed spec by asking me questions.
+```
 
-   格式要漂亮，因为我要把它保存为 docs/my-nutrition-plan.md
-   ```
+3. **回答 Claude 的问题。** 它可能会问：
+   - "Which currencies do you want to support?"
+   - "Do you want a command-line interface or a web UI?"
+   - "Should exchange rates be hardcoded or fetched from an API?"
+   - "What should happen if the user enters invalid input?"
 
-4. **复制 Claude 的响应**并将其保存为项目中的 `docs/my-nutrition-plan.md`
+4. **做出决定。** 不要想太多 — 根据你的偏好直接回答。
 
-5. **将文档链接发送给你的导师**作为完成练习的证明
+5. **审查生成的决策文档。** Claude 会根据你的回答在 `./tmp/notes/` 生成一个决策文档。检查它是否 capture 了你讨论的内容。
 
-   例子："我完成了这个练习。这是我的文档：docs/my-nutrition-plan.md"
+**你会学到：**
 
-**你在练习什么：**
-- 进行有意义的对话
-- 认识何时将历史转换为文档
-- 创建可重用的、上下文高效的文档
-- 为新会话做准备（旧上下文消失了，但文档保留下来）
+你刚刚创建了一份 clear requirement document，而不知道怎样写！AI 问了 right questions，你提供了 domain knowledge（你想要什么）。一起，你们创建了两者单独都做不了的东西。
+
+> **关键洞察：** 如果你无法写 spec，让 AI 通过对话帮你发现你想要什么。Interview technique 有效是因为 AI 知道该问什么 questions，而你知道你倾向的答案。
+
+---
+
+## 反思：我们学到了什么？
+
+让我们退一步，思考刚才发生了什么：
+
+**练习 1（Vague Input）**
+- Input quality：一句话，最少细节
+- Output quality：Unpredictable，"good enough"
+
+**练习 2（Clear Spec）**
+- Input quality：详细 requirements document
+- Output quality：Precise，完全符合预期
+
+**练习 3（Interview Technique）**
+- Input quality：Started vague，通过 Q&A became clear
+- Output quality：High quality，个性化到你的选择
+
+**模式很清楚：** Better input = Better output。
+
+但这里是真正的洞察：**你不必从 perfect requirements 开始**。你可以：
+1. 从粗略想法开始
+2. 让 AI 通过 questions 帮你改进
+3. 记录改进后的 requirements
+4. 使用这些 requirements 来构建伟大的东西
+
+这是 effective AI collaboration 的本质。AI 增强了你带来的东西。带来 clarity（或发现 clarity 的意愿），你会得到惊人的结果。
+
+---
+
+## Mentor 的话
+
+**为什么这个练习重要：**
+
+我见过数百人与 AI 工具的痛苦过程，90% 的时候，问题不在 AI — 而在于人们怎样与它沟通。他们输入一些 vague 的东西，得到平庸 results，然后得出结论 "AI 没那么有用"。
+
+但这是真相：**AI 像一面镜子。它反映了你思维的 clarity（或 confusion）。**
+
+真正的技能不是关于创作 perfect "prompt"（那个词被过度使用了）。而是关于 **clear communication** — 你能否描述：
+
+1. **你想构建什么** — goal、features、behavior
+2. **你期望它如何工作** — files 应该去哪里，使用什么 technology，output 应该是什么样的
+
+这听起来简单，但很难！它要求你成为一个**清晰的思考者**。这里是令人不适的真相：大多数人在开始和 AI 交谈前还没想清楚他们真正想要什么。他们脑子里有个 vague 想法，期望 AI 读心术。
+
+**但你不必天生就是一个"clear thinker"**
+
+这是今天最重要的课程：**你可以用 AI 来帮助你清晰思考**。
+
+Interview technique（练习 3）是秘密武器。当你请 AI interview 你关于 requirements 时，魔法发生了：
+
+- AI 问出 structured 的 questions，你自己想不到
+- 你被迫做出你一直在回避的决定
+- 你的 vague 想法变成了 concrete requirements
+- 最后，你有了 clear spec — 即使你最初无法从零开始写
+
+这是真正的绝招：**用 AI 成为清晰的思考者，然后用这种 clarity 从 AI 获得更好的结果**。
+
+**你体验过的三种方法：**
+
+- **Direct request（练习 1）：** 用于 quick experiments，low-stakes tasks
+- **Clear spec（练习 2）：** 当你已经确切知道想要什么
+- **Interview technique（练习 3）：** 当你有想法但还没想清楚细节
+
+大多数现实 tasks 属于第三类。你有粗略想法，但细节 fuzzy。不要假装否则 — embrace 它，让 AI 帮你理清。
+
+**关于 "vibe coding" 的几句话：**
+
+"Vibe coding" 这个词很俏皮，但技能是真实的。在 AI 时代，清晰表达你想要什么的能力 — 用 natural language — 变得比死记 syntax 更有价值。
+
+这不意味着编程知识无用。理解软件如何工作帮助你更好地与 AI 沟通。但 bottleneck 已转变：**最难的部分不再是 "how to implement" — 而是 "what to implement"。**
+
+你的工作是清晰地思考问题（或让 AI 帮你清晰思考）。AI 的工作是 implement solutions。当双方都做好自己的工作时，魔法发生。
+
+**后续步骤：**
+
+现在你体验过了这个 workflow，尝试将它应用于你自己的 projects：
+
+- 有学校 project？不要直接把作业丢给 AI。首先，理清你想构建什么。
+- 不确定想要什么？使用 interview technique。请 AI 帮你想清楚。
+- 得到平庸 results？不要怪 AI。问自己："我真的沟通清楚我想要什么了吗？"
+
+欢迎来到构建软件的未来。进入 barrier 从未如此之低 — 但**你清晰思考和沟通的能力比以往任何时候都更重要**。
+
+---
 
 ## 快速参考
 
-- **上下文** — Claude 目前正在处理的一切
-- **上下文窗口** — 最大容量（~200,000 tokens）
-- **上下文压力** — 当上下文满时，Claude 压缩（有丢失信息的风险）
-- **会话管理** — 保持对话专注，使用 `-c` 或 `-r` 来切换
-- **文档化** — 从对话中提取关键要点到可重用的文档
-- **手动压缩** — 要求 Claude 将重要信息压缩成精简摘要
+**启动 Claude Code：**
+```bash
+claude
+```
 
-## 导师的话：构建可持续的工作流
+**运行应用（Claude 构建后）：**
+```bash
+streamlit run app.py
+```
 
-在我早期使用 AI 的工作中，我会进行这些冗长、分散的对话。"我会把所有这些放在上下文中，"我想。然后我意识到我不记得我们决定了什么，Claude 也不记得 — 它被埋在 30,000 tokens 的聊天历史中。
+**重置对话：**
+```
+/clear
+```
 
-我用艰难的方式学到了：**上下文不是记忆。文档才是。**
+**继续上一个 session（如果你不小心按了 Ctrl+C）：**
+```bash
+claude -c
+```
 
-思维方式的转变：与其问"我如何将这个保留在上下文中？"，不如问"我如何将这个对话中的价值提取成我可以重用的东西？"
+**从 session history 恢复：**
+```bash
+claude -r
+```
 
-这改变了一切：
-- 对话变得更加专注
-- 我建立了一个有记录的决策知识库
-- 新会话很干净很快
-- 未来的我可以引用过去的工作而无需重新讨论
-
-我认识的最好的工程师都无情地实践这一点。他们不累积上下文；他们压缩它。他们不依赖记忆；他们系统地记录。
-
-这一个习惯 — 将对话转换为文档 — 将在你使用的每个工具中为你服务，而不仅仅是 Claude Code。
-
-## 进一步阅读
-
-- [Claude 上下文窗口文档](https://docs.anthropic.com/en/docs/about-claude/models/overview)
-- [提示工程最佳实践](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering)
+**关键文件：**
+- `app-spec.md` — requirement document（阅读以了解好的 spec 是什么样的）
+- `app.py` — app code（由 Claude 生成）
+- `rates.json` — exchange rate data（由 Claude 生成）
+- `app-example.py` — 参考实现（导师的黄金标准）

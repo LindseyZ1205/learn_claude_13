@@ -47,3 +47,7 @@ Teaches how Claude Code sessions work — each conversation is isolated and star
 ## 12-Understanding-Context
 
 Deepening the session concepts from Lesson 11, learners understand Claude's context window (~200K tokens), how every exchange consumes context, and the risks of context pressure and compression. Introduces the documentation strategy: extracting key conversation points into reusable markdown files. The hands-on exercise has learners conduct a discussion, then ask Claude to summarize it into a saved document.
+
+## 13-Currency-Converter-App
+
+The first "vibe coding" project — learners build a real currency converter web app without writing code themselves. Three exercises contrast vague prompts (unpredictable results), clear specs (precise results via `app-spec.md`), and the interview technique (AI-guided requirement discovery). After completion, learners understand why clear communication determines AI output quality and can apply all three approaches.

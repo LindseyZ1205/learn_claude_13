@@ -1,224 +1,328 @@
-# Understanding Context
+# Currency Converter App
 
-> Learn what context is, why it matters, and how to manage it effectively to get better results from Claude Code.
+> Your first "vibe coding" experience: Build a real app without writing code yourself.
 
-## Why This Matters
+![Currency Converter App](./img/13-Currency-Converter-App/13-Currency-Converter-App-1.png)
 
-Imagine you're chatting with Claude Code about designing a nutrition plan. You discuss different foods, their health benefits, calorie counts, and make decisions together. The conversation spans 20+ exchanges.
+## Overview
 
-Then, in the same session, you ask Claude a completely unrelated question: "How do I debug this Python error?"
+Congratulations! You've just installed Claude Code. Now what?
 
-You notice Claude's answer feels... off. Less detailed. Less helpful than usual. It's not that Claude got dumber. It's that Claude's attention is being divided.
+In this exercise, you'll build a fully functional currency converter app — yes, a real app with a user interface that runs in your browser. And here's the exciting part: **you don't need to know how to code**.
 
-Every word you type, every response Claude gives, every file you reference — they all add up. At some point, Claude has so much information to juggle that the really important stuff gets buried.
+But wait, this isn't magic. The quality of what AI builds for you depends entirely on **how you communicate with it**. This is the most important lesson you'll learn today.
 
-This is about **context** — the total information Claude is working with at any moment.
+Think of AI like a super-talented intern who just joined your team. They can do amazing work, but only if you give them clear instructions. Say "make me something cool" and you'll get... something. Say "here's exactly what I need, with all the details" and you'll get exactly what you envisioned.
 
-## What Is Context?
+## Learning Objectives
 
-**Context** is everything Claude can "see" right now:
+In the age of AI-assisted development, the bottleneck has shifted. The hardest part is no longer "how to implement" — it's "what to implement." The ability to clearly express what you want, in natural language, is becoming more valuable than memorizing syntax. This exercise teaches you that fundamental skill through direct experience.
 
-- Your previous questions in this conversation
-- Claude's previous answers
-- Files you've asked Claude to read
-- System prompts (from slash commands)
-- Any text you've pasted
+By the end of this exercise, you will:
 
-Think of it like your brain's working memory. You can hold a lot of information in your head, but there's a limit. If you keep adding more and more, something gets forgotten.
+1. **Experience the power of "vibe coding"** — building apps by describing what you want
+2. **Understand why clear requirements matter** — through a hands-on comparison experiment
+3. **Learn a practical technique** — how to let AI help you clarify your own ideas when you're not sure what you want
 
-## The Context Window
+> **Note:** This exercise is NOT about learning Python or Streamlit. It's about learning how to work effectively with AI tools.
 
-Claude has a **context window** — the maximum amount of information it can process at once.
+## Prerequisites
 
-Think of it like RAM on a computer:
-- Limited size
-- Everything you're actively using takes up space
-- When it fills up, performance degrades
+- Claude Code installed and working (you should be able to run `claude` in your terminal)
+- Basic familiarity with using the terminal (cd, ls, etc.)
+- That's it! No programming experience required.
 
-Claude's context window is large (200,000 tokens), but it's not infinite. And each conversation uses it up.
+## What You'll Build
 
-## What Consumes Context?
+A simple but functional currency converter that:
+- Lets you enter an amount (like 100)
+- Select a source currency (like USD)
+- Select a target currency (like EUR)
+- Shows you the converted result instantly
 
-Everything in your session counts toward your context:
+It's a small app, but it's a **real app** — the kind of thing that would take a beginner programmer hours or days to figure out. You'll have it running in minutes.
 
-```
-+--------------------------------------+
-| System Prompt (slash commands)       | ~500 tokens
-+--------------------------------------+
-| Your first question                  | ~50 tokens
-| Claude's first answer                | ~200 tokens
-+--------------------------------------+
-| Your second question                 | ~60 tokens
-| Claude's second answer               | ~180 tokens
-+--------------------------------------+
-| File you asked Claude to read        | ~1,000 tokens
-+--------------------------------------+
-| Your third question                  | ~70 tokens
-| Claude's third answer                | ~220 tokens
-+--------------------------------------+
-| Total in use: ~2,280 tokens          |
-| Remaining: ~197,720 tokens (98%)     |
-+--------------------------------------+
+---
+
+## Reference Implementation: See the Goal First
+
+Before you start the exercises, run the reference implementation to see what a polished, well-built app looks like:
+
+```bash
+streamlit run app-example.py
 ```
 
-Every exchange adds up. Small contributions become big problems.
+This is the **mentor's reference implementation** — the gold standard for this project. Use it as a visual anchor to compare:
 
-## Problems with Long Context
+- How clean the UI looks
+- How the error handling works
+- How the interface is organized
+- How the currencies are displayed
 
-### Problem 1: Context Pressure and Compression
+**Why do this first?** Without seeing the target, you won't know if your Exercise 1 result is mediocre or excellent. Use `app-example.py` as your reference for what "done well" looks like.
 
-When your context gets close to the limit, Claude automatically compresses the history. It tries to keep the most important information and condense the rest.
+---
 
-But here's the catch: **Claude doesn't know what's important to you.**
+## Key Concepts
 
-It might compress away the one crucial detail you needed. The result? Claude gives you incomplete answers because it forgot key context.
+Before diving into the exercises, let's understand the core ideas that make AI-assisted development effective.
 
-### Problem 2: Token Waste
+### The Clarity-Quality Relationship
 
-Each exchange costs tokens. If your session is huge but your new question is unrelated to the old discussion, you're paying the price for information you're not using.
+There's a direct relationship between how clearly you communicate and how good the output will be:
 
-Example:
-- You spent 10,000 tokens discussing database design
-- Now you ask about CSS styling
-- Claude still has to process all 10,000 tokens from the database discussion
-- Cost: ~10,000 tokens for context that's irrelevant
+- **Vague input** → Unpredictable output (AI fills in gaps with assumptions)
+- **Clear input** → Precise output (AI delivers exactly what you specified)
+- **Iterative discovery** → Personalized output (you refine requirements through conversation)
 
-That's like paying to have someone read you the entire history book when you only needed one chapter.
+This isn't unique to AI — it's true for any collaboration. But with AI, the effect is amplified because AI can't read your mind. It can only work with what you explicitly tell it.
 
-## Why Managing Sessions Matters
+### Three Approaches to Working with AI
 
-This is why the **Managing Sessions** tutorial is important. Sessions let you:
+**Approach 1: Direct Request (Quick & Dirty)**
+- Give a minimal prompt, let AI make assumptions
+- Good for: Quick experiments, exploring possibilities, low-stakes tasks
+- Risk: Output may not match your mental picture
 
-- **Start fresh** — New session = clean context
-- **Stay focused** — One conversation = one problem
-- **Recover when needed** — Use `-c` or `-r` to go back if you need old context
+**Approach 2: Clear Specification**
+- Write detailed requirements upfront, then ask AI to implement
+- Good for: When you already know exactly what you want
+- Risk: Requires upfront thinking that many people skip
 
-Sessions are your tool for managing context effectively.
+**Approach 3: Interview Technique**
+- Ask AI to interview you about requirements before building
+- Good for: When you have a rough idea but haven't figured out details
+- Benefit: AI asks questions you wouldn't think to ask yourself
 
-## The Solution: Documentation Strategy
+Most real-world tasks fall into Approach 3. You have a rough idea, but the details are fuzzy. The interview technique lets you discover clarity through conversation.
 
-Here's the key insight: **Don't keep context — extract it.**
+### Why Requirements Matter More Than Code
 
-Instead of relying on your session history, create a document:
+In traditional programming, the bottleneck was "how do I implement this?" You needed to know syntax, libraries, and patterns.
 
-1. Have a focused conversation with Claude
-2. When done, ask Claude to summarize the key points into a **concise document**
-3. Save that document to your project
-4. In future sessions, reference the document instead of relying on history
+With AI-assisted development, the bottleneck shifts to "what exactly do I want?" The clearer you can describe the goal, the better AI can implement it. This is why learning to think clearly and communicate precisely is now a core skill.
 
-Example:
+---
+
+## Exercises
+
+### Exercise 1: The "One-Liner" Approach
+
+**Goal:** See what happens when you give AI a vague request.
+
+**What to do:**
+
+1. Open your terminal and navigate to this project folder
+2. Start Claude Code by typing `claude`
+3. Type this prompt (or something similar in your own words):
+
 ```
-You: Based on our discussion about nutrition, I think the key points are:
-- Low-calorie options that taste good
-- Easy preparation methods
-- My chosen foods to try
-
-Please create a concise markdown document (300-500 words) summarizing the key
-recommendations and the foods I decided to try. Format it nicely so I can save
-it as docs/nutrition-plan.md.
-
-Claude: [Generates concise summary markdown]
+/teach-code I need a currency converter tool. Help me build it.
 ```
 
-In the next session:
+4. Let Claude do its thing. It will probably:
+   - Ask you some questions, OR
+   - Just start building something based on assumptions
+
+5. **Observe the result.** Ask yourself:
+   - Did it build what you imagined?
+   - Did it use the technology you expected?
+   - Does the UI look the way you wanted?
+   - Are the currencies you care about included?
+
+**What you'll likely notice:**
+
+The result is... okay. It works. But it might not be exactly what you had in mind. Maybe it's a command-line tool when you wanted a web app. Maybe it only supports USD and EUR. Maybe the interface looks different from what you imagined.
+
+This is not Claude's fault. **Claude built exactly what you asked for — which wasn't very specific.**
+
+> **Key insight:** Vague input = unpredictable output. AI is powerful, but it can't read your mind.
+
+---
+
+### Exercise 2: The "Clear Spec" Approach
+
+**Goal:** See the dramatic difference when you provide clear requirements.
+
+**What to do:**
+
+1. Start a **new** Claude Code session (type `claude` again, or use `/clear` to reset)
+2. This time, use this prompt:
+
 ```
-cat docs/nutrition-plan.md
-[Continue with clean context, no history baggage]
+/teach-code READ app-spec.md to understand the currency converter app requirement, then write the python app at app.py, and teach me how to run it.
 ```
 
-## How Manual Context Compression Works
+3. Watch Claude work. It will:
+   - Read the spec file (which contains detailed requirements)
+   - Build the app according to those exact specifications
+   - Explain how to run it
 
-You can take control of compression instead of letting Claude do it automatically:
+4. **Run the app** using the command Claude gives you (likely `streamlit run app.py`)
 
-1. **Identify what matters** — Tell Claude: "Which parts of our discussion are most important?"
-2. **Ask for condensing** — "Please write a 200-word summary focusing on [specific aspects]"
-3. **Reference the summary** — In future sessions, just reference the document
+5. **Compare the result** with Exercise 1:
+   - Is it closer to what you see in the screenshot above?
+   - Does it have all 5 currencies (USD, CNY, EUR, GBP, JPY)?
+   - Does the UI match the spec?
 
-Claude doesn't need to re-read everything. It can read the condensed version and stay focused.
+**What you'll notice:**
 
-## When You Need Long Context
+The result is much more polished and predictable. It matches the spec exactly. The UI elements are where they should be. The currencies are correct. The conversion formula works as expected.
 
-Not every task requires a short context. Long context is valuable when:
+> **Key insight:** Clear requirements = high-quality results. The time you spend thinking about what you want is never wasted.
 
-- **Building complex systems** — You need the full architecture visible
-- **Consistent narrative** — The story needs continuity (like writing a novel)
-- **Debugging tangled problems** — You need to see all the code interactions
-- **Collaborative design** — Multiple decisions depend on each other
+**Feel free to explore `app-spec.md`** — open it and see what a good requirement document looks like. It's not complicated, just clear and specific.
 
-In these cases, use a longer session. But even then, consider:
-- Breaking it into focused phases (one session per phase)
-- Maintaining a `docs/` folder with key decisions
-- Periodically asking Claude to summarize progress
+---
 
-## Hands-on Exercise: Create Your First Documentation
+### Exercise 3: Let AI Help You Think
 
-Let's practice the documentation strategy in one complete exercise.
+**Goal:** Learn how to clarify your own ideas when you're not sure what you want.
 
-**The Task: Food Recommendations**
+Here's the thing: most people can't write a clear spec like `app-spec.md` from scratch. That's totally normal! **You don't need to know exactly what you want before talking to AI.**
 
-1. **Start a Claude Code session:** `claude`
+There's a better way: **let AI interview you**.
 
-2. **Have a casual conversation** (5-8 exchanges):
-   - Ask: `I want to eat healthier. Can you recommend some low-calorie foods that taste good? I like [your food preferences].`
-   - Ask follow-up questions about nutrition, taste, preparation
-   - Discuss the recommendations
-   - Make a decision about which foods to try
+**What to do:**
 
-3. **Ask Claude to create documentation** (one complete prompt):
-   ```
-   Based on our discussion, I think the most important points are:
-   - Low-calorie foods that actually taste good
-   - Easy preparation methods
-   - The specific foods I decided to try
+1. Start a **new** Claude Code session
+2. Use this prompt:
 
-   Please create a concise markdown document (300-500 words) that summarizes:
-   1. The key food recommendations we discussed
-   2. Why these foods are good choices
-   3. The specific foods I chose to try
+```
+/teach-brainstorm I want to build a currency converter app that converts amounts between different currencies based on exchange rates. I want to build it in Python and run it locally. Help me figure out the detailed spec by asking me questions.
+```
 
-   Format it nicely because I'll save it as docs/my-nutrition-plan.md
-   ```
+3. **Answer Claude's questions.** It might ask things like:
+   - "Which currencies do you want to support?"
+   - "Do you want a command-line interface or a web UI?"
+   - "Should exchange rates be hardcoded or fetched from an API?"
+   - "What should happen if the user enters invalid input?"
 
-4. **Copy Claude's response** and save it as `docs/my-nutrition-plan.md` in your project
+4. **Make decisions.** Don't overthink it — just answer based on your preferences.
 
-5. **Send the document link to your mentor** as proof you completed the exercise
+5. **Review the generated decision doc.** Claude will write a decision document in `./tmp/notes/` based on your answers. Check if it captures what you discussed.
 
-   Example: "I completed the exercise. Here's my documentation: docs/my-nutrition-plan.md"
+**What you'll learn:**
 
-**What you're practicing:**
-- Having a meaningful conversation
-- Recognizing when to convert history into a document
-- Creating reusable, context-efficient documentation
-- Preparing for a new session (old context is gone, but the document remains)
+You just created a clear requirement document without knowing how to write one! AI asked the right questions, and you provided the domain knowledge (what YOU want). Together, you produced something neither could do alone.
+
+> **Key insight:** If you can't write a spec, let AI help you discover what you want through conversation. The interview technique works because AI knows what questions to ask, and you know what answers you prefer.
+
+---
+
+## Reflection: What Did We Learn?
+
+Let's step back and think about what just happened:
+
+**Exercise 1 (Vague Input)**
+- Input quality: One sentence, minimal detail
+- Output quality: Unpredictable, "good enough"
+
+**Exercise 2 (Clear Spec)**
+- Input quality: Detailed requirements document
+- Output quality: Precise, matches expectations exactly
+
+**Exercise 3 (Interview Technique)**
+- Input quality: Started vague, became clear through Q&A
+- Output quality: High quality, personalized to your choices
+
+**The pattern is clear:** Better input = Better output.
+
+But here's the real insight: **you don't have to start with perfect requirements**. You can:
+1. Start with a rough idea
+2. Let AI help you refine it through questions
+3. Document the refined requirements
+4. Use those requirements to build something great
+
+This is the essence of effective AI collaboration. AI amplifies what you bring to the table. Bring clarity (or a willingness to discover clarity), and you'll get amazing results.
+
+---
+
+## Mentor's Note
+
+**Why this exercise matters:**
+
+I've seen hundreds of people struggle with AI tools, and 90% of the time, the problem isn't the AI — it's how people communicate with it. They type something vague, get mediocre results, and conclude that "AI isn't that useful."
+
+But here's the truth: **AI is like a mirror. It reflects the clarity (or confusion) of your own thinking.**
+
+The real skill isn't about crafting the perfect "prompt" (that word is overused anyway). It's about **clear communication** — can you describe:
+
+1. **What you want to build** — the goal, the features, the behavior
+2. **How you expect it to work** — where files should go, what technology to use, what the output should look like
+
+This sounds simple, but it's hard! It requires you to be a **clear thinker**. And here's the uncomfortable truth: most people haven't thought through what they actually want before they start talking to AI. They have a vague idea in their head and expect AI to read their mind.
+
+**But you don't have to be a natural "clear thinker"**
+
+This is the most important lesson from today: **you can use AI to help you think clearly**.
+
+The interview technique (Exercise 3) is the secret weapon. When you ask AI to interview you about your requirements, something magical happens:
+
+- AI asks structured questions you wouldn't think to ask yourself
+- You're forced to make decisions you've been avoiding
+- Your vague idea transforms into concrete requirements
+- At the end, you have a clear spec — even though you couldn't write one from scratch
+
+This is the real power move: **use AI to become a clearer thinker, then use that clarity to get better results from AI**.
+
+**The three approaches you experienced:**
+
+- **Direct request (Exercise 1):** Use for quick experiments, low-stakes tasks
+- **Clear spec (Exercise 2):** Use when you already know exactly what you want
+- **Interview technique (Exercise 3):** Use when you have an idea but haven't figured out the details
+
+Most real-world tasks fall into the third category. You have a rough idea, but the details are fuzzy. Don't pretend otherwise — embrace it, and let AI help you clarify.
+
+**A word about "vibe coding":**
+
+The term "vibe coding" is playful, but the skill is real. In the age of AI, the ability to clearly express what you want — in natural language — is becoming more valuable than memorizing syntax.
+
+This doesn't mean programming knowledge is useless. Understanding how software works helps you communicate better with AI. But the bottleneck has shifted: **the hardest part is no longer "how to implement" — it's "what to implement."**
+
+Your job is to think clearly about problems (or let AI help you think clearly). AI's job is to implement solutions. When both sides do their jobs well, magic happens.
+
+**Next steps:**
+
+Now that you've experienced this workflow, try applying it to your own projects:
+
+- Got a school project? Don't just dump the assignment into AI. First, clarify what YOU want to build.
+- Not sure what you want? Use the interview technique. Ask AI to help you figure it out.
+- Got mediocre results? Don't blame AI. Ask yourself: "Did I actually communicate what I wanted?"
+
+Welcome to the future of building software. The barrier to entry has never been lower — but **your ability to think and communicate clearly matters more than ever**.
+
+---
 
 ## Quick Reference
 
-- **Context** — Everything Claude is currently processing
-- **Context Window** — Maximum capacity (~200,000 tokens for Claude)
-- **Context Pressure** — When context gets full, Claude compresses (risking information loss)
-- **Session Management** — Keep conversations focused, use `-c` or `-r` to switch
-- **Documentation** — Extract key points from conversations into reusable documents
-- **Manual Compression** — Ask Claude to condense important information into concise summaries
+**Start Claude Code:**
+```bash
+claude
+```
 
-## Mentor's Note: Building Sustainable Workflows
+**Run the app (after Claude builds it):**
+```bash
+streamlit run app.py
+```
 
-Early in my work with AI, I'd have these long, sprawling conversations. "I'll keep all this in context," I thought. Then I'd realize I couldn't remember what we decided, and Claude couldn't either — it was buried in 30,000 tokens of chat history.
+**Reset conversation:**
+```
+/clear
+```
 
-I learned the hard way: **context is not memory. Documents are.**
+**Continue last session (if you accidentally pressed Ctrl+C):**
+```bash
+claude -c
+```
 
-The shift in thinking: Instead of asking "How do I keep this in context?", ask "How do I extract the value from this conversation into something I can reuse?"
+**Resume from session history:**
+```bash
+claude -r
+```
 
-It changed everything:
-- Conversations became more focused
-- I built a knowledge base of documented decisions
-- New sessions were clean and fast
-- Future me could reference past work without re-discussing it
-
-The best engineers I know practice this ruthlessly. They don't accumulate context; they compress it. They don't rely on memory; they document systematically.
-
-This one habit — converting conversations into documentation — will serve you in every tool, not just Claude Code.
-
-## Further Reading
-
-- [Claude Context Window Documentation](https://docs.anthropic.com/en/docs/about-claude/models/overview)
-- [Prompt Engineering Best Practices](https://docs.anthropic.com/en/docs/build-with-claude/prompt-engineering)
+**Key files:**
+- `app-spec.md` — The requirement document (read this to understand what a good spec looks like)
+- `app.py` — The app code (generated by Claude)
+- `rates.json` — Exchange rate data (generated by Claude)
+- `app-example.py` — Reference implementation (mentor's gold standard)
