@@ -1,4 +1,4 @@
-# Claude Code Basics (Part 2): Feeding URLs to Your AI
+# Feeding URLs to Your AI
 
 ## Objective
 
