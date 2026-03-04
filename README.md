@@ -1,170 +1,95 @@
-# Claude Code Basics (Part 4): Directing AI Output Exactly Where You Want It
+# Choosing Your Claude Model
+
+> Learn how to select the right AI model in Claude Code to balance capability and quota usage.
 
 ## Why This Matters
 
-You ask AI to write some code, it writes the code… now what?
+Imagine this: you're in the middle of learning, asking Claude Code questions, making good progress. Suddenly, a message pops up — "Quota exhausted. Please wait 5 hours."
 
-If you don't tell AI where to put the code, you're stuck copying and pasting it yourself. Worse, if AI modifies existing code without clearly explaining what changed, you're left guessing what it actually touched.
+Five hours. Your momentum is gone. Your learning session is over.
 
-**The fix: always tell AI exactly where to write its output, and have it produce a changelog along the way.**
+This happens because Claude Code uses a quota system. Every question you ask consumes quota, and more powerful models consume more. On a Team Plan, your quota is shared among team members, so it can run out faster than you expect.
 
-This is a key technique for working with AI effectively — not just getting it to do the work, but getting it to document *what* it did and *why*. That way, you learn something in the process and have a clear trail to look back on.
+The good news? You have control. By choosing the right model for your task, you can stretch your quota much further and avoid that frustrating wait.
 
----
+## Understanding the Three Models
 
-## Specifying the Output Path
+Claude Code offers three models. Think of them as three colleagues with different levels of expertise:
 
-When you ask AI to create or modify files, use absolute paths to be explicit:
+- **Opus** is your industry-top expert: Give it the hardest and most critical problems: deep architectural decisions, unresolved edge-case bugs, and research that requires original reasoning and cross-domain insight. Think of Opus as a Distinguished Engineer / Fellow-level technologist at a top tech company — someone who defines standards, writes whitepapers, and shapes technical direction. Powerful, but best used sparingly.
+- **Sonnet** is your Principal-level engineer: It excels at designing and implementing complex systems, writing and reviewing high-quality code, and turning abstract ideas into production-ready solutions. Sonnet maps to a Principal or Senior Staff Engineer — the backbone of serious engineering work and the best choice for most advanced tasks. 
+- **Haiku** is your Senior engineer: Ideal for learning, asking questions, and executing well-defined tasks efficiently. Haiku is reliable, clear, and cost-effective — perfect when the problem is understood and execution matters.
 
-**Creating a new file:**
+Here's the key insight: **for learning, Haiku is usually enough**. Save Opus for when you truly need it.
 
-```
-Write me a simple Python script that prints "Hello World"
-Save it to /workspaces/my-project/scripts/hello.py
+## How to Switch Models
 
-```
+Switching models in Claude Code takes just a few seconds.
 
-**Modifying an existing file:**
+Open Claude Code in your terminal. Type `/model` and press Enter. You'll see a menu with three options. Use your arrow keys to highlight the model you want, then press Enter to confirm.
 
-```
-Modify /workspaces/my-project/src/config.json
-Change the debug field from false to true
+That's it. Your model is now changed.
 
-```
+You can verify the change by looking at the prompt area — Claude Code displays your current model there.
 
-AI will create or modify the file right where you specified — no manual copy-paste needed.
+## Where Settings Are Stored
 
----
+When you switch models, Claude Code remembers your choice. It saves this preference in a file called `.claude/settings.json` in your project directory.
 
-## Having AI Write a Changelog
+If you open this file, you'll see something like:
 
-Here's an incredibly useful practice: **every time AI makes changes, have it write a summary document.**
-
-Why bother?
-
-- **Learning opportunity:** When AI explains what it changed and why, you absorb the underlying principles
-- **Traceability:** You can look back later and see exactly what each change was about
-- **No more black boxes:** You'll never be in the "AI changed something, but I have no idea what" situation
-
-### How to Do It
-
-Append something like this to your request:
-
-```
-After you're done, create a markdown file in /workspaces/my-project/docs/changes/
-that documents:
-1. Which files you changed
-2. What specifically was changed
-3. Why you made those changes
-4. The underlying concepts or principles involved
-
+```json
+{
+  "model": "haiku"
+}
 ```
 
-### Example Request
+When you restart Claude Code, it reads this file and uses your saved model. You can also edit this file directly if you prefer — just change the value and save.
 
-```
-Optimize the database queries in /workspaces/my-project/src/api/user.py
-to reduce the number of queries being made.
+This is useful to know because if something seems wrong with your model selection, you can always check this file to see what's actually configured.
 
-When you're done, create a file called optimize-user-query.md
-in /workspaces/my-project/docs/changes/ that documents:
-1. What you changed
-2. How you changed it
-3. Why these changes improve performance
-4. The relevant database query principles
+## Hands-on Exercise
 
-```
+Let's practice what you've learned.
 
-AI will:
+**Your task:** Switch to Haiku and verify the change.
 
-1. Modify the code file you specified
-2. Create a detailed changelog document
+Start Claude Code in your terminal. Type `/model` and press Enter. When the menu appears, select Haiku. After confirming, check that the prompt area shows Haiku as your current model.
 
----
+If you want to go further, open `.claude/settings.json` in your editor and confirm that the `model` field shows `haiku`.
 
-## Hands-On Exercise: Try It Yourself
+## Common Issues
 
-**Goal:** Have AI create a file and write an accompanying documentation file
+**The model menu doesn't appear after typing `/model`**
 
-**Steps:**
+Make sure you press Enter after typing the command. The slash command needs to be submitted, not just typed.
 
-1. Open Claude Code
-2. Enter the following (adjust the project path to match yours):
+**Your model keeps resetting to something else**
 
-```
-Create a simple Python script:- Save it to /workspaces/[your-project-name]/scripts/greet.py- It should accept a name as an argument and print "Hello, [name]!"Then create a file called greet-script-notes.md in /workspaces/[your-project-name]/docs/ that explains:1. What this script does2. How to run it3. What Python concepts the code uses
+Check if `.claude/settings.json` exists and is writable. If the file doesn't exist or Claude Code can't write to it, your preference won't be saved.
 
-```
+**You see a "quota exhausted" message**
 
-3. Press Enter to send
+Switch to Haiku immediately to reduce consumption. If you're already on Haiku, you'll need to wait for the quota to refresh — typically about 5 hours on a Team Plan.
 
-**What you should see:**
+## Mentor's Note: The Right Tool for the Job
 
-- AI creates the `` greet.py `` script
-- AI also creates the `` greet-script-notes.md `` documentation file
-- Both new files appear in your file browser
+When I started using AI tools, I always reached for the most powerful model. Why settle for less, right?
 
----
+But over time, I learned something important: choosing the right tool for the job is a fundamental engineering skill.
 
-## Building a Changelog Habit
+Using Opus to answer a simple question is like driving a truck to buy groceries. It works, but it's wasteful. The best engineers I know are resourceful — they understand constraints and work within them creatively.
 
-I recommend creating a dedicated folder in your project for changelogs:
+This applies everywhere in engineering: choosing the right database for your use case, the right framework for your project, the right level of abstraction for your code. Start building this habit now, with something as simple as model selection.
 
-```
-my-project/
-├── src/           # Source code
-├── docs/          # Documentation
-│   └── changes/   # AI changelogs ← this is the one
-├── scripts/       # Scripts
-└── ...
+## Quick Reference
 
-```
+- `/model` — Opens the model selection menu
+- Model capability: Opus > Sonnet > Haiku
+- Quota consumption: Opus > Sonnet > Haiku
+- Settings file: `.claude/settings.json`
 
-Every time AI makes a significant change, have it create a record in `` docs/changes/ ``.
+## Further Reading
 
-**Naming suggestions:** Use dates or task names, for example:
-
-- `` 2024-01-15-fix-login-bug.md ``
-- `` optimize-database-query.md ``
-- `` add-user-authentication.md ``
-
----
-
-## The Complete AI Collaboration Workflow
-
-Putting it all together, here's the full workflow for collaborating with AI effectively:
-
-1. **Input — Give AI the context it needs:**
-- Use file paths so AI can read the relevant code
-- Use URLs so AI can read reference documentation
-- Use screenshots so AI can see the UI or error messages
-2. **Process — Tell AI what to do:**
-- Be explicit about the task
-- Specify absolute paths for all output files
-3. **Output — Have AI document its work:**
-- Request a changelog
-- Capture what was done, why, and the principles behind it
-
-This way, you're not just getting tasks done efficiently — you're learning along the way and keeping a complete record of everything.
-
----
-
-## Recap
-
-- Use **absolute paths** to direct AI output to specific locations
-- Have AI write **changelog documents** that capture what changed and why
-- Set up a `` docs/changes/ `` folder and make documenting changes a habit
-- Input → Process → Output: the complete AI collaboration workflow
-
----
-
-Congratulations — you've finished the Claude Code Basics series!
-
-Here's what you now know how to do:
-
-- ✅ Use file paths to have AI read files
-- ✅ Use URLs to have AI read web pages
-- ✅ Use screenshots to give AI visual context
-- ✅ Direct AI output to specific locations and generate documentation
-
-These are the foundational skills for working with AI. Master them, and your development productivity will take a serious leap forward.
+- [Claude Code Documentation](https://code.claude.com/docs)
+- [Understanding Claude Models](https://platform.claude.com/docs/en/about-claude/models/overview)

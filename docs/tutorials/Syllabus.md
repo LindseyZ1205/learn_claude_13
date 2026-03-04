@@ -27,3 +27,7 @@ Completing the input trilogy (files, URLs, images), learners discover Claude Cod
 ## 07-Write-Files
 
 Shifting from input to output, learners direct where the AI writes its results using absolute paths. Introduces the changelog habit — having AI document what it changed, why, and the principles involved. The hands-on exercise creates a Python script and an accompanying notes file. After completion, learners command the full Input → Process → Output AI collaboration workflow.
+
+## 08-Choosing-Models
+
+With basic skills covered, learners now optimize their workflow by choosing the right AI model. Explains the three models (Opus, Sonnet, Haiku) as colleagues of different seniority, their capability-vs-quota tradeoffs, and why Haiku suffices for most learning tasks. The hands-on exercise uses `/model` to switch to Haiku and verifies the change in `.claude/settings.json`.
