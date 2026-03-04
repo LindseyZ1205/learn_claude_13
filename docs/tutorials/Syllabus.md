@@ -3,3 +3,7 @@
 ## 01-What-Is-Coding-Agent
 
 Introduces Claude Code and the concept of AI Agents. Learners discover why Claude Code is commercially significant, how an Agent differs from a regular AI chatbot (autonomous exploration, planning, and debugging vs. passive Q&A), and what capabilities Claude Code unlocks — from running code to extending via MCP. After this lesson, learners understand what Claude Code is, why it matters, and are ready to install and use it.
+
+## 02-Install-Claude-Code
+
+Building on the conceptual foundation from Lesson 01, learners now install Claude Code using mise instead of the official global install. The hands-on task walks through forking a repo, launching a Codespace, and running `mise trust`, `mise activate`, and `mise install`. After completion, learners have a working Claude Code installation and understand mise's version management advantages.

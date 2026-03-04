@@ -1,167 +1,232 @@
-# Claude Code: A Tool That Actually Gets Work Done in the Age of AI
+# Installing Claude Code with mise: A Step-by-Step Guide to Efficient Tool Management
 
-## Why You Need to Know About This
+## 📋 What You'll Learn
 
-Let's start with a reality check: everyone's been talking about AI nonstop for the past few years, but have you noticed a problem — **most AI products are actually losing money**?
+- Why mise is the recommended way to install Claude Code
+- How to get Claude Code up and running through mise
+- How to verify that everything worked
 
-Take ChatGPT-style AI chatbots. That subscription fee you're paying? It doesn't even cover the computing costs behind the scenes. The company is burning cash just to let you use it.
+## 🎯 Why Does This Matter?
 
-[Claude Code](https://claude.com/product/claude-code) is different.
+Claude Code is Anthropic's command-line AI coding assistant — it lives right in your Terminal and can help you write code, debug, and refactor. Since we know it's that powerful, let's give it a spin!
 
-**It's the first AI product to achieve genuine, proven commercial success.** Not a chat toy — a tool that actually does real work, creates real value, and makes companies willing to pay serious money for it.
+The first step? Getting it installed.
 
-What does that mean? It means AI has finally gone from "sounds cool" to "actually useful."
+## 📝 Prerequisites
 
-Of course, there's a flip side: a lot of junior developers and software engineers are losing their jobs because of this tool. One person who knows how to use Claude Code can do the work of ten.
+This tutorial assumes you're already familiar with:
 
-**So this article isn't "here's a neat new tool you might want to try." It's "you need to know this thing exists."** In this era, an information gap can be fatal.
+- How to use mise (the "package manager for package managers")
+- How to work inside a GitHub Codespace
 
----
+If you're not yet comfortable with mise, we recommend learning the basics first.
 
-## What Is Claude Code?
+## 📖 Why Not the Official Install Command?
 
-In one sentence: **Claude Code is an AI assistant that lives inside your computer's Terminal (command line), and it can explore, take action, and solve problems on its own — just like a real person would.**
+You may have seen this on the [Claude Code website](https://claude.ai/download/claude-code):
 
-The official description calls it an "agentic coding tool" — a programming tool with autonomous capabilities.
+```
+curl -fsSL https://claude.ai/install-cli.sh | sh
 
-But that definition is too narrow.
+```
 
-Yes, it has "Code" in the name. Yes, it's most popular among programmers. But **Claude Code can do far more than write code.** With a bit of configuration, it can:
+It works fine, but we **don't recommend** it. Here's why:
 
-- Control a browser and automate tasks on web pages
-- Connect to databases for data analysis and visual reporting
-- Download YouTube videos, extract subtitles, and analyze content
-- Read your files, organize notes, and generate reports
-- And if it discovers it's missing a tool it needs, it will **build that tool on the spot** and then use it to finish the job
+**The official command performs a "global install"** — it drops Claude Code into a fixed location on your machine. That creates a few problems:
 
-**Its limits aren't defined by what it can do — they're defined by what you allow it to do.**
+1. **Upgrades are a hassle** — When a new version comes out, you have to deal with it manually.
+2. **Multiple versions don't coexist** — If an older project needs an older Claude Code while a newer project needs the latest, a global install simply can't handle that.
+3. **Uninstalling is messy** — The official script scatters files across your system, making a clean removal difficult.
 
-Inside Anthropic (the company behind Claude), they're already using Claude Code for deep research, video creation, note-taking, and all kinds of non-programming work.
+**Installing with mise is a different story entirely:**
 
----
+1. **Switch versions effortlessly** — Different projects can pin different versions.
+2. **Upgrade in one command** — mise takes care of everything.
+3. **Stay tidy** — All your tools live in one place. Want to remove something? Done.
 
-## What Is an Agent? And Why Is It Completely Different from a Regular AI Chat?
+Since we've already learned mise — our "universal tool manager" — let's do things the right way from the start and save ourselves headaches down the road.
 
-To understand what makes Claude Code so powerful, you first need to understand a key concept: **Agent**.
+## 💻 Hands-On: Installing Claude Code with mise
 
-### What Does a Regular AI Chat Look Like?
+We've prepared a teaching repository with a pre-configured `` mise.toml `` file.
 
-Imagine you're chatting on the Claude AI web interface. You ask a question, it gives you an answer. It's like going to a service counter:
+### Preparation: Fork the Teaching Repository
 
-- **You** supply all the background information ("Here's what I need," "Here's my situation")
-- **The AI** processes what you've given it and hands back a response
-- One exchange, transaction complete
+1. Go to this teaching repository
+2. Click the **Fork** button in the upper-right corner to copy it to your own GitHub account.
+3. Navigate to your forked repository.
+4. Switch to the ``02-Install-Claude-Code`` branch.
 
-If you forget to mention something important, it won't go looking for it. If the answer is wrong, you have to catch the mistake yourself and ask again.
+On the repository page, you'll see a dropdown near the top-left showing the current branch name (likely `` main `` by default). Click it and select `` 02-Install-Claude-Code ``.
 
-**It's a one-shot deal.** The AI is like a very smart customer service rep, but it just sits there waiting for you to ask.
+### Launch the Codespace
 
-### What Does an Agent Look Like?
+Once you're on the correct branch, click the green **Code** button, go to the **Codespaces** tab, and click **Create codespace on 02-Install-Claude-Code**.
 
-An Agent is a completely different animal. It's more like hiring an **intern** or a **personal assistant**.
+> **Important:** After the Codespace starts, check the bottom-left corner or status bar to confirm you're on the `` 02-Install-Claude-Code `` branch. If not, switch before continuing.
 
-You say: "Clean up the code in this project and check for bugs."
+### First, a Look at mise.toml
 
-Then it starts **acting on its own**:
+Before touching anything, let's peek at the key file in this project. Open `` mise.toml `` and you'll see something like this:
 
-1. **Explores the environment:** "Let me see what's in this folder first..." It opens the directory and browses the file list by itself
-2. **Understands the context:** "This file looks like the main program — let me check the first few lines..." It doesn't try to read everything at once. Like a person, it skims first and looks for the important parts
-3. **Makes a plan:** "OK, I get it — this is a Python project using Flask. I should start by checking..."
-4. **Tries to execute:** It starts running code and checking output
-5. **Hits a problem:** The code throws an error
-6. **Debugs on its own:** It reads the error message, analyzes the cause, edits the code, and runs it again
-7. **Repeats the loop:** Until the task is done
+```
+[tools]
+claude = "latest"
 
-**Through all of this, you only said one thing. It handled the rest.**
+```
 
-This is the fundamental difference between an Agent and a regular AI chat:
+That's it! This single line says: **this project needs the latest version of Claude Code**.
 
-| Regular AI Chat | Agent |
-| --- | --- |
-| You supply all the information | It goes and finds the information itself |
-| One question, one answer | Keeps working until the task is done |
-| You catch the errors | It catches and fixes errors on its own |
-| Passively waits for instructions | Proactively plans and executes |
+This is where mise shines — you declare "I need this tool at this version" in a config file, and mise handles the installation, management, and switching for you.
 
----
+### Step 1: Confirm mise Is Installed and Trust the Config
 
-## What Makes Claude Code So Powerful?
+If this is a freshly created Codespace, first verify that mise is available:
 
-Now that you understand the concept of an Agent, Claude Code makes a lot more sense.
+```
+mise
 
-**Claude Code takes Claude's powerful AI brain and puts it inside an autonomous Agent framework.**
+```
 
-It uses the same AI you chat with on the Claude AI web interface (the same Claude Sonnet or Opus models), but it gains critical new abilities:
+If you see help output, you're good. If you see `` command not found ``, you'll need to install mise first.
 
-### 1. Autonomous File System Exploration
+Then run the trust command:
 
-On the Claude AI web interface, you have to upload files one by one and maintain a knowledge base.
+```
+mise trust
 
-With Claude Code, you just tell it "my project is in this folder," and it **goes digging on its own**. It reads filenames, opens files, and maps out the project structure — like a new teammate getting up to speed.
+```
 
-### 2. Running Code and Commands
+**What does **`` mise trust ``** do?**
 
-Claude Code can execute code directly on your machine. Write code, run it, check the results, tweak it, run it again — it handles this entire loop by itself.
+Think about it: you've just downloaded a project from the internet, and it contains a `` mise.toml `` config file. That file could tell mise to install tools, set environment variables, run scripts… If mise executed all of that without asking, what happens when the config contains something malicious?
 
-### 3. Debugging
+That's why mise has a **safety mechanism**: you need to explicitly tell it, "I trust this file — go ahead and do what it says." That's `` mise trust ``.
 
-Code throws an error? Claude Code reads the error message, analyzes the root cause, attempts a fix, and runs it again to verify. More often than not, it resolves the issue without you lifting a finger.
+You only need to do this once per project.
 
-### 4. Infinite Extensibility
+### Step 2: Activate mise
 
-Through MCP (Model Context Protocol), you can connect Claude Code to all kinds of external tools:
+```
+mise activate
 
-- Hook up Google Drive so it can read your documents
-- Connect Jira so it can manage your tasks
-- Link a database so it can run data analysis
-- Plug into any service that has an API
+```
 
-**Power users can multiply their capabilities tenfold — even a hundredfold — with Claude Code.** But even for beginners, it's an excellent teacher. It explores, experiments, and explains step by step, so you can learn by following along.
+**What does "activate" mean?**
 
----
+`` mise activate `` tells mise: "Keep an eye on this directory — whenever `` mise.toml `` changes, apply the updates automatically."
 
-## Why Haven't We Used It Before?
+Think of it this way:
 
-Honestly, Claude Code has been around for a while, but we didn't include it in our curriculum for a simple reason: **we didn't have enough usage quota.**
+- Before activation, mise is a butler you have to summon every single time.
+- After activation, mise becomes an assistant that's always on standby, responding on its own.
 
-OfferForge has been on the Claude Team Plan. But before January 16, 2026, Team Plan users had no access to Claude Code.
+Activation persists until you delete the Codespace (essentially a fresh start). You only need to do it once per project.
 
-That's changed now. **As of January 16, Anthropic opened Claude Code access to all Team Plan users.**
+### Step 3: Install the Tools
 
-So what does this mean in practice?
+Now run:
 
-If you're an individual user who wants to use Claude Code, you typically have two options:
+```
+mise install
 
-- **$20/month Pro Plan:** Very limited — roughly 9 messages every 5 hours. Do any serious work and you'll burn through that fast.
-- **$100/month Max Plan:** Plenty of quota, but too expensive for most students.
+```
 
-As Team Plan enterprise users, **our quota is more than triple what the individual Pro Plan offers** — plenty for normal use in coursework and projects.
+mise reads the `` [tools] `` section in `` mise.toml `` and automatically downloads and installs every declared tool — in our case, the latest version of Claude Code.
 
-**So the time has come to introduce you to this powerful tool.**
+**Smart Reuse**
 
----
+Here's an important advantage worth calling out: **mise reuses installations intelligently to save disk space**.
 
-## Summary
+Say you have 10 projects that all need Claude Code at the latest version. mise won't install 10 separate copies — it installs one and lets all 10 projects point to it.
 
-| Question | Answer |
-| --- | --- |
-| What is Claude Code? | An AI Agent that lives in your Terminal — it can autonomously explore, act, and solve problems |
-| Can it only write code? | No. It can do just about anything — writing code is just its most well-known use case |
-| How is an Agent different from regular AI chat? | Regular AI waits for you to ask; an Agent takes action on its own until the task is done |
-| What makes it so powerful? | It can explore files, run code, debug, and extend infinitely |
-| Why are we only using it now? | Because Team Plan didn't get Claude Code access until January 16 |
+What if the latest version gets updated? mise installs the new one (so briefly you'll have two), but the old one can be easily cleaned up. And if some older project still depends on the previous version, it keeps working just fine.
 
----
+### Step 4: Verify the Installation
 
-## Next Steps
+```
+which claude
 
-This article was just to help you understand what Claude Code is and why it matters.
+```
 
-In the tutorials that follow, we'll walk you through:
+If you see a path like this:
 
-1. How to install and launch Claude Code
-2. How to complete your first task with it
-3. How to configure it for different workflows
-4. How to turn it into a supercharged assistant for your job search
+```
+/home/codespace/.local/share/mise/installs/claude/latest/bin/claude
 
-**In the age of AI, your tools determine your efficiency, and your efficiency determines your edge.** Now you know this tool exists. Next up — let's learn how to use it.
+```
+
+🎉 **Congratulations — Claude Code is installed!**
+
+The exact path may vary, but as long as you see output (rather than `` claude not found ``), you're all set.
+
+## 👨‍🏫 Mentor's Note: From "Copying" to "Referencing" — A Mental Upgrade
+
+Now that installation is behind us, let's step back and talk about a deeper concept: **the version management dilemma**, and how mise solves it elegantly.
+
+### The Problem with Global Installs
+
+The traditional global install approach (like the `` curl ... | sh `` command) has a fundamental limitation: **your entire machine can only have one version**.
+
+In practice, this causes real headaches:
+
+- Project A needs Python 3.9 (a dependency doesn't support newer versions)
+- Project B needs Python 3.11 (it uses newer language features)
+- Project C needs Python 3.12 (it's a brand-new project)
+
+If you can only have one version globally, what do you do? Reinstall every time you switch projects? Obviously impractical.
+
+### The Waste of Per-Project Installs
+
+What about the opposite — every project installs its own copy?
+
+The problem: many projects need the exact same version. If 20 projects all use Python 3.11, do you really want 20 identical copies? That's a massive waste of disk space.
+
+### mise's Solution: Reference, Don't Copy
+
+mise's core philosophy is: **keep one physical copy, and have everything else reference it**.
+
+- Claude Code latest? One copy on disk.
+- 10 projects need it? They all point to that same copy.
+- New version released? Install it alongside the old one (some projects might still need it).
+- Done with the old version? Clean it up with a single command.
+
+This "one copy, many references" mindset will serve you well beyond just tool management.
+
+### Where Else This Thinking Applies
+
+Even outside software engineering, this mental model is remarkably useful.
+
+Think about how many situations work the same way:
+
+- **One document used in multiple places** — Do you make 10 copies, or keep one and link to it everywhere?
+- **Preserving version history** — Do you make a full backup each time, or just save what changed?
+- **Multiple people collaborating** — Does everyone keep a separate copy, or does everyone edit the same one?
+
+Modern cloud storage, version control, and knowledge management tools all rely on this idea under the hood:
+
+- Google Docs shared links (one document, many viewers)
+- Git's delta storage (only the diffs)
+- Notion's database relations (references, not duplicates)
+
+What mise teaches us isn't just how to install tools — it's a way of thinking about managing resources efficiently.
+
+## ✅ Completion Checklist
+
+- [ ] Forked the teaching repository to your own account
+- [ ] Switched to the `` 02-Install-Claude-Code `` branch
+- [ ] Created a Codespace on the correct branch
+- [ ] Confirmed the Codespace is on the right branch
+- [ ] Ran `` mise `` to confirm it's installed
+- [ ] Ran `` mise trust `` to trust the config file
+- [ ] Ran `` mise activate `` to activate mise
+- [ ] Ran `` mise install `` to install Claude Code
+- [ ] Ran `` which claude `` and saw a path in the output
+
+## 💡 Key Takeaways
+
+1. **Use mise for Claude Code** — More flexible and cleaner than the official global install.
+2. **mise.toml declares your tooling** — List what you need and at what version under `` [tools] ``.
+3. **Three steps: trust → activate → install** — Trust the config, activate monitoring, install the tools.
+4. **Smart reuse** — Identical versions are stored once, saving disk space.
+5. `` which claude ``** to verify** — If you see a path, you're all set.

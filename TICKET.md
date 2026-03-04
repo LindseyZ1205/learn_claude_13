@@ -1,31 +1,29 @@
-# Learn Claude Code Basic 01 - Practice Task: Understanding the Core Concepts of Claude Code
+# Exercise: Install Claude Code
 
 ## Objective
 
-Read the tutorial "[Claude Code: A Tool That Actually Gets Work Done in the Age of AI](https://github.com/easyscale-academy/learn_claude_code_101-project/tree/01-What-Is-Coding-Agent/)" and make sure you understand what an Agent is and why Claude Code matters.
+Read the tutorial *Installing Claude Code: Manage Your AI Dev Tools with mise*, then use mise to install Claude Code in a GitHub Codespace.
 
-This isn't a hands-on task — it's purely about building understanding. Later tutorials will cover installation and usage; first, you need to know what Claude Code is and why it's worth learning.
+**Estimated time: 15–20 minutes**
 
-**Estimated time: 10–15 minutes**
+## Steps
 
----
+1. **Read the tutorial first** — Read the full tutorial: *[Installing Claude Code: Manage Your Claude Code with mise](https://github.com/easyscale-academy/learn_claude_code_101-project/tree/02-Install-Claude-Code/)*
+2. Fork the teaching repository.
+3. Switch to the `02-Install-Claude-Codee` branch
+4. Create a Codespace on that branch
+5. Follow the tutorial to run mise trust, mise activate, and mise install
+6. Verify that `which claude` outputs a path
 
-## How-to Guide
-
-1. Read the full tutorial carefully, paying close attention to:
-   - The comparison table: Agent vs. regular AI chat
-   - Claude Code's four core capabilities
-   - The instructor's note on "articulating your intent clearly"
-2. As you read, think about these questions:
-   - If someone asked "What's the difference between Claude Code and ChatGPT?", how would you answer?
-   - Why is "articulating your intent clearly" a core skill in the age of AI?
-3. Work through the checklist below to make sure you've got the key ideas down
-
----
+> **Tip:** The key to this exercise is the configuration inside the mise.toml file. The other files in the repository are just teaching examples and don't affect the installation process.
 
 ## Checklist
 
-- [ ] **I've read the full tutorial**, including the instructor's note
-- [ ] **I can explain what an Agent is** — in my own words, how it differs from a regular AI chat (hint: think "service counter" vs. "hiring an assistant")
-- [ ] **I can name at least three of Claude Code's four core capabilities**
-- [ ] **I understand the mindset shift** — why going from "operating a tool" to "directing a tool" is a big deal
+- [ ] **Fork the repo** — Fork learn_claude_code_basic-project to your own GitHub account
+- [ ] **Switch branches** — In your forked repo, switch to the `02-Install-Claude-Codee` branch
+- [ ] **Create a Codespace** — Spin up a new Codespace on the correct branch
+- [ ] **Confirm the branch** — Once inside the Codespace, double-check that you're on the right branch (switch if needed)
+- [ ] **Trust the config** — Run `mise trust` to trust the mise.toml in the current directory
+- [ ] **Activate mise** — Run `mise activate` to enable mise monitoring
+- [ ] **Install the tools** — Run `mise install` to install Claude Code
+- [ ] **Verify the installation** — Run `which claude` and confirm it outputs a path (e.g., `/home/codespace/.local/share/mise/installs/claude/latest/bin/claude`)
