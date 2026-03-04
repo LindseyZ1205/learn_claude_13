@@ -1,328 +1,480 @@
-# 货币转换应用
+# EasyScale Academy's AI 原生基于项目的学习系统
 
-> 你的第一次 "vibe coding" 体验：不用自己写代码就能构建一个真实的应用。
+用 AI 做项目、边做边学——这可能是效率最高、体验最好、效果也最好的学习方式。
 
-![Currency Converter App](./img/13-Currency-Converter-App/13-Currency-Converter-App-1.png)
+## Overview
 
-## 概览
+恭喜你完成了 currency-converter-app 的 vibe coding 练习！
 
-恭喜！你刚刚安装了 Claude Code。现在呢？
+你刚刚体验了一种全新的学习方式：不是先看视频、再做笔记、最后写代码，而是**直接动手做项目，所有需要的知识边做边学**。
 
-在这个练习中，你将构建一个完整功能的货币转换应用 — 是的，一个真实的应用，有 UI 可以在浏览器中运行。最令人兴奋的是：**你不需要懂如何编码**。
+这不是偶然的体验，而是 EasyScale Academy 专门设计的 **AI Native 教学系统**。这套系统的核心理念是：
 
-但等等，这不是魔法。AI 为你构建什么取决于**你如何与它沟通**。这是你今天要学到的最重要的课程。
+- **项目优先**：每个学习单元都是一个真实可运行的 mini project
+- **AI 辅助**：6 个 `` /teach-* `` 命令覆盖学习全流程
+- **即时反馈**：每完成一个小任务就能看到结果
+- **零门槛**：只需要会复制粘贴和点击 UI，就能开始
 
-把 AI 想象成一位刚加入你团队的超级人才。他们能做出令人惊艳的工作，但前提是你给出清晰的 instructions。说 "给我做点酷的东西"，你会得到……什么都可能。说 "这是我确切需要的东西，包括所有细节"，你会得到正是你想象的东西。
-
-## 学习目标
-
-在 AI-assisted development 时代，bottleneck 已经转变。最难的部分不再是 "how to implement" — 而是 "what to implement"。用 natural language 清晰表达你想要什么的能力，正在变得比死记 syntax 更有价值。这个练习通过直接体验教你这项基本技能。
-
-在完成这个练习后，你将：
-
-1. **体验 "vibe coding" 的力量** — 通过描述你想要的东西来构建应用
-2. **理解为什么 clear requirements 很重要** — 通过动手对比实验
-3. **学习实用技巧** — 当不确定要什么时，如何让 AI 帮助你理清自己的想法
-
-> **注意：** 这个练习不是关于学习 Python 或 Streamlit。而是关于学习如何有效地与 AI 工具协作。
-
-## 前置条件
-
-- Claude Code 已安装且可用（你应该能在 terminal 中运行 `claude`）
-- 对使用 terminal 有基本熟悉度（cd、ls 等）
-- 就这些！不需要任何编程经验。
-
-## 你将构建什么
-
-一个简单但功能完整的货币转换器，可以：
-- 让你输入金额（如 100）
-- 选择源 currency（如 USD）
-- 选择目标 currency（如 EUR）
-- 立即显示转换结果
-
-这是一个小应用，但它是一个**真实的应用** — 对初学程序员来说需要花费数小时甚至数天才能完成的那种。你将在几分钟内让它运行起来。
+这篇教程会系统地介绍这套教学系统，让你以后能更高效地使用它。
 
 ---
 
-## 参考实现：先看最终目标
+## Learning Objectives
 
-在开始练习之前，运行参考实现来看看一个精致、设计良好的应用是什么样的：
+**为什么要学这个？**
 
-```bash
-streamlit run app-example.py
-```
+你已经体验过这套系统了，但可能还是"凭感觉"在用。系统地理解它的工作方式，能让你：
 
-这是**导师的参考实现** — 这个项目的黄金标准。用它作为视觉参考来对比：
+1. **学得更快**——知道什么时候用哪个命令，不走弯路
+2. **学得更深**——知道如何把 AI 对话变成自己的知识库
+3. **学得更稳**——知道卡住了怎么办、出错了怎么 debug
 
-- UI 看起来有多干净
-- 错误处理如何工作
-- 界面如何组织
-- currencies 如何显示
+以后无论是简单的算法题、学编程语言、学特定主题的项目开发，甚至是超级复杂的企业级项目，你都可以用同一套方式进行。
 
-**为什么先做这个？** 如果看不到最终目标，你不会知道你的练习 1 结果是平庸还是优秀。用 `app-example.py` 作为"做得好"的样子的参考。
+**学完这篇教程，你将能够：**
 
----
-
-## 核心概念
-
-在深入练习之前，让我们理解使 AI-assisted development 有效的核心思想。
-
-### Clarity-Quality 关系
-
-你沟通得多清楚和 output 多好之间存在直接关系：
-
-- **Vague input** → Unpredictable output（AI 用假设填补空白）
-- **Clear input** → Precise output（AI 准确交付你指定的内容）
-- **Iterative discovery** → Personalized output（你通过对话改进 requirements）
-
-这不仅限于 AI — 这对任何 collaboration 都适用。但与 AI 协作时，这个效果被放大，因为 AI 无法读心。它只能基于你明确告诉它的内容工作。
-
-### 与 AI 协作的三种方法
-
-**方法 1：Direct Request（快速草率）**
-- 给出最小 prompt，让 AI 做假设
-- 适合：Quick experiments、探索可能性、low-stakes tasks
-- 风险：Output 可能与你的 mental picture 不匹配
-
-**方法 2：Clear Specification**
-- 预先写好详细 requirements，然后让 AI implement
-- 适合：当你已经确切知道想要什么
-- 风险：需要很多人跳过的 upfront thinking
-
-**方法 3：Interview Technique**
-- 在构建之前请 AI interview 你关于 requirements
-- 适合：当你有粗略想法但还没想清楚细节
-- 好处：AI 问出你自己想不到的 questions
-
-大多数现实 tasks 属于方法 3。你有粗略想法，但细节 fuzzy。Interview technique 让你通过对话发现 clarity。
-
-### 为什么 Requirements 比 Code 更重要
-
-在传统编程中，bottleneck 是 "how do I implement this?"。你需要知道 syntax、libraries 和 patterns。
-
-在 AI-assisted development 中，bottleneck 转变为 "what exactly do I want?"。你能越清晰地描述目标，AI 就能越好地 implement。这就是为什么学习清晰思考和准确沟通现在是核心技能。
+1. 理解从 TICKET.md 开始的完整学习流程
+2. 熟练使用 6 个 `` /teach-* `` 命令
+3. 掌握"3 个 Terminal"的高效工作方式
+4. 知道如何把学习过程沉淀成自己的知识资产
 
 ---
 
-## 练习
+## Prerequisites
 
-### 练习 1：一句话方法
+- 完成了 currency-converter-app 的 vibe coding 练习
+- 会基本的 GitHub 操作（fork、branch、clone）
+- 会使用 GitHub Codespaces（或本地开发环境）
+- 会在 terminal 里输入命令
 
-**目标：** 看看当你给 AI 一个模糊 request 时会发生什么。
+---
 
-**怎么做：**
+## What You'll Learn
 
-1. 打开 terminal，navigate 到这个 project folder
-2. 输入 `claude` 启动 Claude Code
-3. 输入这个 prompt（或用你自己的话类似地表达）：
+这套教学系统的完整使用流程：
+
+1. **从 TICKET.md 开始** — 找到任务入口
+2. **准备工作环境** — Fork、Branch、Codespaces
+3. **理解 mini project 结构** — README.md 和 RESULT.md
+4. *6 个 /teach- 命令** — 覆盖学、做、问、调试、brainstorm、提交
+5. **3 Terminal 工作法** — 学一个、做一个、跑命令一个
+6. **知识沉淀** — 把 AI 对话变成你的学习笔记
+
+---
+
+## Key Concepts
+
+### 从 TICKET.md 开始
+
+每个学习任务都起始于一个 **TICKET.md**。这个文件通常对应 GitHub Project 上的一个 ticket（任务卡片）。
+
+打开 TICKET.md，你会看到：
+
+- **Objective** — 这个任务要学什么、做什么
+- **Actionable Items** — 具体要完成的步骤
+- **Checklist** — 自查清单
+- **GitHub 链接** — 指向对应的 mini project 目录
+
+**你要做的第一件事**：找到 GitHub 链接，点进去看看这个 mini project 长什么样。
+
+### 准备工作环境
+
+在开始之前，做好这几件事：
+
+1. **Fork repo** — 把导师的 repo fork 到你自己的账号下
+2. **创建新 branch** — 以当前 branch 为基础，创建一个你自己的 branch（这样怎么搞都不会搞砸原来的代码，大不了切回去）
+3. **添加导师为 Collaborator** — 最好给 Editor 权限，这样导师可以方便地查看进度、提供帮助、检查作业
+4. **开 GitHub Codespaces** — 在你的新 branch 上启动 Codespaces。**重要提示**：不用的时候记得关机！虽然忘记关机会在 30 小时后自动关闭，但这会白白浪费 30 分钟的额度。每月免费额度只有 60 小时，省着点用。如果你用得越来越多，建议买个 $4/月的 GitHub Pro 订阅，或者准备一台 Mac（MacBook Air、MacBook Pro、Mac mini、Mac Studio 都可以）在本地开发
+
+### Mini Project 目录结构
+
+每个 mini project 目录下，你需要关注的文件只有两个：
+
+- **README.md** — 详细的教程，告诉你要学什么概念、做哪些练习、怎么自查和提交作业
+- **RESULT.md** — 你完成任务后用 `` /teach-check `` 生成的作业提交文件
+
+**给中国学生的提示**：有些 mini project 会有中文版教程 **README-cn.md**（不保证每个都有）。如果有中文版，你可以自己读，也可以让 AI 帮你解读。
+
+其他文件（如 CLAUDE.md、TEACHING.md 等）是给 AI 和导师用的，你不需要主动去读。
+
+### 6 个 /teach-* 命令
+
+这是整套系统的核心。每个命令都有 `` -cn `` 后缀的中文版（比如 `` /teach-code-cn ``），AI 的回复语言会变成中文。
+
+1. **/teach-start — 开始学习**
 
 ```
-/teach-code I need a currency converter tool. Help me build it.
+/teach-start
 ```
 
-4. 让 Claude 开始工作。它可能会：
-   - 问你一些问题，或者
-   - 直接根据假设开始构建
+任何时候输入这个命令，AI 会一步步引导你学习这个 mini project。它会：
 
-5. **观察结果。** 问自己：
-   - 它是否构建了你想象的东西？
-   - 它是否使用了你预期的 technology？
-   - UI 是否看起来像你想象的那样？
-   - 是否包含你关心的 currencies？
+- 带你读 README.md
+- 解释核心概念
+- 引导你做练习
+- 确认你理解了再进入下一步
 
-**你可能会注意到：**
-
-结果……还可以。它能用。但可能不完全是你想的。也许它是一个 command-line tool，而你想要一个 web app。也许它只支持 USD 和 EUR。也许 interface 看起来和你想的不一样。
-
-这不是 Claude 的错。**Claude 确实构建了你要求的东西 — 只是你的 request 不够 specific。**
-
-> **关键洞察：** Vague input = 不可预见的 output。AI 很强大，但读不了你的心思。
-
----
-
-### 练习 2："Clear Spec" 方法
-
-**目标：** 看看当你提供 clear requirements 时会有多大的差异。
-
-**怎么做：**
-
-1. 启动一个**新的** Claude Code session（再输入一次 `claude`，或用 `/clear` 重置）
-2. 这次，使用这个 prompt：
+如果学到一半退出了，用 `` claude -r `` 恢复。或者告诉 AI 你学到哪了：
 
 ```
-/teach-code READ app-spec.md to understand the currency converter app requirement, then write the python app at app.py, and teach me how to run it.
+/teach-start 我学到 Exercise 2 了，从这里继续
 ```
 
-3. 观看 Claude 工作。它会：
-   - 读取 spec file（其中包含详细 requirements）
-   - 根据这些确切 specifications 构建应用
-   - 解释如何运行它
-
-4. **运行应用**，使用 Claude 给你的命令（可能是 `streamlit run app.py`）
-
-5. **与练习 1 比较结果：**
-   - 是否更接近上面截图中看到的？
-   - 是否包含所有 5 种 currencies（USD、CNY、EUR、GBP、JPY）？
-   - UI 是否符合 spec？
-
-**你会注意到：**
-
-结果更加 polished 和 predictable。它完全符合 spec。UI elements 在应该的位置。currencies 正确。转换 formula 按预期工作。
-
-> **关键洞察：** Clear requirements = high-quality results。你花在思考想要什么上的时间永远不会浪费。
-
-**随意探索 `app-spec.md`** — 打开它，看看什么样的 requirement document 是好的。不复杂，只是 clear 和 specific。
-
----
-
-### 练习 3：让 AI 帮你思考
-
-**目标：** 学习当不确定想要什么时如何理清自己的想法。
-
-这里的关键是：大多数人无法从零开始写出像 `app-spec.md` 这样 clear 的 spec。这完全正常！**在和 AI 交谈之前，你不需要确切知道你想要什么。**
-
-有更好的方法：**让 AI interview 你**。
-
-**怎么做：**
-
-1. 启动一个**新的** Claude Code session
-2. 使用这个 prompt：
+2. **/teach-code — 写代码**
 
 ```
-/teach-brainstorm I want to build a currency converter app that converts amounts between different currencies based on exchange rates. I want to build it in Python and run it locally. Help me figure out the detailed spec by asking me questions.
+/teach-code 帮我写一个函数，把美元转换成人民币
 ```
 
-3. **回答 Claude 的问题。** 它可能会问：
-   - "Which currencies do you want to support?"
-   - "Do you want a command-line interface or a web UI?"
-   - "Should exchange rates be hardcoded or fetched from an API?"
-   - "What should happen if the user enters invalid input?"
+这是你的代码助手。它不只是帮你写代码，还会在 `` ./tmp/notes/ `` 目录下生成一个学习笔记，解释：
 
-4. **做出决定。** 不要想太多 — 根据你的偏好直接回答。
+- AI 写了什么代码
+- 为什么这么写
+- 你应该学到什么
 
-5. **审查生成的决策文档。** Claude 会根据你的回答在 `./tmp/notes/` 生成一个决策文档。检查它是否 capture 了你讨论的内容。
+**最佳实践**：一开始就明确指定要改哪个文件，不要偷懒！
 
-**你会学到：**
+```
+/teach-code 在 src/converter.py 写一个函数，把美元转换成人民币
+```
 
-你刚刚创建了一份 clear requirement document，而不知道怎样写！AI 问了 right questions，你提供了 domain knowledge（你想要什么）。一起，你们创建了两者单独都做不了的东西。
+如果你能先写个大概就更好了，比如：
 
-> **关键洞察：** 如果你无法写 spec，让 AI 通过对话帮你发现你想要什么。Interview technique 有效是因为 AI 知道该问什么 questions，而你知道你倾向的答案。
+```
+/teach-code 在 src/converter.py 的 CurrencyConverter class 里，补全 convert() 函数
+```
 
----
+**推荐做法**：先自己写个框架（创建文件、写函数名、写参数、写注释描述你的思路），然后让 AI 来补全。这样 AI 能更好地理解你的意图。
 
-## 反思：我们学到了什么？
+3. **/teach-explain — 提问和解释**
 
-让我们退一步，思考刚才发生了什么：
+```
+/teach-explain 这个 decorator 是什么意思？
+```
 
-**练习 1（Vague Input）**
-- Input quality：一句话，最少细节
-- Output quality：Unpredictable，"good enough"
+```
+/teach-explain READ app.py 帮我解释这个文件
+```
 
-**练习 2（Clear Spec）**
-- Input quality：详细 requirements document
-- Output quality：Precise，完全符合预期
+提问专用。AI 不会直接给你答案，而是像好老师一样：
 
-**练习 3（Interview Technique）**
-- Input quality：Started vague，通过 Q&A became clear
-- Output quality：High quality，个性化到你的选择
+- 先问你几个问题引导你思考
+- 然后耐心解释
+- 最后确认你理解了
 
-**模式很清楚：** Better input = Better output。
+**最佳实践**：一开始就指明你要解释的文件、目录、或者关键词，让 AI 知道去哪找：
 
-但这里是真正的洞察：**你不必从 perfect requirements 开始**。你可以：
-1. 从粗略想法开始
-2. 让 AI 通过 questions 帮你改进
-3. 记录改进后的 requirements
-4. 使用这些 requirements 来构建伟大的东西
+```
+/teach-explain src/utils/ 这个目录里的代码是做什么的？
+/teach-explain 帮我搜一下 "authenticate" 相关的代码，解释一下认证流程
 
-这是 effective AI collaboration 的本质。AI 增强了你带来的东西。带来 clarity（或发现 clarity 的意愿），你会得到惊人的结果。
+```
 
----
+4. **/teach-debug — 调试错误**
 
-## Mentor 的话
+```
+/teach-debug 我运行 python app.py 报错了
+```
 
-**为什么这个练习重要：**
+遇到报错就用这个。AI 会：
 
-我见过数百人与 AI 工具的痛苦过程，90% 的时候，问题不在 AI — 而在于人们怎样与它沟通。他们输入一些 vague 的东西，得到平庸 results，然后得出结论 "AI 没那么有用"。
+- 尝试复现你的错误
+- 分析 stack trace
+- 帮你定位问题
+- 在 `` ./tmp/notes/ `` 写一个 debug 报告，解释错误原因和解决方法
 
-但这是真相：**AI 像一面镜子。它反映了你思维的 clarity（或 confusion）。**
+**最佳实践**：把复现错误的命令明确告诉 AI！不要只说"报错了"，要说清楚你敲了什么命令：
 
-真正的技能不是关于创作 perfect "prompt"（那个词被过度使用了）。而是关于 **clear communication** — 你能否描述：
+```
+/teach-debug 我运行 python -m pytest tests/test_converter.py 报错了
+/teach-debug 我运行 streamlit run app.py 启动后点击转换按钮就崩溃
+```
 
-1. **你想构建什么** — goal、features、behavior
-2. **你期望它如何工作** — files 应该去哪里，使用什么 technology，output 应该是什么样的
+这是学习读 stack trace 的最好方式——在真实的 bug 中学。
 
-这听起来简单，但很难！它要求你成为一个**清晰的思考者**。这里是令人不适的真相：大多数人在开始和 AI 交谈前还没想清楚他们真正想要什么。他们脑子里有个 vague 想法，期望 AI 读心术。
+5. **/teach-brainstorm — 头脑风暴**
 
-**但你不必天生就是一个"clear thinker"**
+```
+/teach-brainstorm 我想做一个 todo app，但不知道从哪开始
+```
 
-这是今天最重要的课程：**你可以用 AI 来帮助你清晰思考**。
+当你有想法但不知道怎么开始，或者某个环节卡住了，用这个命令。AI 会和你一起：
 
-Interview technique（练习 3）是秘密武器。当你请 AI interview 你关于 requirements 时，魔法发生了：
+- 梳理需求
+- 讨论方案
+- 做出决策
 
-- AI 问出 structured 的 questions，你自己想不到
-- 你被迫做出你一直在回避的决定
-- 你的 vague 想法变成了 concrete requirements
-- 最后，你有了 clear spec — 即使你最初无法从零开始写
+**最佳实践**：
 
-这是真正的绝招：**用 AI 成为清晰的思考者，然后用这种 clarity 从 AI 获得更好的结果**。
+1. **一次只聊一个点**。不要把 5 个问题混在一起问，聊完一个再聊下一个。
+2. **建议单独开一个 Terminal**。brainstorm 的对话可能会很长，单独开一个 session 保持上下文清晰。
+3. **聊完一定要有结论**。不要聊着聊着就散了，最后要有明确的决策。
+4. **边聊边写示例代码**。比如你要处理 1000 行数据，可以在聊的过程中用 `` /teach-code `` 先写个处理 3 行数据的最简代码，感受一下思路对不对。
+5. **做了决定后写成文档**。让 AI 把讨论结果整理成文档保存在 `` ./tmp/notes/ ``，然后拿着这个文档交给 `` /teach-code `` 来执行。这些记录不仅解释了 how，还解释了 why。
 
-**你体验过的三种方法：**
+6. **/teach-check — 检查和提交作业**
 
-- **Direct request（练习 1）：** 用于 quick experiments，low-stakes tasks
-- **Clear spec（练习 2）：** 当你已经确切知道想要什么
-- **Interview technique（练习 3）：** 当你有想法但还没想清楚细节
+```
+/teach-check
+```
 
-大多数现实 tasks 属于第三类。你有粗略想法，但细节 fuzzy。不要假装否则 — embrace 它，让 AI 帮你理清。
+觉得任务完成了，用这个命令。AI 会：
 
-**关于 "vibe coding" 的几句话：**
+- 检查文件是否写好
+- 运行测试（如果有）
+- 可能会问你几个问题确认理解
+- 生成 RESULT.md 作业提交文件
 
-"Vibe coding" 这个词很俏皮，但技能是真实的。在 AI 时代，清晰表达你想要什么的能力 — 用 natural language — 变得比死记 syntax 更有价值。
+你只需要把 RESULT.md 的 GitHub 链接发给导师就行了。
 
-这不意味着编程知识无用。理解软件如何工作帮助你更好地与 AI 沟通。但 bottleneck 已转变：**最难的部分不再是 "how to implement" — 而是 "what to implement"。**
+**最佳实践**：建议单独开一个新的 session 来检查作业。如果发现有任务没过，补完之后，**重新开一个 session 再检查一次**。记得清空上下文——不然 AI 带着上一次的记忆检查你的新作业，可能会出问题。
 
-你的工作是清晰地思考问题（或让 AI 帮你清晰思考）。AI 的工作是 implement solutions。当双方都做好自己的工作时，魔法发生。
+### 3 Terminal 工作法
 
-**后续步骤：**
+这是提升效率的核心技巧：**同时开 3 个 terminal**。
 
-现在你体验过了这个 workflow，尝试将它应用于你自己的 projects：
+**Terminal 1 — 学**
 
-- 有学校 project？不要直接把作业丢给 AI。首先，理清你想构建什么。
-- 不确定想要什么？使用 interview technique。请 AI 帮你想清楚。
-- 得到平庸 results？不要怪 AI。问自己："我真的沟通清楚我想要什么了吗？"
-
-欢迎来到构建软件的未来。进入 barrier 从未如此之低 — 但**你清晰思考和沟通的能力比以往任何时候都更重要**。
-
----
-
-## 快速参考
-
-**启动 Claude Code：**
-```bash
+```
+cd /path/to/mini-project
 claude
+/teach-start
 ```
 
-**运行应用（Claude 构建后）：**
-```bash
+![01-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-1.png)
+这个 session 专门用来"学"。跟着 README.md 一步步走，让 AI 引导你理解概念。
+
+**Terminal 2 — 做**
+
+```
+cd /path/to/mini-project
+claude
+/teach-code ...
+/teach-debug ...
+/teach-brainstorm ...
+
+```
+
+![02-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-2.png)
+这个 session 专门用来"做"。写代码、调试、brainstorm 都在这里。
+
+**为什么要分开？** 还记得 context management 吗？学习的对话和写代码的对话混在一起，context 会变得很乱。分开后，每个 session 都很专注。
+
+**Terminal 3 — 运行**
+
+```
+cd /path/to/mini-project
+python app.py
 streamlit run app.py
+pytest
 ```
 
-**重置对话：**
+![02-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-2.png)
+专门用来运行命令。这样你可以一边看代码运行结果，一边和 AI 对话。
+
+**提示**：这就是为什么开发者喜欢宽屏显示器——可以并排放 3 个窗口。
+
+### 关于 Model 选择
+
+为了节省 token，日常学习推荐用 **haiku** model：
+
 ```
-/clear
+/model haiku
 ```
 
-**继续上一个 session（如果你不小心按了 Ctrl+C）：**
-```bash
-claude -c
+Haiku 速度快、成本低，解决学习中遇到的问题绰绰有余。遇到特别复杂的问题再切回 sonnet 或 opus。
+
+### 知识沉淀
+
+`` ./tmp/notes/ `` 目录下会自动生成很多学习笔记。这些笔记是你的财富：
+
+- **整理成博客** — 记录你的学习过程
+- **面试素材** — 展示你解决问题的思路
+- **个人知识库** — 以后遇到类似问题可以回顾
+- **给导师看** — 让导师理解你的思考方式，给你更好的建议
+
+**为什么要移动到 **`` ./notes/ ``**？**
+
+`` ./tmp/ `` 目录被设定为不会进入 git 历史记录（在 `` .gitignore `` 里）。如果你想把笔记作为资产保存下来，需要把它们移到 `` ./notes/ `` 目录，然后 commit 到 git。
+
+**你自己选择哪些 note 值得进 git**。不是所有笔记都要保存——挑出有价值的、能复用的、值得回顾的，整理一下再移过去。这是你的资产，你做主。
+
+---
+
+## Exercises
+
+### Exercise 1: 熟悉完整流程
+
+**Goal:** 走一遍从 TICKET.md 到提交作业的完整流程。
+
+**What to do:**
+
+1. 找到一个新的 mini project 的 TICKET.md
+2. 按照上面说的步骤准备工作环境（Fork、Branch、Codespaces）
+3. 开 3 个 terminal，分别用于学、做、运行
+4. Terminal 1 输入 `` /teach-start ``，跟着 AI 引导学习
+5. Terminal 2 用 `` /teach-code `` 写代码、用 `` /teach-debug `` 解决 bug
+6. Terminal 3 运行代码，看结果
+7. 完成后用 `` /teach-check `` 生成 RESULT.md
+
+**What you'll notice:**
+
+三个窗口协同工作，效率比单窗口高很多。学习和做分开，思路更清晰。
+
+> **Key insight:** 工具用对了，学习体验完全不一样。
+
+---
+
+### Exercise 2: 沉淀你的知识
+
+**Goal:** 把一次 brainstorm 对话变成学习笔记。
+
+**What to do:**
+
+1. 用 `` /teach-brainstorm `` 讨论一个你感兴趣的技术话题
+2. 讨论结束后，让 AI 把内容整理成文档
+3. 把文档从 `` ./tmp/notes/ `` 移到 `` ./notes/ `` 目录
+4. 读一遍，加上你自己的理解和补充
+
+**What you'll notice:**
+
+你和 AI 的对话变成了一份有价值的学习笔记。这比"听课笔记"更有价值，因为它记录的是你真实的思考过程。
+
+> **Key insight:** AI 对话不是用完就扔的，它可以沉淀成你的知识资产。
+
+---
+
+## Reflection: What Did We Learn?
+
+让我们回顾一下这套系统的核心：
+
+**学习流程**
+
+- TICKET.md → README.md → 练习 → RESULT.md
+
+**6 个命令**
+
+- `` /teach-start `` — 引导学习
+- `` /teach-code `` — 写代码 + 生成笔记
+- `` /teach-explain `` — 提问和解释
+- `` /teach-debug `` — 调试 + 生成报告
+- `` /teach-brainstorm `` — 头脑风暴
+- `` /teach-check `` — 检查和提交
+
+**工作方式**
+
+- 3 个 Terminal：学、做、运行
+- 知识沉淀：`` ./tmp/notes/ `` → `` ./notes/ ``
+
+**核心理念**
+
+- 项目优先，边做边学
+- AI 辅助全流程
+- 即时反馈，快速迭代
+
+---
+
+## Mentor's Note
+
+**为什么这套系统值得你认真学？**
+
+我见过太多人学技术的方式是：看视频、做笔记、然后... 就没有然后了。知识停留在"我好像懂了"的阶段，真正写代码时还是一脸懵。
+
+这套系统的设计理念完全不同。
+
+1. **学习方式的范式转移**
+
+传统学习是"先学后做"——先看完所有视频，再开始写代码。这套系统是"做中学"——直接动手，遇到问题再学。
+
+这不是偷懒，而是符合大脑学习规律。研究表明，**在遇到真实问题时学习，记忆最深刻、理解最透彻**。你不是在学"可能有用的知识"，而是在学"现在就要用的知识"。
+
+2. **即时反馈的力量**
+
+为什么游戏让人上瘾？因为每个动作都有即时反馈。打怪掉经验，升级有提示，成就感源源不断。
+
+传统教育的问题是反馈周期太长——上完一学期的课，考试才知道学没学会。这套系统把学习拆成一个个小任务，每完成一个就有正反馈。**你每个小时都能感受到"我变强了"**。
+
+3. **学习笔记是你的资产**
+
+`` ./tmp/notes/ `` 里的文档不是副产品，而是你思考过程的沉淀。
+
+这比"听课笔记"更有价值。听课笔记记录的是老师说了什么，而这些笔记记录的是**你遇到了什么问题、怎么思考的、怎么解决的**。这是真实的问题解决过程，是你独一无二的学习轨迹。
+
+把这些笔记整理好，它们可以是你的博客、你的面试素材、你的知识库。
+
+4. **AI 时代的元技能**
+
+这套系统教的不只是某个技术，更是**如何用 AI 学习**。
+
+掌握了这套方法，你可以自学任何技术。Python、Go、Kubernetes、机器学习——流程都是一样的：找到 mini project、开 3 个 terminal、学做分离、沉淀笔记。
+
+会用 AI 辅助学习和工作，是未来的基本功。这不是作弊，而是新时代的"读写能力"。
+
+5. **99% 的人不会这样学习**
+
+说实话，哪怕是 10 年经验的工程师，大多数人也没有这种系统化、有记录、有反馈的学习方式。
+
+他们学新技术的方式通常是：Google 一下、看看 Stack Overflow、copy paste 一段代码、能跑就行。学到的东西散落在各处，没有沉淀，下次遇到同样的问题还是要重新搜。
+
+而你，从现在开始就在建立自己的知识体系。每一次学习都有记录，每一个问题都有复盘。**这是一种让你持续变强的学习方式**。
+
+**最后**
+
+如果你有任何建议或反馈，欢迎发邮件到 [team@easyscalecloud.com](mailto:team@easyscalecloud.com)。
+
+这套系统还在不断改进，你的反馈会帮助我们做得更好。
+
+---
+
+## Quick Reference
+
+**开始学习：**
+
+```
+cd /path/to/mini-project
+claude
+/teach-start
+
 ```
 
-**从 session history 恢复：**
-```bash
-claude -r
+**6 个命令：**
+
+- `` /teach-start `` — 开始引导学习
+- `` /teach-code `` — 写代码 + 学习笔记
+- `` /teach-explain `` — 提问和解释
+- `` /teach-debug `` — 调试 + debug 报告
+- `` /teach-brainstorm `` — 头脑风暴
+- `` /teach-check `` — 检查和提交作业
+
+**中文版命令：**
+
+- `` /teach-start-cn ``
+- `` /teach-code-cn ``
+- `` /teach-explain-cn ``
+- `` /teach-debug-cn ``
+- `` /teach-brainstorm-cn ``
+- `` /teach-check-cn ``
+
+**Session 恢复：**
+
+```
+claude -c    # 继续上一个 session
+claude -r    # 从历史记录中选择 session
+
 ```
 
-**关键文件：**
-- `app-spec.md` — requirement document（阅读以了解好的 spec 是什么样的）
-- `app.py` — app code（由 Claude 生成）
-- `rates.json` — exchange rate data（由 Claude 生成）
-- `app-example.py` — 参考实现（导师的黄金标准）
+**切换 model：**
+
+```
+/model haiku    # 日常学习用，省 token
+/model sonnet   # 复杂问题用
+
+```
+
+**Key files：**
+
+- `` TICKET.md `` — 任务入口，找 GitHub 链接
+- `` README.md `` — 详细教程
+- `` RESULT.md `` — 作业提交文件（由 /teach-check 生成）
+- `` ./tmp/notes/ `` — AI 生成的学习笔记
+- `` ./notes/ `` — 你整理后的正式笔记

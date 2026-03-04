@@ -1,328 +1,479 @@
-# Currency Converter App
-
-> Your first "vibe coding" experience: Build a real app without writing code yourself.
-
-![Currency Converter App](./img/13-Currency-Converter-App/13-Currency-Converter-App-1.png)
+# EasyScale Academy's AI-Native Project-Based Learning System
 
 ## Overview
 
-Congratulations! You've just installed Claude Code. Now what?
+Congratulations on finishing the currency-converter-app vibe coding exercise!
 
-In this exercise, you'll build a fully functional currency converter app — yes, a real app with a user interface that runs in your browser. And here's the exciting part: **you don't need to know how to code**.
+What you just experienced is a fundamentally different way to learn: instead of watching videos, taking notes, and then writing code, you **jumped straight into a project and picked up everything you needed along the way**.
 
-But wait, this isn't magic. The quality of what AI builds for you depends entirely on **how you communicate with it**. This is the most important lesson you'll learn today.
+That wasn't an accident — it's how EasyScale Academy's **AI-Native teaching system** is designed to work. Here are the core ideas behind it:
 
-Think of AI like a super-talented intern who just joined your team. They can do amazing work, but only if you give them clear instructions. Say "make me something cool" and you'll get... something. Say "here's exactly what I need, with all the details" and you'll get exactly what you envisioned.
+- **Projects first**: Every learning unit is a real, runnable mini project
+- **AI-assisted throughout**: Six `` /teach-* `` commands cover the entire learning workflow
+- **Instant feedback**: You see results after every small task
+- **No barriers to entry**: If you can copy-paste and click a UI, you're ready to start
 
-## Learning Objectives
-
-In the age of AI-assisted development, the bottleneck has shifted. The hardest part is no longer "how to implement" — it's "what to implement." The ability to clearly express what you want, in natural language, is becoming more valuable than memorizing syntax. This exercise teaches you that fundamental skill through direct experience.
-
-By the end of this exercise, you will:
-
-1. **Experience the power of "vibe coding"** — building apps by describing what you want
-2. **Understand why clear requirements matter** — through a hands-on comparison experiment
-3. **Learn a practical technique** — how to let AI help you clarify your own ideas when you're not sure what you want
-
-> **Note:** This exercise is NOT about learning Python or Streamlit. It's about learning how to work effectively with AI tools.
-
-## Prerequisites
-
-- Claude Code installed and working (you should be able to run `claude` in your terminal)
-- Basic familiarity with using the terminal (cd, ls, etc.)
-- That's it! No programming experience required.
-
-## What You'll Build
-
-A simple but functional currency converter that:
-- Lets you enter an amount (like 100)
-- Select a source currency (like USD)
-- Select a target currency (like EUR)
-- Shows you the converted result instantly
-
-It's a small app, but it's a **real app** — the kind of thing that would take a beginner programmer hours or days to figure out. You'll have it running in minutes.
+This tutorial walks you through the entire system so you can get the most out of it going forward.
 
 ---
 
-## Reference Implementation: See the Goal First
+## Learning Objectives
 
-Before you start the exercises, run the reference implementation to see what a polished, well-built app looks like:
+**Why should you care about this?**
 
-```bash
-streamlit run app-example.py
-```
+You've already used this system once, but chances are you were just going on instinct. Understanding how it actually works will help you:
 
-This is the **mentor's reference implementation** — the gold standard for this project. Use it as a visual anchor to compare:
+1. **Learn faster** — Know which command to reach for and when, so you don't waste time
+2. **Learn deeper** — Turn your AI conversations into a personal knowledge base
+3. **Learn more reliably** — Know what to do when you're stuck or something breaks
 
-- How clean the UI looks
-- How the error handling works
-- How the interface is organized
-- How the currencies are displayed
+Whether you're tackling a simple algorithm problem, picking up a new programming language, building a themed project, or even working through a complex enterprise-grade application, the workflow is always the same.
 
-**Why do this first?** Without seeing the target, you won't know if your Exercise 1 result is mediocre or excellent. Use `app-example.py` as your reference for what "done well" looks like.
+**By the end of this tutorial, you'll be able to:**
+
+1. Understand the complete learning flow starting from TICKET.md
+2. Use all six `` /teach-* `` commands with confidence
+3. Master the "3 Terminals" workflow for maximum efficiency
+4. Turn your learning process into lasting knowledge assets
+
+---
+
+## Prerequisites
+
+- Completed the currency-converter-app vibe coding exercise
+- Comfortable with basic GitHub operations (fork, branch, clone)
+- Familiar with GitHub Codespaces (or a local dev environment)
+- Can type commands in a terminal
+
+---
+
+## What You'll Learn
+
+The complete workflow for this teaching system:
+
+1. **Starting from TICKET.md** — Finding your task entry point
+2. **Setting up your workspace** — Fork, Branch, Codespaces
+3. **Navigating a mini project** — README.md and RESULT.md
+4. *The six /teach- commands** — Learning, coding, asking, debugging, brainstorming, and submitting
+5. **The 3-Terminal workflow** — One for learning, one for doing, one for running
+6. **Building your knowledge base** — Turning AI conversations into study notes
 
 ---
 
 ## Key Concepts
 
-Before diving into the exercises, let's understand the core ideas that make AI-assisted development effective.
+### Everything Starts with TICKET.md
 
-### The Clarity-Quality Relationship
+Every learning task begins with a **TICKET.md** file. This file typically corresponds to a ticket (task card) on a GitHub Project board.
 
-There's a direct relationship between how clearly you communicate and how good the output will be:
+Open TICKET.md and you'll find:
 
-- **Vague input** → Unpredictable output (AI fills in gaps with assumptions)
-- **Clear input** → Precise output (AI delivers exactly what you specified)
-- **Iterative discovery** → Personalized output (you refine requirements through conversation)
+- **Objective** — What you'll learn and what you'll build
+- **Actionable Items** — The specific steps to complete
+- **Checklist** — A self-review checklist
+- **GitHub link** — Points to the corresponding mini project directory
 
-This isn't unique to AI — it's true for any collaboration. But with AI, the effect is amplified because AI can't read your mind. It can only work with what you explicitly tell it.
+**Your first move**: Click the GitHub link and take a look at what the mini project looks like.
 
-### Three Approaches to Working with AI
+### Setting Up Your Workspace
 
-**Approach 1: Direct Request (Quick & Dirty)**
-- Give a minimal prompt, let AI make assumptions
-- Good for: Quick experiments, exploring possibilities, low-stakes tasks
-- Risk: Output may not match your mental picture
+Before you dive in, get these things in order:
 
-**Approach 2: Clear Specification**
-- Write detailed requirements upfront, then ask AI to implement
-- Good for: When you already know exactly what you want
-- Risk: Requires upfront thinking that many people skip
+1. **Fork the repo** — Fork the instructor's repo to your own GitHub account
+2. **Create a new branch** — Branch off from the current branch so you have your own workspace (this way, no matter what happens, you can always switch back to a clean state)
+3. **Add your instructor as a Collaborator** — Editor permissions are ideal, so they can easily check your progress, offer help, and review your work
+4. **Launch GitHub Codespaces** — Start a Codespace on your new branch. **Important**: Remember to shut it down when you're done! If you forget, it auto-stops after 30 hours — but that wastes 30 minutes of your quota for nothing. You only get 60 free hours per month, so use them wisely. If you find yourself needing more, consider a $4/month GitHub Pro subscription, or set up a local dev environment on a Mac (MacBook Air, MacBook Pro, Mac mini, or Mac Studio all work)
 
-**Approach 3: Interview Technique**
-- Ask AI to interview you about requirements before building
-- Good for: When you have a rough idea but haven't figured out details
-- Benefit: AI asks questions you wouldn't think to ask yourself
+### Mini Project Directory Structure
 
-Most real-world tasks fall into Approach 3. You have a rough idea, but the details are fuzzy. The interview technique lets you discover clarity through conversation.
+Inside each mini project directory, there are only two files you need to care about:
 
-### Why Requirements Matter More Than Code
+- **README.md** — A detailed tutorial covering the concepts to learn, the exercises to complete, and how to self-check and submit your work
+- **RESULT.md** — The submission file generated by `` /teach-check `` after you complete the task
 
-In traditional programming, the bottleneck was "how do I implement this?" You needed to know syntax, libraries, and patterns.
+**A note for Chinese-speaking students**: Some mini projects include a Chinese version of the tutorial, **README-cn.md** (not guaranteed for every project). If a Chinese version exists, you can read it yourself or ask the AI to walk you through it.
 
-With AI-assisted development, the bottleneck shifts to "what exactly do I want?" The clearer you can describe the goal, the better AI can implement it. This is why learning to think clearly and communicate precisely is now a core skill.
+Other files in the directory (like CLAUDE.md, TEACHING.md, etc.) are for the AI and the instructor — you don't need to read them.
+
+### The Six /teach-* Commands
+
+These commands are the heart of the system. Each one has a `` -cn `` variant (e.g., `` /teach-code-cn ``) that switches the AI's responses to Chinese.
+
+1. **/teach-start — Begin a learning session**
+
+```
+/teach-start
+
+```
+
+Run this command at any time and the AI will guide you step-by-step through the mini project. It will:
+
+- Walk you through the README.md
+- Explain core concepts
+- Guide you through exercises
+- Confirm you understand before moving on
+
+If you exit mid-session, resume with `` claude -r ``. Or just tell the AI where you left off:
+
+```
+/teach-start I got to Exercise 2, pick up from there
+```
+
+2. **/teach-code — Write code with guidance**
+
+```
+/teach-code Help me write a function that converts USD to CNY
+```
+
+This is your coding assistant. It doesn't just write code for you — it also generates a study note in the `` ./tmp/notes/ `` directory that explains:
+
+- What code the AI wrote
+- Why it made those choices
+- What you should take away from it
+
+**Best practice**: Be specific about which file to modify from the start — don't be vague!
+
+```
+/teach-code Write a function in src/converter.py that converts USD to CNY
+```
+
+Even better if you can narrow it down further:
+
+```
+/teach-code Fill in the convert() function inside the CurrencyConverter class in src/converter.py
+```
+
+**Pro tip**: Write a skeleton first (create the file, define the function, add parameters, jot down your approach in comments), then let the AI fill in the implementation. This gives the AI much better context for what you're trying to do.
+
+3. **/teach-explain — Ask questions and get explanations**
+
+```
+/teach-explain What does this decorator do?
+```
+
+```
+/teach-explain READ app.py Walk me through this file
+```
+
+This is your go-to for questions. The AI won't just hand you the answer — like a good teacher, it will:
+
+- Ask you a few guiding questions first
+- Explain patiently
+- Confirm you actually understood
+
+**Best practice**: Point the AI to the specific file, directory, or keyword you're asking about so it knows where to look:
+
+```
+/teach-explain What does the code in src/utils/ do?
+/teach-explain Search for "authenticate" in the codebase and walk me through the auth flow
+```
+
+4. **/teach-debug — Troubleshoot errors**
+
+```
+/teach-debug I get an error when I run python app.py
+```
+
+Use this whenever something breaks. The AI will:
+
+- Try to reproduce your error
+- Analyze the stack trace
+- Help you pinpoint the problem
+- Write a debug report in `` ./tmp/notes/ `` explaining what went wrong and how to fix it
+
+**Best practice**: Tell the AI exactly what command triggered the error! Don't just say "it's broken" — spell out what you ran:
+
+```
+/teach-debug I get an error when I run python -m pytest tests/test_converter.py
+/teach-debug After I run streamlit run app.py, clicking the Convert button crashes the app
+```
+
+This is the best way to learn to read stack traces — through real bugs in real code.
+
+5. **/teach-brainstorm — Think things through**
+
+```
+/teach-brainstorm I want to build a todo app but I don't know where to start
+```
+
+When you have an idea but aren't sure how to approach it, or you're stuck on a particular aspect, use this command. The AI will work through it with you:
+
+- Clarify requirements
+- Discuss possible approaches
+- Help you make decisions
+
+**Best practices:**
+
+1. **Tackle one thing at a time.** Don't throw five questions at the AI at once — work through them one by one.
+2. **Consider using a dedicated terminal.** Brainstorm sessions can get long; a separate session keeps the context clean.
+3. **Always land on a conclusion.** Don't let the conversation drift — make sure you walk away with a clear decision.
+4. **Write sample code as you go.** For example, if you're planning to process 1,000 rows of data, use `` /teach-code `` during the discussion to write a quick prototype that handles 3 rows, just to sanity-check your approach.
+5. **Document your decisions.** Have the AI summarize the discussion into a document saved in `` ./tmp/notes/ ``, then hand that document to `` /teach-code `` for implementation. These notes capture not just the *how*, but also the *why*.
+6. **/teach-check — Review and submit your work**
+
+```
+/teach-check
+```
+
+When you think you're done, run this command. The AI will:
+
+- Check that the required files are in place
+- Run tests (if any exist)
+- Possibly ask you a few questions to confirm understanding
+- Generate a RESULT.md submission file
+
+All you need to do is send your instructor the GitHub link to RESULT.md.
+
+**Best practice**: Run the check in a fresh session. If something doesn't pass, fix it, then **open yet another new session and check again**. Clear the context — otherwise the AI carries over memories from the previous check, which can lead to inaccurate results.
+
+### The 3-Terminal Workflow
+
+This is the key efficiency trick: **keep three terminals open at once.**
+
+**Terminal 1 — Learn**
+
+```
+cd /path/to/mini-project
+claude
+/teach-start
+```
+
+![01-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-1.png)
+This session is dedicated to learning. Follow the README.md step by step and let the AI guide you through the concepts.
+
+**Terminal 2 — Build**
+
+```
+cd /path/to/mini-project
+claude
+/teach-code ...
+/teach-debug ...
+/teach-brainstorm ...
+
+```
+
+![02-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-2.png)
+This session is for hands-on work. Writing code, debugging, and brainstorming all happen here.
+
+**Why keep them separate?** Remember context management? When learning conversations and coding conversations get tangled together, the context turns into a mess. Separating them keeps each session focused.
+
+**Terminal 3 — Run**
+
+```
+cd /path/to/mini-project
+python app.py
+streamlit run app.py
+pytest
+
+```
+
+![02-ai-native-learning-system.png](./img/14-AI-Native-Learning-System/14-AI-Native-Learning-System-2.png)
+This terminal is just for running commands. You can watch your code execute in one window while talking to the AI in another.
+
+**Tip**: This is exactly why developers love ultrawide monitors — you can tile all three windows side by side.
+
+### Choosing the Right Model
+
+To save tokens, use the **haiku** model for everyday learning:
+
+```
+/model haiku
+
+```
+
+Haiku is fast and cheap, and it handles typical learning tasks with ease. Switch to sonnet or opus when you run into something really complex.
+
+### Building Your Knowledge Base
+
+The `` ./tmp/notes/ `` directory will accumulate study notes automatically. These notes are a goldmine:
+
+- **Turn them into blog posts** — Document your learning journey
+- **Use them as interview prep** — Showcase your problem-solving process
+- **Build a personal knowledge base** — Reference them when you hit similar problems later
+- **Share them with your instructor** — Help them understand how you think, so they can give better guidance
+
+**Why move notes to** `` ./notes/ ``**?**
+
+The `` ./tmp/ `` directory is excluded from version control (it's in `` .gitignore ``). If you want to keep your notes as permanent assets, move them to `` ./notes/ `` and commit them to git.
+
+**You decide which notes are worth keeping.** Not everything needs to be saved — pick out the notes that are valuable, reusable, and worth revisiting, clean them up, and move them over. These are your assets; you're in charge.
 
 ---
 
 ## Exercises
 
-### Exercise 1: The "One-Liner" Approach
+### Exercise 1: Walk Through the Full Workflow
 
-**Goal:** See what happens when you give AI a vague request.
-
-**What to do:**
-
-1. Open your terminal and navigate to this project folder
-2. Start Claude Code by typing `claude`
-3. Type this prompt (or something similar in your own words):
-
-```
-/teach-code I need a currency converter tool. Help me build it.
-```
-
-4. Let Claude do its thing. It will probably:
-   - Ask you some questions, OR
-   - Just start building something based on assumptions
-
-5. **Observe the result.** Ask yourself:
-   - Did it build what you imagined?
-   - Did it use the technology you expected?
-   - Does the UI look the way you wanted?
-   - Are the currencies you care about included?
-
-**What you'll likely notice:**
-
-The result is... okay. It works. But it might not be exactly what you had in mind. Maybe it's a command-line tool when you wanted a web app. Maybe it only supports USD and EUR. Maybe the interface looks different from what you imagined.
-
-This is not Claude's fault. **Claude built exactly what you asked for — which wasn't very specific.**
-
-> **Key insight:** Vague input = unpredictable output. AI is powerful, but it can't read your mind.
-
----
-
-### Exercise 2: The "Clear Spec" Approach
-
-**Goal:** See the dramatic difference when you provide clear requirements.
+**Goal:** Complete the entire flow from TICKET.md to submission.
 
 **What to do:**
 
-1. Start a **new** Claude Code session (type `claude` again, or use `/clear` to reset)
-2. This time, use this prompt:
-
-```
-/teach-code READ app-spec.md to understand the currency converter app requirement, then write the python app at app.py, and teach me how to run it.
-```
-
-3. Watch Claude work. It will:
-   - Read the spec file (which contains detailed requirements)
-   - Build the app according to those exact specifications
-   - Explain how to run it
-
-4. **Run the app** using the command Claude gives you (likely `streamlit run app.py`)
-
-5. **Compare the result** with Exercise 1:
-   - Is it closer to what you see in the screenshot above?
-   - Does it have all 5 currencies (USD, CNY, EUR, GBP, JPY)?
-   - Does the UI match the spec?
+1. Find the TICKET.md for a new mini project
+2. Set up your workspace following the steps above (Fork, Branch, Codespaces)
+3. Open 3 terminals — one each for learning, building, and running
+4. In Terminal 1, run `` /teach-start `` and follow the AI's guidance
+5. In Terminal 2, use `` /teach-code `` to write code and `` /teach-debug `` to fix bugs
+6. In Terminal 3, run your code and check the output
+7. When you're done, run `` /teach-check `` to generate RESULT.md
 
 **What you'll notice:**
 
-The result is much more polished and predictable. It matches the spec exactly. The UI elements are where they should be. The currencies are correct. The conversion formula works as expected.
+Working across three windows is significantly more efficient than a single-terminal setup. Separating learning from doing keeps your thinking sharp.
 
-> **Key insight:** Clear requirements = high-quality results. The time you spend thinking about what you want is never wasted.
-
-**Feel free to explore `app-spec.md`** — open it and see what a good requirement document looks like. It's not complicated, just clear and specific.
+> **Key insight:** Using the right tools the right way completely transforms the learning experience.
 
 ---
 
-### Exercise 3: Let AI Help You Think
+### Exercise 2: Turn a Conversation into Knowledge
 
-**Goal:** Learn how to clarify your own ideas when you're not sure what you want.
-
-Here's the thing: most people can't write a clear spec like `app-spec.md` from scratch. That's totally normal! **You don't need to know exactly what you want before talking to AI.**
-
-There's a better way: **let AI interview you**.
+**Goal:** Transform a brainstorm session into a lasting study note.
 
 **What to do:**
 
-1. Start a **new** Claude Code session
-2. Use this prompt:
+1. Use `` /teach-brainstorm `` to discuss a technical topic you're curious about
+2. When you're done, ask the AI to organize the conversation into a document
+3. Move the document from `` ./tmp/notes/ `` to `` ./notes/ ``
+4. Read through it and add your own insights and annotations
 
-```
-/teach-brainstorm I want to build a currency converter app that converts amounts between different currencies based on exchange rates. I want to build it in Python and run it locally. Help me figure out the detailed spec by asking me questions.
-```
+**What you'll notice:**
 
-3. **Answer Claude's questions.** It might ask things like:
-   - "Which currencies do you want to support?"
-   - "Do you want a command-line interface or a web UI?"
-   - "Should exchange rates be hardcoded or fetched from an API?"
-   - "What should happen if the user enters invalid input?"
+Your AI conversation has become a genuinely useful study note. It's more valuable than typical class notes because it captures your actual thought process.
 
-4. **Make decisions.** Don't overthink it — just answer based on your preferences.
-
-5. **Review the generated decision doc.** Claude will write a decision document in `./tmp/notes/` based on your answers. Check if it captures what you discussed.
-
-**What you'll learn:**
-
-You just created a clear requirement document without knowing how to write one! AI asked the right questions, and you provided the domain knowledge (what YOU want). Together, you produced something neither could do alone.
-
-> **Key insight:** If you can't write a spec, let AI help you discover what you want through conversation. The interview technique works because AI knows what questions to ask, and you know what answers you prefer.
+> **Key insight:** AI conversations aren't disposable — they can become lasting knowledge assets.
 
 ---
 
 ## Reflection: What Did We Learn?
 
-Let's step back and think about what just happened:
+Let's recap the core elements of this system:
 
-**Exercise 1 (Vague Input)**
-- Input quality: One sentence, minimal detail
-- Output quality: Unpredictable, "good enough"
+**The Learning Flow**
 
-**Exercise 2 (Clear Spec)**
-- Input quality: Detailed requirements document
-- Output quality: Precise, matches expectations exactly
+- TICKET.md → README.md → Exercises → RESULT.md
 
-**Exercise 3 (Interview Technique)**
-- Input quality: Started vague, became clear through Q&A
-- Output quality: High quality, personalized to your choices
+**The Six Commands**
 
-**The pattern is clear:** Better input = Better output.
+- `` /teach-start `` — Guided learning
+- `` /teach-code `` — Code with auto-generated study notes
+- `` /teach-explain `` — Questions and explanations
+- `` /teach-debug `` — Debugging with auto-generated reports
+- `` /teach-brainstorm `` — Collaborative thinking
+- `` /teach-check `` — Review and submit
 
-But here's the real insight: **you don't have to start with perfect requirements**. You can:
-1. Start with a rough idea
-2. Let AI help you refine it through questions
-3. Document the refined requirements
-4. Use those requirements to build something great
+**The Workflow**
 
-This is the essence of effective AI collaboration. AI amplifies what you bring to the table. Bring clarity (or a willingness to discover clarity), and you'll get amazing results.
+- 3 Terminals: Learn, Build, Run
+- Knowledge pipeline: `` ./tmp/notes/ `` → `` ./notes/ ``
+
+**The Philosophy**
+
+- Projects first, learn as you go
+- AI-assisted from start to finish
+- Instant feedback, rapid iteration
 
 ---
 
-## Mentor's Note
+## A Note from Your Instructor
 
-**Why this exercise matters:**
+**Why this system is worth taking seriously**
 
-I've seen hundreds of people struggle with AI tools, and 90% of the time, the problem isn't the AI — it's how people communicate with it. They type something vague, get mediocre results, and conclude that "AI isn't that useful."
+I've watched too many people try to learn tech skills the same way: watch videos, take notes, and then... nothing. The knowledge stalls at the "I think I get it" stage, and when it's time to actually write code, they're lost.
 
-But here's the truth: **AI is like a mirror. It reflects the clarity (or confusion) of your own thinking.**
+This system takes a fundamentally different approach.
 
-The real skill isn't about crafting the perfect "prompt" (that word is overused anyway). It's about **clear communication** — can you describe:
+1. **A paradigm shift in how you learn**
 
-1. **What you want to build** — the goal, the features, the behavior
-2. **How you expect it to work** — where files should go, what technology to use, what the output should look like
+Traditional learning is "study first, do later" — finish all the videos, then start coding. This system flips that: you build first, and learn when you hit something you don't know.
 
-This sounds simple, but it's hard! It requires you to be a **clear thinker**. And here's the uncomfortable truth: most people haven't thought through what they actually want before they start talking to AI. They have a vague idea in their head and expect AI to read their mind.
+This isn't cutting corners. It's how the brain actually works. Research shows that **learning in the context of a real problem produces deeper understanding and stronger retention**. You're not studying "knowledge that might be useful someday" — you're learning "knowledge I need right now."
 
-**But you don't have to be a natural "clear thinker"**
+2. **The power of instant feedback**
 
-This is the most important lesson from today: **you can use AI to help you think clearly**.
+Why are games so addictive? Because every action has an immediate response. Defeat an enemy, earn XP, level up — the dopamine hits keep coming.
 
-The interview technique (Exercise 3) is the secret weapon. When you ask AI to interview you about your requirements, something magical happens:
+Traditional education has the opposite problem: feedback cycles are painfully long. You sit through a whole semester of lectures and don't find out whether you learned anything until the exam. This system breaks learning into small tasks, each with its own payoff. **Every hour, you can feel yourself getting stronger.**
 
-- AI asks structured questions you wouldn't think to ask yourself
-- You're forced to make decisions you've been avoiding
-- Your vague idea transforms into concrete requirements
-- At the end, you have a clear spec — even though you couldn't write one from scratch
+3. **Your study notes are an asset, not a byproduct**
 
-This is the real power move: **use AI to become a clearer thinker, then use that clarity to get better results from AI**.
+The documents in `` ./tmp/notes/ `` aren't throwaway side effects — they're a record of your thinking.
 
-**The three approaches you experienced:**
+They're more valuable than lecture notes. Lecture notes capture what the teacher said. These notes capture **what problems you ran into, how you reasoned through them, and how you solved them**. That's a real problem-solving record — a learning trajectory that's uniquely yours.
 
-- **Direct request (Exercise 1):** Use for quick experiments, low-stakes tasks
-- **Clear spec (Exercise 2):** Use when you already know exactly what you want
-- **Interview technique (Exercise 3):** Use when you have an idea but haven't figured out the details
+Clean them up, and they become blog posts, interview material, or a personal reference library.
 
-Most real-world tasks fall into the third category. You have a rough idea, but the details are fuzzy. Don't pretend otherwise — embrace it, and let AI help you clarify.
+4. **The meta-skill of the AI era**
 
-**A word about "vibe coding":**
+This system doesn't just teach you a specific technology — it teaches you **how to learn with AI**.
 
-The term "vibe coding" is playful, but the skill is real. In the age of AI, the ability to clearly express what you want — in natural language — is becoming more valuable than memorizing syntax.
+Once you've internalized this method, you can teach yourself anything. Python, Go, Kubernetes, machine learning — the process is always the same: find a mini project, open 3 terminals, separate learning from doing, and capture your notes.
 
-This doesn't mean programming knowledge is useless. Understanding how software works helps you communicate better with AI. But the bottleneck has shifted: **the hardest part is no longer "how to implement" — it's "what to implement."**
+Knowing how to leverage AI for learning and work is becoming a baseline skill. It's not cheating — it's the new literacy.
 
-Your job is to think clearly about problems (or let AI help you think clearly). AI's job is to implement solutions. When both sides do their jobs well, magic happens.
+5. **99% of people don't learn this way**
 
-**Next steps:**
+Here's the truth: even engineers with 10 years of experience rarely have a learning process this systematic, well-documented, and feedback-driven.
 
-Now that you've experienced this workflow, try applying it to your own projects:
+Most people learn new tech by Googling, skimming Stack Overflow, copying and pasting some code, and calling it done if it runs. What they learn is scattered everywhere — no consolidation, no review. The next time they hit the same problem, they're searching all over again.
 
-- Got a school project? Don't just dump the assignment into AI. First, clarify what YOU want to build.
-- Not sure what you want? Use the interview technique. Ask AI to help you figure it out.
-- Got mediocre results? Don't blame AI. Ask yourself: "Did I actually communicate what I wanted?"
+You, on the other hand, are building a knowledge system from day one. Every learning session is documented. Every problem gets a post-mortem. **This is how you keep getting better, permanently.**
 
-Welcome to the future of building software. The barrier to entry has never been lower — but **your ability to think and communicate clearly matters more than ever**.
+**One last thing**
+
+If you have suggestions or feedback, drop us a line at [team@easyscalecloud.com](mailto:team@easyscalecloud.com).
+
+This system is a work in progress, and your feedback helps us make it better.
 
 ---
 
 ## Quick Reference
 
-**Start Claude Code:**
-```bash
+**Getting started:**
+
+```
+cd /path/to/mini-project
 claude
+/teach-start
+
 ```
 
-**Run the app (after Claude builds it):**
-```bash
-streamlit run app.py
+The six commands:
+
+- `` /teach-start `` — Guided learning
+- `` /teach-code `` — Code + study notes
+- `` /teach-explain `` — Questions and explanations
+- `` /teach-debug `` — Debugging + debug reports
+- `` /teach-brainstorm `` — Collaborative thinking
+- `` /teach-check `` — Review and submit
+
+**Chinese-language variants:**
+
+- `` /teach-start-cn ``
+- `` /teach-code-cn ``
+- `` /teach-explain-cn ``
+- `` /teach-debug-cn ``
+- `` /teach-brainstorm-cn ``
+- `` /teach-check-cn ``
+
+**Resuming a session:**
+
+```
+claude -c    # Continue the last session
+claude -r    # Pick a session from history
+
 ```
 
-**Reset conversation:**
-```
-/clear
-```
+Switching models:
 
-**Continue last session (if you accidentally pressed Ctrl+C):**
-```bash
-claude -c
 ```
+/model haiku    # For everyday learning — saves tokens
+/model sonnet   # For complex problems
 
-**Resume from session history:**
-```bash
-claude -r
 ```
 
 **Key files:**
-- `app-spec.md` — The requirement document (read this to understand what a good spec looks like)
-- `app.py` — The app code (generated by Claude)
-- `rates.json` — Exchange rate data (generated by Claude)
-- `app-example.py` — Reference implementation (mentor's gold standard)
+
+- `` TICKET.md `` — Task entry point with the GitHub link
+- `` README.md `` — Detailed tutorial
+- `` RESULT.md `` — Submission file (generated by /teach-check)
+- `` ./tmp/notes/ `` — Auto-generated study notes
+- `` ./notes/ `` — Your curated, permanent notes
