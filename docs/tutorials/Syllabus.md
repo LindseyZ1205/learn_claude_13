@@ -43,3 +43,7 @@ Introduces slash commands as reusable prompt template shortcuts. Learners examin
 ## 11-Manage-Sessions
 
 Teaches how Claude Code sessions work — each conversation is isolated and starts fresh by default. Three hands-on exercises demonstrate session isolation (context lost between sessions), resuming the last session with `claude -c`, and browsing past sessions with `claude -r`. After completion, learners can maintain conversation continuity across work sessions and navigate their session history.
+
+## 12-Understanding-Context
+
+Deepening the session concepts from Lesson 11, learners understand Claude's context window (~200K tokens), how every exchange consumes context, and the risks of context pressure and compression. Introduces the documentation strategy: extracting key conversation points into reusable markdown files. The hands-on exercise has learners conduct a discussion, then ask Claude to summarize it into a saved document.
