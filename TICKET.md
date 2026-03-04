@@ -1,4 +1,4 @@
-# Learn Claude Code Basic 01 - Practice Task: Understanding the Core Concepts of Claude Code
+# Practice Task: Understanding the Core Concepts of Claude Code
 
 ## Objective
 
