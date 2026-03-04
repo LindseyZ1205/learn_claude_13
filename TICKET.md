@@ -1,4 +1,4 @@
-# Claude Code Basics (Part 1): Getting AI to Read Files Using File Paths
+# Getting AI to Read Files Using File Paths
 
 ## Objective
 
