@@ -12,7 +12,7 @@ The goal is not just to make tests pass—it's to practice **AI-assisted develop
 
 1. **Set up your environment** — Run `mise run venv-create` and `mise run inst` to create a virtual environment and install dependencies
 
-2. **Implement the four core functions in `expense_analyzer/impl.py`** — Work through each function one by one:
+2. **Implement the four core functions in `learn_claude_code_101/expense_analyzer.py`** — Work through each function one by one:
    - `load_expense_data()` — Read the TSV file into a Polars DataFrame
    - `preview_first_rows()` — Use SQL to display the first N rows
    - `filter_q3_data()` — Filter data to Q3 2025 using SQL
@@ -41,10 +41,10 @@ When you're done, run `/teach-check` to verify your work against the checklist. 
 > **For instructors and /teach-check assistant** — Students may skip this section.
 
 **Criterion 1: Implementation Quality (No Hardcoding)**
-- Review `expense_analyzer/impl.py` for all four functions
+- Review `learn_claude_code_101/expense_analyzer.py` for all four functions
 - Verify functions are implemented (not just returning placeholder values like `None`)
 - Check for any hardcoded return values—implementations should use actual logic
-- Compare with `expense_analyzer/impl_example.py` to ensure it's not a direct copy-paste
+- Compare with `learn_claude_code_101/expense_analyzer_example.py` to ensure it's not a direct copy-paste
 - **Note:** If code appears to be copy-pasted from reference implementation, do NOT mark as failed. Instead, prompt the student with: "I notice your implementation looks very similar to the reference. Did you really type this yourself? Remember, the goal is learning—understanding the code is more important than just making tests pass."
 
 **Criterion 2: All Tests Pass**

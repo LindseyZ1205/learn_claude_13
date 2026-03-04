@@ -49,7 +49,7 @@ Before diving into code, let's understand the project structure and tools. Don't
 
 When you look at this project, you'll see folders and files that might seem mysterious:
 
-- **`expense_analyzer/`** — This folder contains your implementation code. In Python, we organize code into "packages" (folders with code). Today you're lucky—there's only one file. In larger projects, there could be many modules inside.
+- **`learn_claude_code_101/`** — This folder contains your implementation code. In Python, we organize code into "packages" (folders with code). Today you're lucky—there's only one file. In larger projects, there could be many modules inside.
 
 - **`tests/`** — Contains test files that verify your code works correctly.
 
@@ -148,7 +148,7 @@ This is **divide and conquer**—a fundamental problem-solving approach. Each st
 
 **What you'll notice:**
 
-The tests will fail because `impl.py` has stub functions that return `None`. This is expected—you'll implement them next.
+The tests will fail because `expense_analyzer.py` has stub functions that return `None`. This is expected—you'll implement them next.
 
 > **Key insight:** Running tests first shows you exactly what needs to be done. Failing tests are your roadmap.
 
@@ -160,7 +160,7 @@ The tests will fail because `impl.py` has stub functions that return `None`. Thi
 
 **What to do:**
 
-1. Open `expense_analyzer/impl.py` and find the `load_expense_data()` function
+1. Open `learn_claude_code_101/expense_analyzer.py` and find the `load_expense_data()` function
 
 2. Read the TODO comments and docstring to understand what's needed
 
@@ -171,7 +171,7 @@ The tests will fail because `impl.py` has stub functions that return `None`. Thi
 
 5. Run the tests: `mise run test`
 
-**Hint:** The reference implementation is in `impl_example.py` if you get stuck, but try to figure it out first.
+**Hint:** The reference implementation is in `expense_analyzer_example.py` if you get stuck, but try to figure it out first.
 
 > **Key insight:** `pl.read_csv()` with `separator="\t"` is all you need. Simple, right?
 
@@ -183,7 +183,7 @@ The tests will fail because `impl.py` has stub functions that return `None`. Thi
 
 **What to do:**
 
-1. Find the `preview_first_rows()` function in `impl.py`
+1. Find the `preview_first_rows()` function in `expense_analyzer.py`
 
 2. Ask your AI:
    > "/teach-explain How do I use pl.sql() to select the first 5 rows from a DataFrame in Polars?"
@@ -335,9 +335,9 @@ mise run test          # Run tests (.venv/bin/pytest tests)
 ```
 
 **Key files:**
-- `expense_analyzer/impl.py` — Your implementation (the file you edit)
-- `expense_analyzer/impl_example.py` — Reference implementation (look only if stuck)
-- `tests/test_impl.py` — Tests that verify your implementation
+- `learn_claude_code_101/expense_analyzer.py` — Your implementation (the file you edit)
+- `learn_claude_code_101/expense_analyzer_example.py` — Reference implementation (look only if stuck)
+- `tests/test_expense_analyzer.py` — Tests that verify your implementation
 - `expense.tsv` — Sample data file
 
 **Polars resources:**
@@ -348,7 +348,7 @@ mise run test          # Run tests (.venv/bin/pytest tests)
 
 ## Reference Implementation
 
-If you get completely stuck, you can look at `expense_analyzer/impl_example.py` for a working solution.
+If you get completely stuck, you can look at `learn_claude_code_101/expense_analyzer_example.py` for a working solution.
 
 **But please:**
 - Try to implement each function yourself first

@@ -55,3 +55,7 @@ The first "vibe coding" project — learners build a real currency converter web
 ## 14-AI-Native-Learning-System
 
 Synthesizes all prior skills into a complete AI-native learning methodology. Introduces the six `/teach-*` slash commands (start, code, explain, debug, brainstorm, check) and the 3-Terminal workflow (Learn, Build, Run). The hands-on exercise walks the full cycle from TICKET.md through exercises to RESULT.md submission. After completion, learners have a repeatable system for tackling any future mini project.
+
+## 15-Expense-Analyzer
+
+Applies the AI-native learning system to a real data analysis project using unfamiliar technology (Python, Polars, SQL). Learners practice divide-and-conquer thinking by implementing four functions: load data, preview, filter Q3 2025, and find max per category. Test-driven iteration guides progress. After completion, learners can collaborate with AI on any unfamiliar tech stack using clear descriptions and iterative testing.

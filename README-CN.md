@@ -49,7 +49,7 @@
 
 当你查看这个项目时，你会看到一些可能看起来很神秘的文件夹和文件：
 
-- **`expense_analyzer/`** — 这个文件夹包含你的实现代码。在 Python 中，我们把代码组织成 "packages"（包含代码的文件夹）。今天你很幸运——只有一个文件。在更大的项目中，里面可能有很多模块。
+- **`learn_claude_code_101/`** — 这个文件夹包含你的实现代码。在 Python 中，我们把代码组织成 "packages"（包含代码的文件夹）。今天你很幸运——只有一个文件。在更大的项目中，里面可能有很多模块。
 
 - **`tests/`** — 包含用于验证你的代码是否正确工作的测试文件。
 
@@ -148,7 +148,7 @@ mise run test        # 运行: .venv/bin/pytest tests
 
 **你会注意到：**
 
-测试会失败，因为 `impl.py` 里有返回 `None` 的占位函数。这是预期的——你接下来会实现它们。
+测试会失败，因为 `expense_analyzer.py` 里有返回 `None` 的占位函数。这是预期的——你接下来会实现它们。
 
 > **关键洞察：** 先运行测试可以清楚地看到需要做什么。失败的测试就是你的路线图。
 
@@ -160,7 +160,7 @@ mise run test        # 运行: .venv/bin/pytest tests
 
 **要做的事：**
 
-1. 打开 `expense_analyzer/impl.py`，找到 `load_expense_data()` 函数
+1. 打开 `learn_claude_code_101/expense_analyzer.py`，找到 `load_expense_data()` 函数
 
 2. 阅读 TODO 注释和 docstring 来理解需要做什么
 
@@ -171,7 +171,7 @@ mise run test        # 运行: .venv/bin/pytest tests
 
 5. 运行测试：`mise run test`
 
-**提示：** 如果卡住了，可以参考 `impl_example.py` 里的参考实现，但先尝试自己搞定。
+**提示：** 如果卡住了，可以参考 `expense_analyzer_example.py` 里的参考实现，但先尝试自己搞定。
 
 > **关键洞察：** 使用 `separator="\t"` 的 `pl.read_csv()` 就是你需要的全部。简单吧？
 
@@ -183,7 +183,7 @@ mise run test        # 运行: .venv/bin/pytest tests
 
 **要做的事：**
 
-1. 在 `impl.py` 中找到 `preview_first_rows()` 函数
+1. 在 `expense_analyzer.py` 中找到 `preview_first_rows()` 函数
 
 2. 问你的 AI：
    > "/teach-explain 在 Polars 中如何使用 pl.sql() 选择 DataFrame 的前 5 行？"
@@ -335,9 +335,9 @@ mise run test          # 运行测试 (.venv/bin/pytest tests)
 ```
 
 **关键文件：**
-- `expense_analyzer/impl.py` — 你的实现（你要编辑的文件）
-- `expense_analyzer/impl_example.py` — 参考实现（只在卡住时查看）
-- `tests/test_impl.py` — 验证你实现的测试
+- `learn_claude_code_101/expense_analyzer.py` — 你的实现（你要编辑的文件）
+- `learn_claude_code_101/expense_analyzer_example.py` — 参考实现（只在卡住时查看）
+- `tests/test_expense_analyzer.py` — 验证你实现的测试
 - `expense.tsv` — 示例数据文件
 
 **Polars 资源：**
@@ -348,7 +348,7 @@ mise run test          # 运行测试 (.venv/bin/pytest tests)
 
 ## 参考实现
 
-如果你完全卡住了，可以查看 `expense_analyzer/impl_example.py` 获取一个可工作的解决方案。
+如果你完全卡住了，可以查看 `learn_claude_code_101/expense_analyzer_example.py` 获取一个可工作的解决方案。
 
 **但是请：**
 - 先尝试自己实现每个函数
