@@ -1,232 +1,316 @@
-# Installing Claude Code with mise: A Step-by-Step Guide to Efficient Tool Management
+# Claude Code Login Guide: Connecting to Your AI Coding Assistant
 
 ## 📋 What You'll Learn
 
-- Why mise is the recommended way to install Claude Code
-- How to get Claude Code up and running through mise
-- How to verify that everything worked
+- The two ways to log into Claude Code (local vs. remote)
+- How to authenticate in cloud environments like GitHub Codespaces
+- A beginner-friendly introduction to how OAuth authorization works
 
 ## 🎯 Why Does This Matter?
 
-Claude Code is Anthropic's command-line AI coding assistant — it lives right in your Terminal and can help you write code, debug, and refactor. Since we know it's that powerful, let's give it a spin!
+Picture this: you've got an incredibly powerful coding assistant that can write code, squash bugs, and refactor entire projects for you. But here's the catch — how do you prove who you are so it knows you're allowed to use it?
 
-The first step? Getting it installed.
+That's the problem authentication solves.
 
-## 📝 Prerequisites
+Claude Code is one of the most capable AI coding tools available today, and its login system is designed to be remarkably flexible. Whether you're on your own laptop, a cloud server, or a bare-bones command-line environment with no graphical interface at all, you can still sign in and get to work.
 
-This tutorial assumes you're already familiar with:
+Today, we're going to walk through how to get Claude Code up and running in any environment you might find yourself in.
 
-- How to use mise (the "package manager for package managers")
-- How to work inside a GitHub Codespace
+## 📝 Before You Start
 
-If you're not yet comfortable with mise, we recommend learning the basics first.
+This tutorial assumes:
 
-## 📖 Why Not the Official Install Command?
+- You already have Claude Code installed (running `` claude `` in your Terminal doesn't throw an error)
+- You have a paid Claude subscription (Pro, Max, Team, or Enterprise)
+- You know how to open a Terminal (command line)
 
-You may have seen this on the [Claude Code website](https://claude.ai/download/claude-code):
+---
 
-```
-curl -fsSL https://claude.ai/install-cli.sh | sh
+## 📖 The Login Process, Step by Step
 
-```
+### Step 1: Launch Claude Code and Pick a Theme
 
-It works fine, but we **don't recommend** it. Here's why:
+Type `` claude `` in your Terminal and press Enter. You'll be greeted by a fun welcome screen — a pixel-art Claude logo (an orange robot with grey cloud shapes) and a friendly "Let's get started." prompt.
 
-**The official command performs a "global install"** — it drops Claude Code into a fixed location on your machine. That creates a few problems:
+First up, Claude Code asks you to choose an interface theme. You'll see a selection menu highlighted with a red border:
 
-1. **Upgrades are a hassle** — When a new version comes out, you have to deal with it manually.
-2. **Multiple versions don't coexist** — If an older project needs an older Claude Code while a newer project needs the latest, a global install simply can't handle that.
-3. **Uninstalling is messy** — The official script scatters files across your system, making a clean removal difficult.
-
-**Installing with mise is a different story entirely:**
-
-1. **Switch versions effortlessly** — Different projects can pin different versions.
-2. **Upgrade in one command** — mise takes care of everything.
-3. **Stay tidy** — All your tools live in one place. Want to remove something? Done.
-
-Since we've already learned mise — our "universal tool manager" — let's do things the right way from the start and save ourselves headaches down the road.
-
-## 💻 Hands-On: Installing Claude Code with mise
-
-We've prepared a teaching repository with a pre-configured `` mise.toml `` file.
-
-### Preparation: Fork the Teaching Repository
-
-1. Go to this teaching repository
-2. Click the **Fork** button in the upper-right corner to copy it to your own GitHub account.
-3. Navigate to your forked repository.
-4. Switch to the ``02-Install-Claude-Code`` branch.
-
-On the repository page, you'll see a dropdown near the top-left showing the current branch name (likely `` main `` by default). Click it and select `` 02-Install-Claude-Code ``.
-
-### Launch the Codespace
-
-Once you're on the correct branch, click the green **Code** button, go to the **Codespaces** tab, and click **Create codespace on 02-Install-Claude-Code**.
-
-> **Important:** After the Codespace starts, check the bottom-left corner or status bar to confirm you're on the `` 02-Install-Claude-Code `` branch. If not, switch before continuing.
-
-### First, a Look at mise.toml
-
-Before touching anything, let's peek at the key file in this project. Open `` mise.toml `` and you'll see something like this:
+![01-claude-code-basic.png](media:9e0fd7bd-b472-4ee8-912b-2764098bbfef)
 
 ```
-[tools]
-claude = "latest"
+Choose the text style that looks best with your terminalTo change this later, run /theme
 
 ```
 
-That's it! This single line says: **this project needs the latest version of Claude Code**.
+Your options:
 
-This is where mise shines — you declare "I need this tool at this version" in a config file, and mise handles the installation, management, and switching for you.
+1. Dark mode ✓ (selected by default)
+2. Light mode
+3. Dark mode (colorblind-friendly)
+4. Light mode (colorblind-friendly)
+5. Dark mode (ANSI colors only)
+6. Light mode (ANSI colors only)
 
-### Step 1: Confirm mise Is Installed and Trust the Config
+Use the arrow keys to pick the one you like, then press Enter to confirm. For most people, the default Dark mode works great.
 
-If this is a freshly created Codespace, first verify that mise is available:
+### Step 2: Choose How to Log In
 
-```
-mise
-
-```
-
-If you see help output, you're good. If you see `` command not found ``, you'll need to install mise first.
-
-Then run the trust command:
+After selecting your theme, you'll see the login method screen:
 
 ```
-mise trust
+Claude Code can be used with your Claude subscription or billed based on API usage through your Console account.
 
-```
-
-**What does **`` mise trust ``** do?**
-
-Think about it: you've just downloaded a project from the internet, and it contains a `` mise.toml `` config file. That file could tell mise to install tools, set environment variables, run scripts… If mise executed all of that without asking, what happens when the config contains something malicious?
-
-That's why mise has a **safety mechanism**: you need to explicitly tell it, "I trust this file — go ahead and do what it says." That's `` mise trust ``.
-
-You only need to do this once per project.
-
-### Step 2: Activate mise
-
-```
-mise activate
+Select login method:
+> 1. Claude account with subscription · Pro, Max, Team, or Enterprise
+  2. Anthropic Console account · API usage billing
 
 ```
 
-**What does "activate" mean?**
+There are two options here:
 
-`` mise activate `` tells mise: "Keep an eye on this directory — whenever `` mise.toml `` changes, apply the updates automatically."
+![02-claude-code-basic.png](media:cbbb6828-8e4f-47ac-ae21-be7041b7eb62)
+**Option 1: Claude account with subscription** — This is for users who pay a monthly Claude Pro/Max/Team/Enterprise subscription. If you're paying a monthly fee for Claude, this is the one you want.
 
-Think of it this way:
+**Option 2: Anthropic Console account** — This is for developers who pay based on API usage. Choose this if you're billing through the Anthropic developer platform.
 
-- Before activation, mise is a butler you have to summon every single time.
-- After activation, mise becomes an assistant that's always on standby, responding on its own.
+**The vast majority of learners should pick Option 1.** Select it with the arrow keys and press Enter.
 
-Activation persists until you delete the Codespace (essentially a fresh start). You only need to do it once per project.
+---
 
-### Step 3: Install the Tools
+### Step 3: Authorize Access (Two Possible Paths!)
 
-Now run:
+What happens next depends on the environment you're working in.
 
-```
-mise install
+#### Path A: On Your Local Machine (The Easy Way)
 
-```
+If you're running Claude Code on your own Mac or Windows computer, the system will usually **open your browser automatically** and take you to an authorization page.
 
-mise reads the `` [tools] `` section in `` mise.toml `` and automatically downloads and installs every declared tool — in our case, the latest version of Claude Code.
-
-**Smart Reuse**
-
-Here's an important advantage worth calling out: **mise reuses installations intelligently to save disk space**.
-
-Say you have 10 projects that all need Claude Code at the latest version. mise won't install 10 separate copies — it installs one and lets all 10 projects point to it.
-
-What if the latest version gets updated? mise installs the new one (so briefly you'll have two), but the old one can be easily cleaned up. And if some older project still depends on the previous version, it keeps working just fine.
-
-### Step 4: Verify the Installation
+The page will say:
 
 ```
-which claude
+Claude Code would like to connect to your Claude chat account
+
+YOUR ACCOUNT WILL BE USED TO:
+✓ Access your Anthropic profile information
+✓ Contribute to your Claude subscription usage
+✓ Access your Claude Code sessions
 
 ```
 
-If you see a path like this:
+At the bottom of the page, you'll see the account you're currently signed into (something like [xxx@easyscalecloud.com](mailto:xxx@easyscalecloud.com)). Once you've confirmed it's the right account, click the white Authorize button.
+
+![03-claude-code-basic.png](media:e88fc80c-c9ed-466a-a69c-ee59706cf0c7)
+After you click, the browser will redirect and Claude Code will finish logging in automatically back in your Terminal. Done!
+
+#### Path B: In GitHub Codespaces or a Remote Server (Manual Steps Required)
+
+This is actually the more common scenario for learners. Why? Because:
+
+- You don't want to clutter up your own machine's environment
+- Codespaces is a sandbox — if something breaks, no big deal
+- Sooner or later, you'll need to work on servers that don't have a graphical interface
+
+**Here's the wrinkle:** Codespaces does have a Terminal, but it doesn't have a real browser. When Claude Code tries to open the authorization page, it tells your local browser to open a `` localhost:xxxxx `` address — but that address points to your local machine, not Codespaces!
+
+So you'll probably see an error page like this:
 
 ```
-/home/codespace/.local/share/mise/installs/claude/latest/bin/claude
+This site can't be reached
+localhost refused to connect.
+ERR_CONNECTION_REFUSED
 
 ```
 
-🎉 **Congratulations — Claude Code is installed!**
+![04-claude-code-basic.png](media:7e05e43b-a315-4b89-b3a7-2d7a96ec9516)
+**Don't panic**! The Claude Code team anticipated this exact problem.
 
-The exact path may vary, but as long as you see output (rather than `` claude not found ``), you're all set.
+When Claude Code detects that the browser might not work, it displays a fallback option in the Terminal. You'll see something like this:
 
-## 👨‍🏫 Mentor's Note: From "Copying" to "Referencing" — A Mental Upgrade
+```
+Browser didn't open? Use the url below to sign in (c to copy)
 
-Now that installation is behind us, let's step back and talk about a deeper concept: **the version management dilemma**, and how mise solves it elegantly.
+https://claude.ai/oauth/authorize?code=true&client_id=...(a very long URL)
 
-### The Problem with Global Installs
+Paste code here if prompted >
 
-The traditional global install approach (like the `` curl ... | sh `` command) has a fundamental limitation: **your entire machine can only have one version**.
+```
 
-In practice, this causes real headaches:
+![05-claude-code-basic.png](media:764d9ba2-3382-4df9-9dad-a98185ff3eba)
+Heads up: If you're using Codespaces inside VS Code, you might first see a dialog asking "Do you want Code to open the external website?" This popup shows the Local Auth URL, which is not what you need. Click Cancel to dismiss it.
 
-- Project A needs Python 3.9 (a dependency doesn't support newer versions)
-- Project B needs Python 3.11 (it uses newer language features)
-- Project C needs Python 3.12 (it's a brand-new project)
+The URL you actually want is the one displayed in the Terminal background, underneath the "Browser didn't open?" message.
 
-If you can only have one version globally, what do you do? Reinstall every time you switch projects? Obviously impractical.
+### Step 4: Complete the Remote Authorization Manually
 
-### The Waste of Per-Project Installs
+1. **Copy the URL:** In the Terminal, highlight the long `` https://claude.ai/oauth/authorize?... `` URL and copy it.
+2. **Open it in any browser:** Chrome or Safari on your laptop, or even a browser on your phone — anything works.
+3. **Click Authorize:** Just like in Path A, verify your account and click the authorize button.
+4. **Grab the Authentication Code:** After authorization succeeds, the page will display:
 
-What about the opposite — every project installs its own copy?
+```
+Authentication Code
+Paste this into Claude Code:
 
-The problem: many projects need the exact same version. If 20 projects all use Python 3.11, do you really want 20 identical copies? That's a massive waste of disk space.
+17R7uq...mpRdaE (a verification code)
 
-### mise's Solution: Reference, Don't Copy
+Copy Code
 
-mise's core philosophy is: **keep one physical copy, and have everything else reference it**.
+```
 
-- Claude Code latest? One copy on disk.
-- 10 projects need it? They all point to that same copy.
-- New version released? Install it alongside the old one (some projects might still need it).
-- Done with the old version? Clean it up with a single command.
+![06-claude-code-basic.png](media:b998ebb2-9235-44c0-900e-b232da81d206)
 
-This "one copy, many references" mindset will serve you well beyond just tool management.
+5. Click Copy Code to copy the verification code.
+6. **Paste it into Claude Code:** Switch back to the Terminal, paste the code after `` Paste code here if prompted > ``, and press Enter.
 
-### Where Else This Thinking Applies
+![07-claude-code-basic.png](media:89055d82-e069-41c4-b5e2-97ac7b4f8d5a)
 
-Even outside software engineering, this mental model is remarkably useful.
+6. **Confirm the success message:** If the code is valid, you'll see:
 
-Think about how many situations work the same way:
+```
+Logged in as your-email@example.com
+Login successful. Press Enter to continue...
 
-- **One document used in multiple places** — Do you make 10 copies, or keep one and link to it everywhere?
-- **Preserving version history** — Do you make a full backup each time, or just save what changed?
-- **Multiple people collaborating** — Does everyone keep a separate copy, or does everyone edit the same one?
+```
 
-Modern cloud storage, version control, and knowledge management tools all rely on this idea under the hood:
+![08-claude-code-basic.png](media:116983ad-82a7-42c9-989d-b202a31ce2fb)
 
-- Google Docs shared links (one document, many viewers)
-- Git's delta storage (only the diffs)
-- Notion's database relations (references, not duplicates)
+### Step 5: The Claude Code Main Interface
 
-What mise teaches us isn't just how to install tools — it's a way of thinking about managing resources efficiently.
+Once you're logged in, you'll land on a brand-new screen:
+
+- The top shows "Claude Code v2.1.12" (your version number may differ)
+- A cute pixel-art Claude avatar sits on the left
+- It says "Welcome back [your name]!"
+- On the right, you'll find "Tips for getting started" and a "Recent activity" section
+- At the bottom is an input field with a `` > `` prompt — this is where you talk to Claude Code
+
+### Step 6: Make Sure the AI Is Working
+
+Time to test whether your AI assistant is ready to go. Type the following into the input field:
+
+```
+who are you?
+
+```
+
+Press Enter, and Claude Code should reply with something like:
+
+```
+I'm Claude Code, Anthropic's official CLI tool for Claude. I help you with software engineering tasks like:
+
+- Writing and debugging code
+- Exploring and understanding codebases
+- Adding new features and fixing bugs
+- Running tests and builds
+- Managing git operations
+- And more
+
+I'm integrated with your editor and can use tools to read files, run commands, search code, and execute specialized agents for complex tasks.
+
+Is there something specific you'd like help with?
+
+```
+
+If you see that response, your AI coding assistant is officially online. Congratulations — you now have access to one of the most powerful coding agents available!
+
+![09-claude-code-basic.png](media:c00ed07f-f02a-4184-aeff-d6c1e2590aab)
+
+---
+
+## 🔑 A Quick Explainer: What Is OAuth?
+
+You might be wondering: why is the login process so involved? Why can't you just type in a username and password?
+
+This is where a security mechanism called **OAuth** comes in. Here's a real-world analogy to make it click:
+
+Imagine you live in a gated community (your Claude subscription account). A delivery driver (Claude Code) shows up with your food order.
+
+- **The old-school way:** You give the driver a copy of your house key. Risky! What if they lose it?
+- **The OAuth way:** The driver arrives at the gate, and the security guard (Claude's authorization system) calls you: "Someone named Claude Code wants to come in to make a delivery. Do you approve?" You say yes, the guard lets them in — but never hands over your key.
+
+The benefits of OAuth:
+
+- Claude Code never learns your password
+- You can revoke access at any time
+- Even if Claude Code has a security flaw, your account stays safe
+
+You've been using this mechanism every time you tap "Sign in with Google" or "Log in with WeChat" in other apps. Today might be the first time you've walked through the flow manually, but this concept will be your companion throughout your entire tech career.
+
+---
+
+## 💡 Helpful Tips
+
+**If you have multiple Claude accounts** or want to switch to a different one, type this inside Claude Code:
+
+```
+/login
+
+```
+
+This re-triggers the login flow so you can choose a different account.
+
+**If you want to change your theme**, type:
+
+```
+/theme
+
+```
+
+---
+
+## 👨‍🏫 A Note from Your Instructor: Why Claude Code's Login Design Is Worth Studying
+
+You might think — login is just login, what's there to talk about?
+
+Let me explain why there's real product design wisdom hiding behind this seemingly simple process.
+
+### Designed to Work Without a Browser
+
+Claude Code's login flow gracefully handles three different scenarios:
+
+1. A local computer (opens the browser automatically)
+2. A browser is available but can't redirect back (provides an authentication code)
+3. No browser at all (copy a URL to any device and authorize from there)
+
+This design pattern is called **graceful degradation**: deliver the smoothest possible experience under ideal conditions, but still get the job done when conditions are less than perfect.
+
+This isn't just a technical detail — it's a product philosophy. Good tools don't give up just because the environment isn't ideal. They find a way to let users complete the task regardless.
+
+### The Power of the Command Line
+
+A lot of people see Claude Code for the first time and ask: "Why not just make it a nice app with a GUI?"
+
+The answer: **the command line is the most universal interface there is.**
+
+Your MacBook, your company's Linux servers, a Codespaces instance in the cloud, a Raspberry Pi running Ubuntu — if it has a Terminal, Claude Code can run on it. This "go anywhere" design means the most powerful AI coding tool can reach every corner of your workflow.
+
+Down the road, when you need to debug on a production server, troubleshoot inside a Docker container, or automate tasks in a CI/CD pipeline, you'll appreciate that Claude Code chose the command line.
+
+### Your First Hands-On Encounter with OAuth
+
+Today, you walked through a complete OAuth authorization flow with your own hands. That experience is worth more than reading ten articles about it.
+
+You've gone from "I've heard of OAuth" to "I've actually used OAuth." When you're building your own app someday and need to integrate third-party login, you'll think back to today: oh, so *that's* what's happening behind that "Sign in with Google" button.
+
+**Congratulations on connecting to one of the most powerful AI coding assistants available!**
+
+Now it's time to start creating with it.
+
+---
 
 ## ✅ Completion Checklist
 
-- [ ] Forked the teaching repository to your own account
-- [ ] Switched to the `` 02-Install-Claude-Code `` branch
-- [ ] Created a Codespace on the correct branch
-- [ ] Confirmed the Codespace is on the right branch
-- [ ] Ran `` mise `` to confirm it's installed
-- [ ] Ran `` mise trust `` to trust the config file
-- [ ] Ran `` mise activate `` to activate mise
-- [ ] Ran `` mise install `` to install Claude Code
-- [ ] Ran `` which claude `` and saw a path in the output
+- [ ] Successfully ran `` claude `` in Terminal and saw the welcome screen
+- [ ] Chose a theme that works for you (Dark mode / Light mode)
+- [ ] Selected the correct login method (Subscription users pick Option 1)
+- [ ] Completed authorization successfully (whether via auto-redirect or manual code paste)
+- [ ] Saw the "Login successful" message and pressed Enter to reach the main interface
+- [ ] Saw the "Welcome back [your name]!" greeting
+- [ ] Typed `` who are you? `` in Claude Code and received a full self-introduction response
 
 ## 💡 Key Takeaways
 
-1. **Use mise for Claude Code** — More flexible and cleaner than the official global install.
-2. **mise.toml declares your tooling** — List what you need and at what version under `` [tools] ``.
-3. **Three steps: trust → activate → install** — Trust the config, activate monitoring, install the tools.
-4. **Smart reuse** — Identical versions are stored once, saving disk space.
-5. `` which claude ``** to verify** — If you see a path, you're all set.
+1. **Two login methods:** Subscription (monthly plan) and API (pay-per-use) — most people should pick the first one.
+2. **Local vs. remote:** On a local machine, the browser opens automatically. In environments like Codespaces, you'll need to manually copy a URL and paste a verification code.
+3. **What OAuth really does:** It gives Claude Code permission to access your account without ever exposing your password.
+4. **Switching accounts:** Use the `` /login `` command any time you need to re-authenticate.
+5. **Why the command line wins:** Claude Code runs anywhere there's a Terminal — that's the whole point.

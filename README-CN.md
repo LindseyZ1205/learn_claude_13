@@ -1,234 +1,311 @@
-# 安装 Claude Code：用 mise 管理你的 Claude Code
+# Claude Code 登录指南：登录你的 AI 编程助手
 
 ## 📋 本节目标
 
-- 理解为什么推荐用 mise 安装 Claude Code
-- 通过 mise 完成 Claude Code 的安装
-- 验证安装成功
+- 理解 Claude Code 的两种登录方式（本地 vs 远程）
+- 掌握在 GitHub Codespaces 等云端环境中登录 Claude Code
+- 初步了解 OAuth 授权的基本概念
 
 ## 🎯 为什么要学这个？
 
-Claude Code 是 Anthropic 推出的命令行 AI 编程助手，可以直接在 Terminal 里帮你写代码、调试、重构。既然我们知道它这么强大，那就来试试吧！
+想象一下：你有一个超级厉害的编程助手，它能帮你写代码、debug、重构项目。但问题是——你怎么证明"你是你"，让它知道你有权使用它？
 
-试试的第一步，就是安装。
+这就是登录要解决的问题。
+
+Claude Code 作为目前最强大的 AI 编程工具之一，它的登录方式设计得非常灵活：无论你是在自己的电脑上，还是在云端服务器上，甚至在一个只有命令行、没有图形界面的环境里，你都能成功登录并使用它。
+
+今天我们要学的，就是如何在各种环境下顺利"接通"你的 Claude Code。
 
 ## 📝 前置知识提示
 
-本教程假设你已经了解：
+本教程假设：
 
-- 如何使用 mise（"包管理器的包管理器"）
-- 如何在 GitHub Codespace 中工作
+- 你已经安装好了 Claude Code（在 Terminal 中输入 `` claude `` 命令不会报错）
+- 你拥有一个 Claude 付费订阅账号（Pro、Max、Team 或 Enterprise）
+- 你知道如何打开 Terminal（终端/命令行）
 
-如果你对 mise 还不熟悉，建议先了解 mise 的基本安装和使用。
+---
 
-## 📖 为什么不用官方安装命令？
+## 📖 登录流程详解
 
-你可能在 [Claude Code 官网](https://claude.ai/download/claude-code) 看到过这样的安装命令：
+### 第一步：启动 Claude Code 并选择主题
 
-```
-curl -fsSL https://claude.ai/install-cli.sh | sh
+在 Terminal 中输入 `` claude `` 并按回车，你会看到一个有趣的欢迎画面——一个像素风格的 Claude Logo（一个橙色的小机器人和灰色的云朵图案），以及 "Let's get started." 的提示语。
 
-```
-
-这个命令当然能用，但我们**不推荐**这种方式。原因是：
-
-**官方命令是"全局安装"**——它把 Claude Code 装到你整台电脑的某个固定位置。这带来几个问题：
-
-1. **版本升级麻烦** - 如果以后 Claude Code 有更新，你得手动处理
-2. **多版本共存困难** - 如果某个老项目需要旧版本 Claude Code，而新项目需要新版本，全局安装根本做不到
-3. **卸载清理困难** - 官方脚本装的东西散落在各处，想彻底卸载很麻烦
-
-**用 mise 安装则完全不同：**
-
-1. **版本切换自如** - 不同项目可以用不同版本
-2. **升级一行命令** - mise 自动处理
-3. **干净整洁** - 所有工具统一管理，想删就删
-
-既然我们已经学了 mise 这个"万能工具管理器"，那就从一开始就用最靠谱的方式来安装，以后省心省力。
-
-## 💻 实战：用 mise 安装 Claude Code
-
-我们准备了一个教学用的 Repository，里面已经配置好了 mise.toml 文件。
-
-### 准备工作：Fork 教学 Repository
-
-1. 访问这个教学 Repository
-2. 点击右上角的 **Fork** 按钮，将它复制到你自己的 GitHub 账号下
-3. 进入你 Fork 后的 Repository
-4. 切换到 `` 02-Install-Claude-Code `` 这个 Branch
-
-在 Repository 页面左上方，你会看到一个显示当前 Branch 名称的下拉菜单（默认可能是 `` main ``）。点击它，选择 `` 02-Install-Claude-Code ``。
-
-### 启动 Codespace
-
-切换到正确的 Branch 后，点击绿色的 **Code** 按钮，选择 **Codespaces** 标签页，点击 **Create codespace on 02-Install-Claude-Code**。
-
-> **重要：** Codespace 启动后，检查一下左下角或底部状态栏显示的 Branch 是不是 `` 02-Install-Claude-Code ``。如果不是，点击切换到正确的 Branch 再继续。
-
-### 先观察：mise.toml 文件
-
-在开始操作之前，我们先看看这个项目里的关键文件。打开 `` mise.toml ``，你会看到类似这样的内容：
+![01-claude-code-basic.png](media:f58b8d95-5819-4193-beb0-d3982678a297)
+首先，Claude Code 会让你选择界面主题。你会看到一个红色边框高亮的选择菜单：
 
 ```
-[tools]
-claude = "latest"
+Choose the text style that looks best with your terminal
+To change this later, run /theme
 
 ```
 
-就这么简单！这行配置的意思是：**这个项目需要最新版本的 Claude Code**。
+选项包括：
 
-mise 的强大之处就在于：你只需要在配置文件里声明"我需要什么工具、什么版本"，剩下的安装、管理、切换都交给 mise。
+1. Dark mode ✓（深色模式，默认选中）
+2. Light mode（浅色模式）
+3. Dark mode (colorblind-friendly)（深色模式，色盲友好）
+4. Light mode (colorblind-friendly)（浅色模式，色盲友好）
+5. Dark mode (ANSI colors only)
+6. Light mode (ANSI colors only)
 
-### 第一步：确认 mise 已安装并信任配置文件
+用上下方向键选择你喜欢的主题，然后按回车确认。大多数人选择默认的 Dark mode 就好。
 
-如果你是新创建的 Codespace，先确认 mise 已经安装：
+### 第二步：选择登录方式
 
-```
-mise
-
-```
-
-如果看到帮助信息，说明 mise 已就绪。如果看到 `` command not found ``，需要先安装 mise。
-
-然后，运行信任命令：
+主题选好后，你会看到登录方式的选择界面：
 
 ```
-mise trust
+Claude Code can be used with your Claude subscription or billed based on API usage through your Console account.
 
-```
-
-**什么是 **`` mise trust ``**？**
-
-想象一下：你从网上下载了一个项目，里面有个 mise.toml 配置文件。这个文件可能会告诉 mise 安装各种工具、设置环境变量、运行脚本……如果 mise 不问你就自动执行，万一配置文件里有恶意内容怎么办？
-
-所以 mise 有个**安全机制**：对于每个项目的配置文件，你需要明确告诉 mise "我信任这个文件，你可以按它说的做"。这就是 `` mise trust `` 的作用。
-
-这个操作对每个项目只需要做一次。
-
-### 第二步：激活 mise
-
-```
-mise activate
+Select login method:
+> 1. Claude account with subscription · Pro, Max, Team, or Enterprise
+  2. Anthropic Console account · API usage billing
 
 ```
 
-**什么是"激活"？**
+![02-claude-code-basic.png](media:3ecffd64-4720-4e70-8855-6ba7d3f8db76)
+这里有两个选项：
 
-`` mise activate `` 告诉 mise："请监控这个目录，当 mise.toml 有任何更新时，自动让改动生效。"
+**选项 1：Claude account with subscription** 这是给按月订阅 Claude Pro/Max/Team/Enterprise 的用户用的。如果你每个月给 Claude 付订阅费，选这个。
 
-打个比方：
+**选项 2：Anthropic Console account** 这是给开发者用的，按 API 调用量计费。如果你是通过 Anthropic 开发者平台付费的，选这个。
 
-- 没激活之前，mise 像是一个"需要你每次手动呼叫的管家"
-- 激活之后，mise 变成"随时待命、自动响应的智能管家"
+**绝大多数学员应该选择选项 1**，用方向键选中后按回车。
 
-激活状态会一直保持，直到你删除这个 Codespace（相当于重装系统）。每个项目只需要激活一次。
+---
 
-### 第三步：安装工具
+### 第三步：完成授权（这里有两种情况！）
 
-现在，运行安装命令：
+选择登录方式后，接下来的流程会因为你所在的环境不同而有所区别。
 
-```
-mise install
+#### 情况 A：在本地电脑上（最简单）
 
-```
+如果你是在自己的 Mac 或 Windows 电脑上运行 Claude Code，系统通常会**自动打开浏览器**，跳转到一个授权页面。
 
-mise 会读取 mise.toml 里的 `` [tools] `` 配置，自动下载并安装所有声明的工具——在我们这个例子里，就是最新版本的 Claude Code。
-
-**mise 的智能复用**
-
-这里要说一个 mise 的重要优点：**智能复用，节约磁盘空间**。
-
-假设你有 10 个项目，都需要用到 Claude Code latest 版本。mise 不会傻傻地装 10 份，而是只安装 1 份，然后让 10 个项目都"引用"这同一份。
-
-如果 latest 版本有更新呢？mise 会安装新版本（这时确实会有 2 份），但旧版本可以很容易地清理掉。而且如果某个老项目还需要旧版本，它依然能正常工作。
-
-### 第四步：验证安装成功
+页面上会显示：
 
 ```
-which claude
+Claude Code would like to connect to your Claude chat account
+
+YOUR ACCOUNT WILL BE USED TO:
+✓ Access your Anthropic profile information
+✓ Contribute to your Claude subscription usage
+✓ Access your Claude Code sessions
+
 ```
 
-如果看到类似这样的路径输出：
+![03-claude-code-basic.png](media:8809890f-9501-4186-84bb-03e6194a7faf)
+页面底部会显示你当前登录的账号（比如 [xxx@easyscalecloud.com](mailto:xxx@easyscalecloud.com)），确认无误后，点击那个白色的 **Authorize** 按钮即可。
+
+点击后，浏览器会自动跳转，Terminal 中的 Claude Code 也会自动完成登录。搞定！
+
+#### 情况 B：在 GitHub Codespaces 或远程服务器上（需要手动操作）
+
+这是更常见的学习场景。为什么呢？因为：
+
+- 我们不想"污染"自己的电脑环境
+- Codespaces 是个沙盒，搞乱了也没关系
+- 很多时候你需要在没有图形界面的服务器上工作
+
+**问题来了**：Codespaces 里虽然有 Terminal，但它并没有真正的浏览器。当 Claude Code 试图打开授权页面时，它会让你本地电脑的浏览器打开一个 `` localhost:xxxxx `` 的地址——但这个地址指向的是你的本地电脑，而不是 Codespaces！
+
+所以你可能会看到这样的错误页面：
 
 ```
-/home/codespace/.local/share/mise/installs/claude/latest/bin/claude
+This site can't be reached
+localhost refused to connect.
+ERR_CONNECTION_REFUSED
+
 ```
 
-> **WARNING**
-> 
-> 现在是 2026 年 2 月, 从 2026 年 1 月起, Claude Code 的官方包发布方式发生了改变, 所以导致过去的 mise.toml 中的 `` claude = “latest” `` 的方式会有一些小问题. 你安装后打 `` claude `` 可能无法启动 Claude Code. 这时你需要用 `` mise exec -- claude `` 来显式指定用 mise 运行 claude. 希望 Mise 官方能快速跟进修复这个问题.
+![04-claude-code-basic.png](media:6bdf56fd-ecf9-44d3-954f-df6191c3a0d1)
+**别慌！Claude Code 的设计者早就想到了这个问题。**
 
-🎉 **恭喜！Claude Code 安装成功！**
+当 Claude Code 检测到浏览器可能无法正常工作时，它会在 Terminal 中显示一个备用方案。你会看到类似这样的界面：
 
-路径的具体内容可能略有不同，但只要有输出（而不是 `` claude not found ``），就说明安装成功了。
+```
+Browser didn't open? Use the url below to sign in (c to copy)
 
-## 👨‍🏫 导师寄语：从"拷贝"到"引用"的思维升级
+https://claude.ai/oauth/authorize?code=true&client_id=...（一长串 URL）
 
-完成安装后，我想和你聊聊一个更深层的概念：**工具版本管理的两难困境**，以及 mise 如何优雅地解决它。
+Paste code here if prompted >
 
-### 全局安装的困境
+```
 
-传统的"全局安装"方式（比如官方的 `` curl ... | sh ``）有一个根本问题：**整台电脑只能有一个版本**。
+![05-claude-code-basic.png](media:448dd355-f368-4e4b-89d2-52aa1640d6a5)
+**注意**：如果你在 VS Code 中使用 Codespaces，可能会先弹出一个对话框问你 "Do you want Code to open the external website?"。这个弹窗显示的是 Local Auth 的 URL，我们不需要它。点击 **Cancel** 关掉这个弹窗。
 
-这在现实工作中会造成很大麻烦：
+真正要用的是 Terminal 背景中显示的那个 URL（在 "Browser didn't open?" 提示下方）。
 
-- 项目 A 需要 Python 3.9（因为某个依赖不支持新版本）
-- 项目 B 需要 Python 3.11（因为要用新特性）
-- 项目 C 需要 Python 3.12（因为是最新项目）
+### 第四步：手动完成远程授权
 
-如果只能全局安装一个版本，你怎么办？每次切换项目都重新安装？这显然不现实。
+1. **复制 URL**：在 Terminal 中，选中那个长长的 `` https://claude.ai/oauth/authorize?... `` URL，复制它
+2. **在任意浏览器中打开**：可以是你本地电脑的 Chrome、Safari，甚至手机浏览器都行
+3. **点击 Authorize**：和情况 A 一样，确认账号无误后点击授权
+4. **获取 Authentication Code**：授权成功后，页面会显示：
+```
+Authentication Code
+Paste this into Claude Code:
 
-### 每个项目独立安装的浪费
+17R7uq...mpRdaE（一串验证码）
 
-那反过来，每个项目都独立安装自己的工具呢？
+Copy Code
 
-问题是：很多项目需要的版本是相同的。如果你有 20 个项目都用 Python 3.11，难道要装 20 份一模一样的 Python？这太浪费磁盘空间了。
+```
+5. ![06-claude-code-basic.png](media:1076c2ac-0d05-4a87-a534-87a07fbb2d05)
+点击 **Copy Code** 复制这串验证码
+6. **粘贴到 Claude Code**：回到 Terminal，在 `` Paste code here if prompted > `` 后面粘贴刚才复制的验证码，然后按回车
 
-### mise 的解法：引用而非拷贝
+![07-claude-code-basic.png](media:e3bc1654-a068-4908-9ea3-ed6af7e772ea)
 
-mise 的核心思想是：**只维护一份实体，其他都是"引用"**。
+6. **看到登录成功提示**：验证码正确后，你会看到：
+```
+Logged in as your-email@example.com
+Login successful. Press Enter to continue...
 
-- Claude Code latest 版本？只在磁盘上存一份
-- 10 个项目都要用？都"指向"这同一份
-- 有新版本？安装新的，但旧的不删（因为可能有项目还在用）
-- 确定不需要旧版本了？一条命令清理干净
+```
+![08-claude-code-basic.png](media:b095da18-bf83-4ca0-ab76-42644082ce06)
+按下回车键继续。
 
-这种"只维护一份，其他都是引用"的思维，可能会伴随你终生。
+### 第五步：进入 Claude Code 主界面
 
-### 这种思维的迁移价值
+登录成功后，你会看到一个全新的界面：
 
-哪怕你不做软件工程相关的事情，这个思维模式也非常有用。
+- 顶部显示 "Claude Code v2.1.12"（版本号可能不同）
+- 左侧有个可爱的像素风 Claude 小头像
+- 显示 "Welcome back [你的名字]!"
+- 右侧有 "Tips for getting started" 提示区和 "Recent activity" 活动记录
+- 底部是一个输入框，前面有个 `` > `` 符号，这就是你和 Claude Code 对话的地方
 
-想想看，生活中有多少场景是这样的：
+### 第六步：验证 AI 是否正常工作
 
-- **同一份资料在多个地方用到** - 你是复制 10 份，还是保存 1 份然后到处"链接"到它？
-- **需要保留历史版本** - 你是每次都完整备份，还是只保存"变化的部分"？
-- **多人协作同一份文档** - 你是每人一份副本各改各的，还是大家都编辑同一份？
+现在来测试一下你的 AI 助手是否已经就绪。在底部的输入框中输入：
 
-现代的云存储、版本控制、知识管理工具，底层都在用类似的思想：
+```
+who are you?
 
-- Google Docs 的共享链接（引用同一份文档）
-- Git 的增量存储（只保存变化）
-- Notion 的数据库关联（引用而非重复）
+```
 
-mise 教给我们的，不只是一个安装工具的方法，更是一种高效管理资源的思维方式。
+按回车后，Claude Code 会回复类似这样的内容：
+
+```
+I'm Claude Code, Anthropic's official CLI tool for Claude. I help you with software engineering tasks like:
+
+- Writing and debugging code
+- Exploring and understanding codebases
+- Adding new features and fixing bugs
+- Running tests and builds
+- Managing git operations
+- And more
+
+I'm integrated with your editor and can use tools to read files, run commands, search code, and execute specialized agents for complex tasks.
+
+Is there something specific you'd like help with?
+
+```
+
+![09-claude-code-basic.png](media:74d22fa1-c923-4cfa-980f-8186628d3137)
+看到这个回复，说明你的 AI 编程助手已经成功上线了！**恭喜你，可以开始用上最强 Agent 了！**
+
+---
+
+## 🔑 简单理解：OAuth 是什么？
+
+你可能好奇：为什么登录这么"麻烦"？为什么不能直接输入用户名密码？
+
+这里涉及到一个叫 **OAuth** 的安全机制。用一个生活化的比喻来解释：
+
+想象你住在一个高档小区（你的 Claude 订阅账号）。现在有一个外卖员（Claude Code）要给你送餐。
+
+- **传统方式**：你把家门钥匙复印一把给外卖员。危险！万一钥匙丢了呢？
+- **OAuth 方式**：外卖员到小区门口，保安（Claude 授权系统）打电话问你"有个叫 Claude Code 的要进来送餐，你同意吗？"你说"同意"，保安就给他开门，但不给他钥匙。
+
+OAuth 的好处是：
+
+- Claude Code 永远不会知道你的密码
+- 你可以随时撤销授权
+- 即使 Claude Code 有漏洞，你的账号也是安全的
+
+你平时用"微信登录"、"Google 账号登录"各种 App，背后都是这个原理。今天可能是你第一次亲手"走"一遍这个流程，但这个概念会陪伴你整个技术生涯。
+
+---
+
+## 💡 小贴士
+
+**如果你有多个 Claude 账号**，或者想切换账号登录，可以在 Claude Code 中输入：
+
+```
+/login
+
+```
+
+这会重新触发登录流程，让你选择不同的账号。
+
+**如果你想更换主题**，可以输入：
+
+```
+/theme
+
+```
+
+---
+
+## 👨‍🏫 导师寄语：为什么 Claude Code 的登录设计值得学习
+
+你可能觉得，登录不就是登录吗？有什么值得多说的？
+
+让我告诉你为什么这个看似简单的流程背后，藏着很深的产品设计智慧。
+
+### "无浏览器也能工作"的设计哲学
+
+Claude Code 的登录流程支持三种场景：
+
+1. 本地电脑（自动打开浏览器）
+2. 有浏览器但无法跳转回来（提供 authentication code）
+3. 完全没有浏览器（复制 URL 到任何设备完成授权）
+
+这种设计叫做**优雅降级（Graceful Degradation）**：在最理想的环境下提供最流畅的体验，但在条件不足时，仍然能完成核心功能。
+
+这不仅是技术问题，更是产品思维。好的工具不会因为环境不完美就"罢工"，而是找到替代方案让用户完成任务。
+
+### 命令行工具的力量
+
+很多人第一次看到 Claude Code 会问："为什么不做成一个漂亮的 App？"
+
+答案是：**命令行是最通用的界面**。
+
+无论是你的 MacBook、公司的 Linux 服务器、云端的 Codespaces、还是树莓派上的 Ubuntu——只要有 Terminal，Claude Code 就能运行。这种"去中心化"的设计，让最强大的 AI 工具能够到达任何一个角落。
+
+当你未来需要在生产服务器上调试代码、在 Docker 容器中排查问题、在 CI/CD 流水线中自动化任务时，你会感谢 Claude Code 选择了命令行。
+
+### 这可能是你与 OAuth 的第一次"亲密接触"
+
+今天你亲手完成了一次完整的 OAuth 授权流程。这个经历比看十篇文章都有价值。
+
+因为你不再是"听说过 OAuth"，而是"用过 OAuth"。当你未来开发自己的应用、需要接入第三方登录时，你会想起今天的经历：啊，原来那个"用 Google 登录"的按钮背后，就是这个流程。
+
+**恭喜你成功连接了当前最强大的 AI 编程助手！**
+
+接下来，就是用它来创造价值的时候了。
+
+---
 
 ## ✅ 完成检查清单
 
-- [ ] Fork 了教学 Repository 到自己的账号
-- [ ] 切换到 ``02-Install-Claude-Code`` Branch
-- [ ] 在正确的 Branch 上创建了 Codespace
-- [ ] 确认 Codespace 里的 Branch 是正确的
-- [ ] 运行 `` mise `` 确认 mise 已安装
-- [ ] 运行 `` mise trust `` 信任配置文件
-- [ ] 运行 `` mise activate `` 激活 mise
-- [ ] 运行 `` mise install `` 安装 Claude Code
-- [ ] 运行 `` which claude `` 看到路径输出
+- [ ] 成功在 Terminal 中运行 `` claude `` 命令，看到欢迎界面
+- [ ] 选择了适合自己的主题（Dark mode / Light mode）
+- [ ] 选择了正确的登录方式（Subscription 用户选第一个）
+- [ ] 成功完成授权（无论是自动跳转还是手动粘贴验证码）
+- [ ] 看到 "Login successful" 提示并按回车进入主界面
+- [ ] 看到 "Welcome back [你的名字]!" 欢迎信息
+- [ ] 在 Claude Code 中输入 `` who are you? `` 并收到完整的自我介绍回复
 
 ## 💡 关键要点总结
 
-1. **推荐用 mise 安装 Claude Code** - 比官方全局安装更灵活、更干净
-2. **mise.toml 声明工具需求** - `` [tools] `` 里写明需要什么工具、什么版本
-3. **三步走：trust → activate → install** - 信任配置、激活监控、安装工具
-4. **mise 智能复用** - 相同版本只存一份，节约磁盘空间
-5. `` which claude ``** 验证安装** - 有路径输出就说明成功
+1. **两种登录方式**：Subscription（按月订阅）和 API（按量计费），大多数人选前者
+2. **本地 vs 远程**：本地电脑会自动打开浏览器；Codespaces 等环境需要手动复制 URL 和验证码
+3. **OAuth 的本质**：让 Claude Code 获得访问你账号的权限，但不需要知道你的密码
+4. **切换账号**：随时可以用 `` /login `` 命令重新登录
+5. **命令行的优势**：在任何有 Terminal 的环境都能使用 Claude Code
