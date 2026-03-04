@@ -32,7 +32,7 @@ Claude Code 作为目前最强大的 AI 编程工具之一，它的登录方式�
 
 在 Terminal 中输入 `` claude `` 并按回车，你会看到一个有趣的欢迎画面——一个像素风格的 Claude Logo（一个橙色的小机器人和灰色的云朵图案），以及 "Let's get started." 的提示语。
 
-![01-claude-code-basic.png](media:f58b8d95-5819-4193-beb0-d3982678a297)
+![01-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-1.png)
 首先，Claude Code 会让你选择界面主题。你会看到一个红色边框高亮的选择菜单：
 
 ```
@@ -65,7 +65,7 @@ Select login method:
 
 ```
 
-![02-claude-code-basic.png](media:3ecffd64-4720-4e70-8855-6ba7d3f8db76)
+![02-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-2.png)
 这里有两个选项：
 
 **选项 1：Claude account with subscription** 这是给按月订阅 Claude Pro/Max/Team/Enterprise 的用户用的。如果你每个月给 Claude 付订阅费，选这个。
@@ -96,7 +96,7 @@ YOUR ACCOUNT WILL BE USED TO:
 
 ```
 
-![03-claude-code-basic.png](media:8809890f-9501-4186-84bb-03e6194a7faf)
+![03-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-3.png)
 页面底部会显示你当前登录的账号（比如 [xxx@easyscalecloud.com](mailto:xxx@easyscalecloud.com)），确认无误后，点击那个白色的 **Authorize** 按钮即可。
 
 点击后，浏览器会自动跳转，Terminal 中的 Claude Code 也会自动完成登录。搞定！
@@ -120,7 +120,7 @@ ERR_CONNECTION_REFUSED
 
 ```
 
-![04-claude-code-basic.png](media:6bdf56fd-ecf9-44d3-954f-df6191c3a0d1)
+![04-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-4.png)
 **别慌！Claude Code 的设计者早就想到了这个问题。**
 
 当 Claude Code 检测到浏览器可能无法正常工作时，它会在 Terminal 中显示一个备用方案。你会看到类似这样的界面：
@@ -134,7 +134,7 @@ Paste code here if prompted >
 
 ```
 
-![05-claude-code-basic.png](media:448dd355-f368-4e4b-89d2-52aa1640d6a5)
+![05-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-5.png)
 **注意**：如果你在 VS Code 中使用 Codespaces，可能会先弹出一个对话框问你 "Do you want Code to open the external website?"。这个弹窗显示的是 Local Auth 的 URL，我们不需要它。点击 **Cancel** 关掉这个弹窗。
 
 真正要用的是 Terminal 背景中显示的那个 URL（在 "Browser didn't open?" 提示下方）。
@@ -154,11 +154,11 @@ Paste this into Claude Code:
 Copy Code
 
 ```
-5. ![06-claude-code-basic.png](media:1076c2ac-0d05-4a87-a534-87a07fbb2d05)
+5. ![06-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-6.png)
 点击 **Copy Code** 复制这串验证码
 6. **粘贴到 Claude Code**：回到 Terminal，在 `` Paste code here if prompted > `` 后面粘贴刚才复制的验证码，然后按回车
 
-![07-claude-code-basic.png](media:e3bc1654-a068-4908-9ea3-ed6af7e772ea)
+![07-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-7.png)
 
 6. **看到登录成功提示**：验证码正确后，你会看到：
 ```
@@ -166,7 +166,7 @@ Logged in as your-email@example.com
 Login successful. Press Enter to continue...
 
 ```
-![08-claude-code-basic.png](media:b095da18-bf83-4ca0-ab76-42644082ce06)
+![08-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-8.png)
 按下回车键继续。
 
 ### 第五步：进入 Claude Code 主界面
@@ -206,7 +206,7 @@ Is there something specific you'd like help with?
 
 ```
 
-![09-claude-code-basic.png](media:74d22fa1-c923-4cfa-980f-8186628d3137)
+![09-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-9.png)
 看到这个回复，说明你的 AI 编程助手已经成功上线了！**恭喜你，可以开始用上最强 Agent 了！**
 
 ---

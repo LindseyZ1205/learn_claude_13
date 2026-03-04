@@ -34,7 +34,7 @@ Type `` claude `` in your Terminal and press Enter. You'll be greeted by a fun w
 
 First up, Claude Code asks you to choose an interface theme. You'll see a selection menu highlighted with a red border:
 
-![01-claude-code-basic.png](media:9e0fd7bd-b472-4ee8-912b-2764098bbfef)
+![01-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-1.png)
 
 ```
 Choose the text style that looks best with your terminalTo change this later, run /theme
@@ -67,7 +67,7 @@ Select login method:
 
 There are two options here:
 
-![02-claude-code-basic.png](media:cbbb6828-8e4f-47ac-ae21-be7041b7eb62)
+![02-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-2.png)
 **Option 1: Claude account with subscription** — This is for users who pay a monthly Claude Pro/Max/Team/Enterprise subscription. If you're paying a monthly fee for Claude, this is the one you want.
 
 **Option 2: Anthropic Console account** — This is for developers who pay based on API usage. Choose this if you're billing through the Anthropic developer platform.
@@ -98,7 +98,7 @@ YOUR ACCOUNT WILL BE USED TO:
 
 At the bottom of the page, you'll see the account you're currently signed into (something like [xxx@easyscalecloud.com](mailto:xxx@easyscalecloud.com)). Once you've confirmed it's the right account, click the white Authorize button.
 
-![03-claude-code-basic.png](media:e88fc80c-c9ed-466a-a69c-ee59706cf0c7)
+![03-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-3.png)
 After you click, the browser will redirect and Claude Code will finish logging in automatically back in your Terminal. Done!
 
 #### Path B: In GitHub Codespaces or a Remote Server (Manual Steps Required)
@@ -120,7 +120,7 @@ ERR_CONNECTION_REFUSED
 
 ```
 
-![04-claude-code-basic.png](media:7e05e43b-a315-4b89-b3a7-2d7a96ec9516)
+![04-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-4.png)
 **Don't panic**! The Claude Code team anticipated this exact problem.
 
 When Claude Code detects that the browser might not work, it displays a fallback option in the Terminal. You'll see something like this:
@@ -134,7 +134,7 @@ Paste code here if prompted >
 
 ```
 
-![05-claude-code-basic.png](media:764d9ba2-3382-4df9-9dad-a98185ff3eba)
+![05-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-5.png)
 Heads up: If you're using Codespaces inside VS Code, you might first see a dialog asking "Do you want Code to open the external website?" This popup shows the Local Auth URL, which is not what you need. Click Cancel to dismiss it.
 
 The URL you actually want is the one displayed in the Terminal background, underneath the "Browser didn't open?" message.
@@ -156,12 +156,12 @@ Copy Code
 
 ```
 
-![06-claude-code-basic.png](media:b998ebb2-9235-44c0-900e-b232da81d206)
+![06-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-6.png)
 
 5. Click Copy Code to copy the verification code.
 6. **Paste it into Claude Code:** Switch back to the Terminal, paste the code after `` Paste code here if prompted > ``, and press Enter.
 
-![07-claude-code-basic.png](media:89055d82-e069-41c4-b5e2-97ac7b4f8d5a)
+![07-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-7.png)
 
 6. **Confirm the success message:** If the code is valid, you'll see:
 
@@ -171,7 +171,7 @@ Login successful. Press Enter to continue...
 
 ```
 
-![08-claude-code-basic.png](media:116983ad-82a7-42c9-989d-b202a31ce2fb)
+![08-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-8.png)
 
 ### Step 5: The Claude Code Main Interface
 
@@ -212,7 +212,7 @@ Is there something specific you'd like help with?
 
 If you see that response, your AI coding assistant is officially online. Congratulations — you now have access to one of the most powerful coding agents available!
 
-![09-claude-code-basic.png](media:c00ed07f-f02a-4184-aeff-d6c1e2590aab)
+![09-claude-code-basic.png](img/03-Login-Claude-Code/03-Login-Claude-Code-9.png)
 
 ---
 

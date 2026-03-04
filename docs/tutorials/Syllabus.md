@@ -7,3 +7,7 @@ Introduces Claude Code and the concept of AI Agents. Learners discover why Claud
 ## 02-Install-Claude-Code
 
 Building on the conceptual foundation from Lesson 01, learners now install Claude Code using mise instead of the official global install. The hands-on task walks through forking a repo, launching a Codespace, and running `mise trust`, `mise activate`, and `mise install`. After completion, learners have a working Claude Code installation and understand mise's version management advantages.
+
+## 03-Login-Claude-Code
+
+With Claude Code installed, learners now authenticate and connect to their Claude account. Covers two login paths: automatic browser redirect (local) and manual OAuth code paste (Codespaces/remote). The hands-on task walks through theme selection, choosing a login method, completing authorization, and verifying the AI responds. After completion, learners have a working, authenticated Claude Code session and understand OAuth basics.
