@@ -41,7 +41,7 @@ Whether you're tackling a simple algorithm problem, picking up a new programming
 ## Prerequisites
 
 - Completed the currency-converter-app vibe coding exercise
-- Comfortable with basic GitHub operations (fork, branch, clone)
+- Comfortable with basic GitHub operations (fork or import, branch, clone)
 - Familiar with GitHub Codespaces (or a local dev environment)
 - Can type commands in a terminal
 
@@ -52,7 +52,7 @@ Whether you're tackling a simple algorithm problem, picking up a new programming
 The complete workflow for this teaching system:
 
 1. **Starting from TICKET.md** — Finding your task entry point
-2. **Setting up your workspace** — Fork, Branch, Codespaces
+2. **Setting up your workspace** — Fork/Import, Branch, Codespaces
 3. **Navigating a mini project** — README.md and RESULT.md
 4. *The six /teach- commands** — Learning, coding, asking, debugging, brainstorming, and submitting
 5. **The 3-Terminal workflow** — One for learning, one for doing, one for running
@@ -79,7 +79,7 @@ Open TICKET.md and you'll find:
 
 Before you dive in, get these things in order:
 
-1. **Fork the repo** — Fork the instructor's repo to your own GitHub account
+1. **Fork or Import the repo** — Fork the instructor's repo to your own GitHub account. Alternatively, if you've learned GitHub's Import Repository feature, that works too — it preserves all branches and commit history while decoupling from the upstream repo. The key is that all branches are available so you can switch between mini projects
 2. **Switch to the project branch** — Each mini project lives on its own branch. Switch to the branch for the task you're working on (this way, the repo root always contains the current project's files)
 3. **Create a personal branch** — Branch off from the project branch so you have your own workspace (this way, no matter what happens, you can always switch back to a clean state)
 4. **Add your instructor as a Collaborator** — Editor permissions are ideal, so they can easily check your progress, offer help, and review your work
@@ -310,7 +310,7 @@ The `` ./tmp/ `` directory is excluded from version control (it's in `` .gitigno
 **What to do:**
 
 1. Switch to the branch for a new mini project and open its TICKET.md
-2. Set up your workspace following the steps above (Fork, switch branch, Codespaces)
+2. Set up your workspace following the steps above (Fork/Import, switch branch, Codespaces)
 3. Open 3 terminals — one each for learning, building, and running
 4. In Terminal 1, run `` /teach-start `` and follow the AI's guidance
 5. In Terminal 2, use `` /teach-code `` to write code and `` /teach-debug `` to fix bugs

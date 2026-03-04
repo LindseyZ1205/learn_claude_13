@@ -43,7 +43,7 @@
 ## Prerequisites
 
 - 完成了 currency-converter-app 的 vibe coding 练习
-- 会基本的 GitHub 操作（fork、branch、clone）
+- 会基本的 GitHub 操作（fork 或 import、branch、clone）
 - 会使用 GitHub Codespaces（或本地开发环境）
 - 会在 terminal 里输入命令
 
@@ -54,7 +54,7 @@
 这套教学系统的完整使用流程：
 
 1. **从 TICKET.md 开始** — 找到任务入口
-2. **准备工作环境** — Fork、Branch、Codespaces
+2. **准备工作环境** — Fork/Import、切换 Branch、Codespaces
 3. **理解 mini project 结构** — README.md 和 RESULT.md
 4. *6 个 /teach- 命令** — 覆盖学、做、问、调试、brainstorm、提交
 5. **3 Terminal 工作法** — 学一个、做一个、跑命令一个
@@ -81,7 +81,7 @@
 
 在开始之前，做好这几件事：
 
-1. **Fork repo** — 把导师的 repo fork 到你自己的账号下
+1. **Fork 或 Import repo** — 把导师的 repo fork 到你自己的账号下。如果你之前学过 GitHub 的 Import Repository 功能，也可以用它——同样能保留所有 branch 和 commit 记录，而且跟上游 repo 脱钩。关键是所有 branch 都要保留下来，这样你才能在不同的 mini project 之间切换
 2. **切换到项目 branch** — 每个 mini project 都在自己的 branch 上。切换到对应的 branch，repo 根目录就是当前项目的文件
 3. **创建个人 branch** — 以项目 branch 为基础，创建一个你自己的 branch（这样怎么搞都不会搞砸原来的代码，大不了切回去）
 4. **添加导师为 Collaborator** — 最好给 Editor 权限，这样导师可以方便地查看进度、提供帮助、检查作业
@@ -311,7 +311,7 @@ Haiku 速度快、成本低，解决学习中遇到的问题绰绰有余。遇�
 **What to do:**
 
 1. 切换到新 mini project 的 branch，打开 TICKET.md
-2. 按照上面说的步骤准备工作环境（Fork、切换 branch、Codespaces）
+2. 按照上面说的步骤准备工作环境（Fork/Import、切换 branch、Codespaces）
 3. 开 3 个 terminal，分别用于学、做、运行
 4. Terminal 1 输入 `` /teach-start ``，跟着 AI 引导学习
 5. Terminal 2 用 `` /teach-code `` 写代码、用 `` /teach-debug `` 解决 bug

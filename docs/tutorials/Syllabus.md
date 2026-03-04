@@ -51,3 +51,7 @@ Deepening the session concepts from Lesson 11, learners understand Claude's cont
 ## 13-Currency-Converter-App
 
 The first "vibe coding" project — learners build a real currency converter web app without writing code themselves. Three exercises contrast vague prompts (unpredictable results), clear specs (precise results via `app-spec.md`), and the interview technique (AI-guided requirement discovery). After completion, learners understand why clear communication determines AI output quality and can apply all three approaches.
+
+## 14-AI-Native-Learning-System
+
+Synthesizes all prior skills into a complete AI-native learning methodology. Introduces the six `/teach-*` slash commands (start, code, explain, debug, brainstorm, check) and the 3-Terminal workflow (Learn, Build, Run). The hands-on exercise walks the full cycle from TICKET.md through exercises to RESULT.md submission. After completion, learners have a repeatable system for tackling any future mini project.
