@@ -11,3 +11,7 @@ Building on the conceptual foundation from Lesson 01, learners now install Claud
 ## 03-Login-Claude-Code
 
 With Claude Code installed, learners now authenticate and connect to their Claude account. Covers two login paths: automatic browser redirect (local) and manual OAuth code paste (Codespaces/remote). The hands-on task walks through theme selection, choosing a login method, completing authorization, and verifying the AI responds. After completion, learners have a working, authenticated Claude Code session and understand OAuth basics.
+
+## 04-Read-Files
+
+Now that Claude Code is installed and authenticated, learners tackle their first real interaction: getting the AI to read a specific file. Teaches absolute vs. relative paths and why absolute paths are essential for AI communication. The hands-on exercise has learners copy a file's absolute path in Codespace (right-click → Copy Path) and ask Claude Code to read and summarize it.
