@@ -1,125 +1,170 @@
-# Claude Code Basics (Part 3): Show AI What You See with Screenshots
-
-[Extension: com.atlassian.confluence.macro.core/toc]
+# Claude Code Basics (Part 4): Directing AI Output Exactly Where You Want It
 
 ## Why This Matters
 
-Imagine you hit an error screen and want to ask AI for help. You could try describing it in words: "There's this red box with a bunch of English text in it, something about an error..."
+You ask AI to write some code, it writes the code… now what?
 
-That's both tedious and imprecise. **A much better approach: just show AI the screenshot.**
+If you don't tell AI where to put the code, you're stuck copying and pasting it yourself. Worse, if AI modifies existing code without clearly explaining what changed, you're left guessing what it actually touched.
 
-A picture is worth a thousand words — and Claude Code can actually *read* images, including:
+**The fix: always tell AI exactly where to write its output, and have it produce a changelog along the way.**
 
-- Error message screenshots
-- UI screenshots
-- Code screenshots
-- Flowcharts and architecture diagrams
-
-Once you learn to communicate with AI through screenshots, you'll get answers faster and more accurately.
+This is a key technique for working with AI effectively — not just getting it to do the work, but getting it to document *what* it did and *why*. That way, you learn something in the process and have a clear trail to look back on.
 
 ---
 
-## Step-by-Step Instructions
+## Specifying the Output Path
 
-### Step 1: Take a Screenshot and Save It Locally
+When you ask AI to create or modify files, use absolute paths to be explicit:
 
-**On Mac:**
-
-- `` Cmd + Shift + 4 `` — drag to capture a selected area
-- The screenshot is automatically saved to your Desktop (or wherever you've set as the default location)
-
-**On Windows:**
-
-- `` Win + Shift + S `` — drag to capture a selected area
-- The screenshot is saved to your clipboard — you'll need to paste it into a file and save it
-
-**In a Codespace (browser-based):**
-
-- Use your operating system's built-in screenshot tool
-- Save the screenshot somewhere you can easily find it
-
-### Step 2: Upload the Screenshot to Your Codespace
-
-If you're using a Codespace in the browser, you'll need to upload the screenshot:
-
-1. In the Explorer panel on the left side of your Codespace, find the folder where you want to put the screenshot
-2. **Right-click the folder → select "Upload..."**
-3. Choose the screenshot file you just saved
-4. Wait for the upload to finish
-
-### Step 3: Copy the Screenshot's Absolute Path
-
-Once uploaded, the screenshot will appear in your file list:
-
-1. **Right-click the screenshot file**
-2. **Select "Copy Path"** (same as copying the path of any code file)
-
-You'll get something like:
+**Creating a new file:**
 
 ```
-/workspaces/my-project/screenshots/error-message.png
+Write me a simple Python script that prints "Hello World"
+Save it to /workspaces/my-project/scripts/hello.py
 
 ```
 
-### Step 4: Send the Path to AI
-
-Type something like this in the Claude Code input field:
+**Modifying an existing file:**
 
 ```
-请看一下这个截图，告诉我这个错误是什么意思，怎么解决：
-/workspaces/my-project/screenshots/error-message.png
+Modify /workspaces/my-project/src/config.json
+Change the debug field from false to true
 
 ```
 
-AI will "look at" the image and answer your question.
+AI will create or modify the file right where you specified — no manual copy-paste needed.
 
 ---
 
-## Hands-On Exercise
+## Having AI Write a Changelog
 
-**Goal:** Get Claude Code to interpret a screenshot of your interface
+Here's an incredibly useful practice: **every time AI makes changes, have it write a summary document.**
+
+Why bother?
+
+- **Learning opportunity:** When AI explains what it changed and why, you absorb the underlying principles
+- **Traceability:** You can look back later and see exactly what each change was about
+- **No more black boxes:** You'll never be in the "AI changed something, but I have no idea what" situation
+
+### How to Do It
+
+Append something like this to your request:
+
+```
+After you're done, create a markdown file in /workspaces/my-project/docs/changes/
+that documents:
+1. Which files you changed
+2. What specifically was changed
+3. Why you made those changes
+4. The underlying concepts or principles involved
+
+```
+
+### Example Request
+
+```
+Optimize the database queries in /workspaces/my-project/src/api/user.py
+to reduce the number of queries being made.
+
+When you're done, create a file called optimize-user-query.md
+in /workspaces/my-project/docs/changes/ that documents:
+1. What you changed
+2. How you changed it
+3. Why these changes improve performance
+4. The relevant database query principles
+
+```
+
+AI will:
+
+1. Modify the code file you specified
+2. Create a detailed changelog document
+
+---
+
+## Hands-On Exercise: Try It Yourself
+
+**Goal:** Have AI create a file and write an accompanying documentation file
 
 **Steps:**
 
-1. **Take a screenshot:** Capture anything on your current Codespace screen — the file tree on the left, for example
-2. **Upload it:** In the Codespace Explorer panel, right-click a folder → Upload, and upload your screenshot
-3. **Copy the path:** Right-click the uploaded screenshot → Copy Path
-4. **Ask AI:** Type the following in Claude Code:
+1. Open Claude Code
+2. Enter the following (adjust the project path to match yours):
 
 ```
-请看一下这个截图，告诉我截图里显示的是什么界面：[paste the path you copied]
+Create a simple Python script:- Save it to /workspaces/[your-project-name]/scripts/greet.py- It should accept a name as an argument and print "Hello, [name]!"Then create a file called greet-script-notes.md in /workspaces/[your-project-name]/docs/ that explains:1. What this script does2. How to run it3. What Python concepts the code uses
 
 ```
 
-5. Press Enter to send
+3. Press Enter to send
 
-**Expected result:** AI will describe what it sees in the screenshot — something like "This is the VS Code file explorer panel showing your project's file structure..."
+**What you should see:**
 
----
-
-## Screenshot Best Practices
-
-**Keep it sharp:**
-
-- Make sure all text is legible
-- Don't crop too tightly — important details should be easy to read
-
-**Keep it focused:**
-
-- Capture only the relevant area, not your entire screen
-- If it's an error message, screenshot just the error dialog — not the whole IDE
-
-**Name files descriptively:**
-
-- Use meaningful names like `` error-npm-install.png ``
-- Avoid default names like `` Screenshot 2024-01-15 at 10.30.45.png ``
+- AI creates the `` greet.py `` script
+- AI also creates the `` greet-script-notes.md `` documentation file
+- Both new files appear in your file browser
 
 ---
 
-## Quick Recap
+## Building a Changelog Habit
 
-- Screenshot → upload to Codespace → copy the path → send it to AI
-- AI can read images — error messages, UI elements, code, and more
-- A screenshot beats a thousand words: faster and more precise than trying to describe what you see
+I recommend creating a dedicated folder in your project for changelogs:
 
-In the next article, we'll learn how to tell AI exactly where to write its output.
+```
+my-project/
+├── src/           # Source code
+├── docs/          # Documentation
+│   └── changes/   # AI changelogs ← this is the one
+├── scripts/       # Scripts
+└── ...
+
+```
+
+Every time AI makes a significant change, have it create a record in `` docs/changes/ ``.
+
+**Naming suggestions:** Use dates or task names, for example:
+
+- `` 2024-01-15-fix-login-bug.md ``
+- `` optimize-database-query.md ``
+- `` add-user-authentication.md ``
+
+---
+
+## The Complete AI Collaboration Workflow
+
+Putting it all together, here's the full workflow for collaborating with AI effectively:
+
+1. **Input — Give AI the context it needs:**
+- Use file paths so AI can read the relevant code
+- Use URLs so AI can read reference documentation
+- Use screenshots so AI can see the UI or error messages
+2. **Process — Tell AI what to do:**
+- Be explicit about the task
+- Specify absolute paths for all output files
+3. **Output — Have AI document its work:**
+- Request a changelog
+- Capture what was done, why, and the principles behind it
+
+This way, you're not just getting tasks done efficiently — you're learning along the way and keeping a complete record of everything.
+
+---
+
+## Recap
+
+- Use **absolute paths** to direct AI output to specific locations
+- Have AI write **changelog documents** that capture what changed and why
+- Set up a `` docs/changes/ `` folder and make documenting changes a habit
+- Input → Process → Output: the complete AI collaboration workflow
+
+---
+
+Congratulations — you've finished the Claude Code Basics series!
+
+Here's what you now know how to do:
+
+- ✅ Use file paths to have AI read files
+- ✅ Use URLs to have AI read web pages
+- ✅ Use screenshots to give AI visual context
+- ✅ Direct AI output to specific locations and generate documentation
+
+These are the foundational skills for working with AI. Master them, and your development productivity will take a serious leap forward.

@@ -23,3 +23,7 @@ Expanding from local files (Lesson 04) to the web, learners discover that Claude
 ## 06-Send-Screenshots
 
 Completing the input trilogy (files, URLs, images), learners discover Claude Code's ability to read screenshots. The hands-on exercise walks through taking a screenshot, uploading it to Codespace, copying its absolute path, and asking the AI to interpret it. After completion, learners can show the AI error messages, UI elements, or diagrams instead of describing them in words.
+
+## 07-Write-Files
+
+Shifting from input to output, learners direct where the AI writes its results using absolute paths. Introduces the changelog habit — having AI document what it changed, why, and the principles involved. The hands-on exercise creates a Python script and an accompanying notes file. After completion, learners command the full Input → Process → Output AI collaboration workflow.
