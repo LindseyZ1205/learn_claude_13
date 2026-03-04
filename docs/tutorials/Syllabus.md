@@ -35,3 +35,7 @@ With basic skills covered, learners now optimize their workflow by choosing the 
 ## 09-Editing-Messages
 
 Addresses the pain of composing long, detailed prompts in a tiny chat input box. Teaches the "message file" approach — drafting prompts in `.claude/claude-code-messages.md` with full editor power (syntax highlighting, undo, navigation) before pasting into Claude Code. The hands-on exercise uses a sample message file to ask Claude Code a question. Also covers Ctrl+C to clear input.
+
+## 10-Using-Slash-Commands
+
+Introduces slash commands as reusable prompt template shortcuts. Learners examine a real skill file (`convert-currency/SKILL.md`) to understand system prompts and the `$ARGUMENTS` placeholder. Two hands-on exercises contrast the manual approach (pasting a full prompt) with the slash command shortcut (`/convert-currency`). After completion, learners can discover and use slash commands via autocomplete for common workflows.
