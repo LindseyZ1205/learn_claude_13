@@ -6,7 +6,7 @@ Learn the fundamental skill of AI-assisted development: **clear communication**.
 
 **Key Insight:** The bottleneck in AI-assisted development isn't "how to implement" — it's "what to implement." Your ability to think clearly and communicate precisely is now more valuable than knowing how to code.
 
-**Read the full tutorial:** [Currency Converter App](https://github.com/easyscale-academy/learn_claude_code_basic-project/tree/07-currency-converter-app/)
+**Read the full tutorial:** [Currency Converter App](https://github.com/easyscale-academy/learn_claude_code_101-project/tree/13-Currency-Converter-App/)
 
 ---
 
