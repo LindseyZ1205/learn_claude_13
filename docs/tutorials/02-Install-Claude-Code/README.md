@@ -50,12 +50,13 @@ Since we've already learned mise — our "universal tool manager" — let's do t
 
 We've prepared a teaching repository with a pre-configured `` mise.toml `` file.
 
-### Preparation: Fork the Teaching Repository
+### Preparation: Import the Teaching Repository
 
-1. Go to this teaching repository
-2. Click the **Fork** button in the upper-right corner to copy it to your own GitHub account.
-3. Navigate to your forked repository.
-4. Switch to the ``02-Install-Claude-Code`` branch.
+1. Go to GitHub and click the **+** button in the upper-right corner, then select **Import repository**.
+2. Enter the teaching repository URL and choose a name for your new repository.
+3. If the source repository is private, you'll need to provide a **Personal Access Token** for authentication.
+4. Once the import is complete, navigate to your imported repository.
+5. Switch to the ``02-Install-Claude-Code`` branch.
 
 On the repository page, you'll see a dropdown near the top-left showing the current branch name (likely `` main `` by default). Click it and select `` 02-Install-Claude-Code ``.
 
@@ -213,7 +214,7 @@ What mise teaches us isn't just how to install tools — it's a way of thinking 
 
 ## ✅ Completion Checklist
 
-- [ ] Forked the teaching repository to your own account
+- [ ] Imported the teaching repository to your own account
 - [ ] Switched to the `` 02-Install-Claude-Code `` branch
 - [ ] Created a Codespace on the correct branch
 - [ ] Confirmed the Codespace is on the right branch
