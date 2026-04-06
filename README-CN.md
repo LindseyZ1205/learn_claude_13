@@ -50,12 +50,13 @@ curl -fsSL https://claude.ai/install-cli.sh | sh
 
 我们准备了一个教学用的 Repository，里面已经配置好了 mise.toml 文件。
 
-### 准备工作：Fork 教学 Repository
+### 准备工作：Import 教学 Repository
 
-1. 访问这个教学 Repository
-2. 点击右上角的 **Fork** 按钮，将它复制到你自己的 GitHub 账号下
-3. 进入你 Fork 后的 Repository
-4. 切换到 `` 02-Install-Claude-Code `` 这个 Branch
+1. 进入 GitHub，点击右上角的 **+** 按钮，选择 **Import repository**
+2. 输入教学 Repository 的 URL，并为你的新 Repository 取一个名字
+3. 如果源 Repository 是私有的，你需要提供 **Personal Access Token** 进行身份验证
+4. Import 完成后，进入你的新 Repository
+5. 切换到 ``02-Install-Claude-Code`` 这个 Branch
 
 在 Repository 页面左上方，你会看到一个显示当前 Branch 名称的下拉菜单（默认可能是 `` main ``）。点击它，选择 `` 02-Install-Claude-Code ``。
 
@@ -215,7 +216,7 @@ mise 教给我们的，不只是一个安装工具的方法，更是一种高效
 
 ## ✅ 完成检查清单
 
-- [ ] Fork 了教学 Repository 到自己的账号
+- [ ] Import 了教学 Repository 到自己的账号
 - [ ] 切换到 ``02-Install-Claude-Code`` Branch
 - [ ] 在正确的 Branch 上创建了 Codespace
 - [ ] 确认 Codespace 里的 Branch 是正确的
